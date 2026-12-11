@@ -29,8 +29,8 @@ jobs:
 
       - name: Initialize Capacitor & Android Project
         run: |
-          npm init -y
-          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5
+          echo '{"name":"dj-ndule","version":"1.0.0","dependencies":{}}' > package.json
+          npm install @capacitor/core@5.7.0 @capacitor/cli@5.7.0 @capacitor/android@5.7.0
           npx cap init "DJ Ndule" "com.bosololosambo.djndule" --web-dir=www
           npx cap add android
           npx cap copy android
