@@ -6,50 +6,54 @@
 <title>Dj Ndule - Mix & Academy</title>
 <style>
   :root {
-    --bg: #0f111a; --panel: #1a1d2d; --accent: #00e5ff; --accent2: #ff2a85;
-    --text: #ffffff; --muted: #8a92b2; --green: #00e676;
+    --bg: #0b0d14; --panel: #161926; --accent: #00e5ff; --accent2: #ff2a85;
+    --text: #ffffff; --muted: #8a92b2; --green: #00e676; --gold: #ffd740;
   }
-  * { box-sizing: border-box; user-select: none; font-family: sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; overflow-x: hidden; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #090a0f; border-bottom: 1px solid #2a2f45; }
-  .logo { font-weight: bold; font-size: 16px; color: var(--accent); letter-spacing: 1px; }
-  .tabs { display: flex; gap: 6px; }
-  .tab-btn { background: var(--panel); color: var(--text); border: 1px solid #2e344e; padding: 6px 10px; border-radius: 6px; font-weight: bold; }
+  * { box-sizing: border-box; user-select: none; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 12px; overflow-x: hidden; padding-bottom: 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #06070b; border-bottom: 1px solid #252a3d; position: sticky; top: 0; z-index: 10; }
+  .logo { font-weight: bold; font-size: 15px; color: var(--accent); letter-spacing: 0.5px; }
+  .tabs { display: flex; gap: 4px; }
+  .tab-btn { background: var(--panel); color: var(--text); border: 1px solid #2c324a; padding: 6px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; }
   .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
-  .section { display: none; padding: 10px; }
+  .section { display: none; padding: 8px; }
   .section.active { display: block; }
-  
+
   /* Platines */
-  .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .deck { background: var(--panel); border-radius: 10px; padding: 8px; border: 1px solid #2a2f45; }
-  .deck-title { font-weight: bold; color: var(--accent); display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .deck { background: var(--panel); border-radius: 10px; padding: 7px; border: 1px solid #262b40; }
+  .deck-title { font-weight: bold; color: var(--accent); display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 11px; }
   .deck.b .deck-title { color: var(--accent2); }
-  .platter { width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #333 15%, #111 16%, #222 45%, #111 46%, #1c1c1c 100%); margin: 6px auto; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; position: relative; transition: transform 0.1s linear; }
+  .track-name { font-size: 10px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; text-align: center; }
+  .platter { width: 82px; height: 82px; border-radius: 50%; background: radial-gradient(circle, #333 14%, #111 15%, #222 45%, #111 46%, #1a1a1a 100%); margin: 5px auto; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; position: relative; }
   .deck.b .platter { border-color: var(--accent2); }
-  .platter::after { content: ''; width: 8px; height: 35px; background: #fff; position: absolute; top: 5px; border-radius: 4px; }
-  .controls-row { display: flex; gap: 4px; justify-content: center; margin: 6px 0; flex-wrap: wrap; }
-  button { background: #262b42; color: #fff; border: none; padding: 6px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; }
+  .platter::after { content: ''; width: 6px; height: 32px; background: #fff; position: absolute; top: 4px; border-radius: 3px; }
+  .controls-row { display: flex; gap: 4px; justify-content: center; margin: 5px 0; }
+  button { background: #24293e; color: #fff; border: none; padding: 6px 7px; border-radius: 5px; font-size: 10px; font-weight: bold; }
   button:active, button.on { background: var(--green); color: #000; }
-  .file-label { display: block; text-align: center; background: #2c324d; padding: 5px; border-radius: 5px; font-size: 11px; margin-bottom: 6px; cursor: pointer; }
+  .file-label { display: block; text-align: center; background: #2b314b; padding: 5px; border-radius: 5px; font-size: 10px; margin-bottom: 4px; font-weight: bold; }
   input[type="file"] { display: none; }
-  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; font-size: 10px; color: var(--muted); }
-  input[type="range"] { width: 100%; accent-color: var(--accent); }
-  .cues, .loops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 5px; }
-  .cue-btn { background: #3b2d54; font-size: 10px; padding: 4px; }
-  
+  .sliders { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; text-align: center; font-size: 9px; color: var(--muted); margin-top: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
+  .cues, .loops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 4px; }
+  .cue-btn { background: #36284f; font-size: 9px; padding: 4px 2px; }
+  .cue-btn.set { background: var(--gold); color: #000; }
+  .loop-btn { background: #1f3347; font-size: 9px; padding: 4px 2px; }
+
   /* Crossfader & Rec */
-  .mixer-center { background: var(--panel); margin: 8px 0; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid #2a2f45; }
+  .mixer-center { background: var(--panel); margin: 8px 0; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid #262b40; }
   .rec-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-  
+
   /* PRO-FX */
-  .fx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-  .fx-btn { padding: 10px 4px; background: #22273d; border: 1px solid #353c5c; border-radius: 6px; font-size: 11px; }
+  .fx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+  .fx-btn { padding: 9px 4px; background: #1f2438; border: 1px solid #323957; border-radius: 6px; font-size: 10px; }
   .fx-btn.active { background: var(--accent2); color: #fff; border-color: #fff; }
-  .fx-pad { height: 60px; background: linear-gradient(135deg, #161929, #252b45); border: 1px dashed var(--accent); border-radius: 8px; margin-top: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; }
+  .fx-pad { height: 70px; background: linear-gradient(135deg, #131624, #222842); border: 1px dashed var(--accent); border-radius: 8px; margin-top: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; text-align: center; padding: 5px; }
 
   /* DJ Academy */
   .card { background: var(--panel); padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 3px solid var(--accent); }
-  .badge { background: var(--green); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+  .badge { background: var(--green); color: #000; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+  .quiz-opt { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 8px; background: #23283d; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -69,100 +73,76 @@
     <!-- PLATINE A -->
     <div class="deck a">
       <div class="deck-title"><span>PLATINE A</span><span id="bpmA">120 BPM</span></div>
-      <label class="file-label">📂 Charger MP3/WAV <input type="file" accept="audio/*" onchange="loadTrack('A', this)"></label>
-      <button style="width:100%; margin-bottom:4px;" onclick="loadDemoLoop('A')">🎵 Base Afro/Club A</button>
-      <div class="platter" id="platterA"></div>
+      <div class="track-name" id="nameA">Aucune piste chargée</div>
+      <label class="file-label">📂 MP3 / WAV Local <input type="file" accept="audio/*" onchange="loadTrack('A', this)"></label>
+      <select style="width:100%; background:#24293e; color:#fff; border:none; padding:4px; border-radius:4px; font-size:10px; margin-bottom:4px;" onchange="loadBuiltInBase('A', this.value)">
+        <option value="">🎵 Bases intégrées...</option>
+        <option value="afro">Afrobeat / Coupé-Décalé (118 BPM)</option>
+        <option value="ndombolo">Rumba / Ndombolo Groove (128 BPM)</option>
+        <option value="house">EDM / House Club (125 BPM)</option>
+      </select>
+      <div class="platter" id="platterA" ontouchstart="scratchEffect('A')" onclick="scratchEffect('A')"></div>
       <div class="controls-row">
         <button id="playA" onclick="togglePlay('A')">▶ PLAY</button>
-        <button onclick="scratchEffect('A')">💿 SCRATCH</button>
+        <button onclick="syncBPM('A','B')">🔄 SYNC</button>
       </div>
       <div class="sliders">
-        <div>Pitch<input type="range" min="0.8" max="1.2" step="0.01" value="1" oninput="setPitch('A', this.value)"></div>
+        <div>Pitch<input type="range" id="pitchA" min="0.8" max="1.2" step="0.01" value="1" oninput="setPitch('A', this.value)"></div>
         <div>Graves<input type="range" min="-15" max="15" value="0" oninput="setEQ('A','low',this.value)"></div>
+        <div>Médiums<input type="range" min="-15" max="15" value="0" oninput="setEQ('A','mid',this.value)"></div>
         <div>Aigus<input type="range" min="-15" max="15" value="0" oninput="setEQ('A','high',this.value)"></div>
       </div>
       <div class="cues">
-        <button class="cue-btn" onclick="hotCue('A',0)">CUE 1</button>
-        <button class="cue-btn" onclick="hotCue('A',1)">CUE 2</button>
-        <button class="cue-btn" onclick="hotCue('A',2)">CUE 3</button>
-        <button class="cue-btn" onclick="hotCue('A',3)">CUE 4</button>
+        <button class="cue-btn" id="cueA0" onclick="hotCue('A',0)">CUE 1</button>
+        <button class="cue-btn" id="cueA1" onclick="hotCue('A',1)">CUE 2</button>
+        <button class="cue-btn" id="cueA2" onclick="hotCue('A',2)">CUE 3</button>
+        <button class="cue-btn" id="cueA3" onclick="hotCue('A',3)">CUE 4</button>
       </div>
       <div class="loops">
-        <button onclick="toggleLoop('A', 0.25)">1/4</button>
-        <button onclick="toggleLoop('A', 0.5)">1/2</button>
-        <button onclick="toggleLoop('A', 1)">1T</button>
-        <button onclick="toggleLoop('A', 4)">4T</button>
+        <button class="loop-btn" onclick="toggleLoop('A', 0.25, this)">1/4</button>
+        <button class="loop-btn" onclick="toggleLoop('A', 1, this)">1T</button>
+        <button class="loop-btn" onclick="toggleLoop('A', 4, this)">4T</button>
+        <button class="loop-btn" onclick="toggleLoop('A', 16, this)">16T</button>
       </div>
     </div>
 
     <!-- PLATINE B -->
     <div class="deck b">
       <div class="deck-title"><span>PLATINE B</span><span id="bpmB">120 BPM</span></div>
-      <label class="file-label">📂 Charger MP3/WAV <input type="file" accept="audio/*" onchange="loadTrack('B', this)"></label>
-      <button style="width:100%; margin-bottom:4px;" onclick="loadDemoLoop('B')">🎵 Base Ndombolo/Drill</button>
-      <div class="platter" id="platterB"></div>
+      <div class="track-name" id="nameB">Aucune piste chargée</div>
+      <label class="file-label">📂 MP3 / WAV Local <input type="file" accept="audio/*" onchange="loadTrack('B', this)"></label>
+      <select style="width:100%; background:#24293e; color:#fff; border:none; padding:4px; border-radius:4px; font-size:10px; margin-bottom:4px;" onchange="loadBuiltInBase('B', this.value)">
+        <option value="">🎵 Bases intégrées...</option>
+        <option value="drill">Hip-Hop / Trap / Drill (140 BPM)</option>
+        <option value="afro">Afrobeat / Coupé-Décalé (118 BPM)</option>
+        <option value="ndombolo">Rumba / Ndombolo Groove (128 BPM)</option>
+      </select>
+      <div class="platter" id="platterB" ontouchstart="scratchEffect('B')" onclick="scratchEffect('B')"></div>
       <div class="controls-row">
         <button id="playB" onclick="togglePlay('B')">▶ PLAY</button>
-        <button onclick="scratchEffect('B')">💿 SCRATCH</button>
+        <button onclick="syncBPM('B','A')">🔄 SYNC</button>
       </div>
       <div class="sliders">
-        <div>Pitch<input type="range" min="0.8" max="1.2" step="0.01" value="1" oninput="setPitch('B', this.value)"></div>
+        <div>Pitch<input type="range" id="pitchB" min="0.8" max="1.2" step="0.01" value="1" oninput="setPitch('B', this.value)"></div>
         <div>Graves<input type="range" min="-15" max="15" value="0" oninput="setEQ('B','low',this.value)"></div>
+        <div>Médiums<input type="range" min="-15" max="15" value="0" oninput="setEQ('B','mid',this.value)"></div>
         <div>Aigus<input type="range" min="-15" max="15" value="0" oninput="setEQ('B','high',this.value)"></div>
       </div>
       <div class="cues">
-        <button class="cue-btn" onclick="hotCue('B',0)">CUE 1</button>
-        <button class="cue-btn" onclick="hotCue('B',1)">CUE 2</button>
-        <button class="cue-btn" onclick="hotCue('B',2)">CUE 3</button>
-        <button class="cue-btn" onclick="hotCue('B',3)">CUE 4</button>
+        <button class="cue-btn" id="cueB0" onclick="hotCue('B',0)">CUE 1</button>
+        <button class="cue-btn" id="cueB1" onclick="hotCue('B',1)">CUE 2</button>
+        <button class="cue-btn" id="cueB2" onclick="hotCue('B',2)">CUE 3</button>
+        <button class="cue-btn" id="cueB3" onclick="hotCue('B',3)">CUE 4</button>
       </div>
       <div class="loops">
-        <button onclick="toggleLoop('B', 0.25)">1/4</button>
-        <button onclick="toggleLoop('B', 0.5)">1/2</button>
-        <button onclick="toggleLoop('B', 1)">1T</button>
-        <button onclick="toggleLoop('B', 4)">4T</button>
+        <button class="loop-btn" onclick="toggleLoop('B', 0.25, this)">1/4</button>
+        <button class="loop-btn" onclick="toggleLoop('B', 1, this)">1T</button>
+        <button class="loop-btn" onclick="toggleLoop('B', 4, this)">4T</button>
+        <button class="loop-btn" onclick="toggleLoop('B', 16, this)">16T</button>
       </div>
     </div>
   </div>
 
   <!-- CROSSFADER & ENREGISTREMENT -->
   <div class="mixer-center">
-    <div>CROSSFADER (A ⟷ B)</div>
-    <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setCrossfader(this.value)">
-    <div class="rec-bar">
-      <button id="recBtn" onclick="toggleRecord()" style="background:#d32f2f;">⏺ ENREGISTRER LE MIX</button>
-      <span id="recStatus" style="color:var(--muted); font-size:11px;">Prêt</span>
-    </div>
-  </div>
-</div>
-
-<!-- ONGLET 2 : 9 EFFETS PRO-FX -->
-<div id="fx" class="section">
-  <div style="font-weight:bold; color:var(--accent);">LES 9 EFFETS PRO-FX (SYNCHRONISÉS BPM)</div>
-  <div class="fx-grid">
-    <button class="fx-btn" onclick="selectFX('Delay', this)">1. Delay (Écho)</button>
-    <button class="fx-btn" onclick="selectFX('Reverb', this)">2. Reverb</button>
-    <button class="fx-btn" onclick="selectFX('Flanger', this)">3. Flanger</button>
-    <button class="fx-btn" onclick="selectFX('Gate', this)">4. Gate</button>
-    <button class="fx-btn" onclick="selectFX('Filter', this)">5. High/Low-Pass</button>
-    <button class="fx-btn" onclick="selectFX('Phaser', this)">6. Phaser</button>
-    <button class="fx-btn" onclick="selectFX('BitCrusher', this)">7. Bit Crusher</button>
-    <button class="fx-btn" onclick="selectFX('Roll', this)">8. Roll</button>
-    <button class="fx-btn" onclick="selectFX('Reverse', this)">9. Reverse</button>
-  </div>
-  <div class="fx-pad" id="fxPad" ontouchmove="modulateFX(event)" onmousemove="modulateFX(event)">
-    Glissez le doigt ici pour moduler l'effet actif : <b id="activeFxName" style="margin-left:5px; color:#fff;">Aucun</b>
-  </div>
-</div>
-
-<!-- ONGLET 3 : DJ ACADEMY -->
-<div id="academy" class="section">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <b style="color:var(--accent);">🎓 DJ ACADEMY (HORS LIGNE)</b>
-    <span class="badge">Points : <span id="userScore">0</span> XP</span>
-  </div>
-
-  <div class="card">
-    <b>Leçon 1 : Le Beatmatching (Afrobeat, Ndombolo, House)</b>
-    <p style="color:var(--muted); margin:4px 0;">Utilisez le curseur <b>Pitch</b> pour aligner le tempo des deux platines, puis glissez doucement le <b>Crossfader</b> en coupant les graves (Graves à -15) de la piste sortante.</p>
   
