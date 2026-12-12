@@ -34,11 +34,10 @@ jobs:
 
       - name: Generate Custom DJ Ndule Icon
         run: |
-          if [ -f "assets/icon.svg" ]; then
-            npm install -D sharp @capacitor/assets
-            node -e "require('sharp')('assets/icon.svg').resize(1024, 1024).png().toFile('assets/icon.png')"
-            npx capacitor-assets generate --android
-          fi
+          mkdir -p assets
+          npm install -D sharp @capacitor/assets
+          node -e 'const fs=require("fs"),sharp=require("sharp"),ns="http"+"://www.w3.org/"+"2000/svg";const svg=`<svg xmlns="${ns}" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><radialGradient id="bg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1e2536"/><stop offset="100%" stop-color="#0b0e14"/></radialGradient><linearGradient id="nr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d2ff"/><stop offset="50%" stop-color="#f5b041"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><rect width="1024" height="1024" rx="220" fill="url(#bg)"/><circle cx="512" cy="480" r="330" fill="#11151f" stroke="url(#nr)" stroke-width="28"/><circle cx="512" cy="480" r="270" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="220" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="170" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="112" fill="url(#nr)"/><circle cx="512" cy="480" r="28" fill="#0b0e14"/><rect x="190" y="430" width="20" height="100" rx="10" fill="#00d2ff"/><rect x="230" y="390" width="20" height="180" rx="10" fill="#00d2ff"/><rect x="774" y="390" width="20" height="180" rx="10" fill="#ff2a85"/><rect x="814" y="430" width="20" height="100" rx="10" fill="#ff2a85"/><text x="512" y="916" font-family="DejaVu Sans, Arial, sans-serif" font-size="88" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="6">DJ <tspan fill="#00d2ff">NDULE</tspan></text></svg>`;fs.writeFileSync("assets/logo.svg",svg);sharp("assets/logo.svg").resize(1024,1024).png().toFile("assets/logo.png").then(()=>console.log("Icon OK")).catch(e=>{console.error(e);process.exit(1);});'
+          npx capacitor-assets generate --android
 
       - name: Add Android Audio & Storage Permissions
         run: |
