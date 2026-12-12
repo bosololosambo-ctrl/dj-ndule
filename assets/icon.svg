@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://w3.org" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
     <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#1e2536"/>
@@ -11,28 +11,23 @@
     </linearGradient>
   </defs>
 
-  <!-- Fond -->
-  <rect width="512" height="512" rx="110" fill="url(#bgGrad)"/>
+  <rect width="1024" height="1024" rx="220" fill="url(#bgGrad)"/>
 
-  <!-- Disque Vinyle extérieur -->
-  <circle cx="256" cy="240" r="165" fill="#11151f" stroke="url(#neonRing)" stroke-width="14"/>
-  <circle cx="256" cy="240" r="135" fill="none" stroke="#262f42" stroke-width="2"/>
-  <circle cx="256" cy="240" r="110" fill="none" stroke="#262f42" stroke-width="2"/>
-  <circle cx="256" cy="240" r="85" fill="none" stroke="#262f42" stroke-width="2"/>
+  <circle cx="512" cy="480" r="330" fill="#11151f" stroke="url(#neonRing)" stroke-width="28"/>
+  <circle cx="512" cy="480" r="270" fill="none" stroke="#262f42" stroke-width="4"/>
+  <circle cx="512" cy="480" r="220" fill="none" stroke="#262f42" stroke-width="4"/>
+  <circle cx="512" cy="480" r="170" fill="none" stroke="#262f42" stroke-width="4"/>
 
-  <!-- Macaron central -->
-  <circle cx="256" cy="240" r="56" fill="url(#neonRing)"/>
-  <circle cx="256" cy="240" r="14" fill="#0b0e14"/>
+  <circle cx="512" cy="480" r="112" fill="url(#neonRing)"/>
+  <circle cx="512" cy="480" r="28" fill="#0b0e14"/>
 
-  <!-- Ondes sonores -->
-  <rect x="95" y="215" width="10" height="50" rx="5" fill="#00d2ff"/>
-  <rect x="115" y="195" width="10" height="90" rx="5" fill="#00d2ff"/>
-  <rect x="387" y="195" width="10" height="90" rx="5" fill="#ff2a85"/>
-  <rect x="407" y="215" width="10" height="50" rx="5" fill="#ff2a85"/>
+  <rect x="190" y="430" width="20" height="100" rx="10" fill="#00d2ff"/>
+  <rect x="230" y="390" width="20" height="180" rx="10" fill="#00d2ff"/>
+  <rect x="774" y="390" width="20" height="180" rx="10" fill="#ff2a85"/>
+  <rect x="814" y="430" width="20" height="100" rx="10" fill="#ff2a85"/>
 
-  <!-- Texte DJ NDULE -->
-  <text x="256" y="458" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">
+  <text x="512" y="916" font-family="DejaVu Sans, Arial, sans-serif" font-size="88" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="6">
     DJ <tspan fill="#00d2ff">NDULE</tspan>
   </text>
 </svg>
-      
+        
