@@ -32,6 +32,14 @@ jobs:
           npx cap add android
           npx cap copy android
 
+      - name: Generate Custom DJ Ndule Icon
+        run: |
+          if [ -f "assets/icon.svg" ]; then
+            npm install -D sharp @capacitor/assets
+            node -e "require('sharp')('assets/icon.svg').resize(1024, 1024).png().toFile('assets/icon.png')"
+            npx capacitor-assets generate --android
+          fi
+
       - name: Add Android Audio & Storage Permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
