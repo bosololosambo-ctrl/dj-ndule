@@ -3,407 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DJ Ndule Pro - Studio Mobile</title>
+  <title>DJ Ndule Pro</title>
   <style>
     :root {
-      --bg-dark: #0f1218;
-      --panel-bg: #181c24;
-      --panel-border: #2a303d;
-      --cyan: #00d2ff;
-      --pink: #ff2a85;
-      --gold: #f5b041;
-      --green: #2ecc71;
-      --text-main: #eef2f7;
-      --text-muted: #8a94a6;
+      --bg: #0b0e14;
+      --panel: #141923;
+      --panel-light: #1e2533;
+      --accent-a: #00e5ff;
+      --accent-b: #ff2a85;
+      --gold: #ffb703;
+      --green: #00e676;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      width: 100vw;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
       height: 100vh;
+      width: 100vw;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    /* Alerte orientation portrait */
-    #rotate-warning {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0b0d12;
-      z-index: 9999;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
-    @media screen and (orientation: portrait) {
-      #rotate-warning { display: flex; }
-    }
-
-    /* Barre supérieure */
-    .top-bar {
+    /* TOP BAR */
+    header {
       height: 38px;
-      background: #131720;
-      border-bottom: 1px solid var(--panel-border);
+      background: #07090d;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 10px;
-      gap: 8px;
+      border-bottom: 1px solid #263042;
+      font-size: 12px;
     }
-
-    .top-left, .top-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-top {
-      background: #222733;
-      border: 1px solid #353d4f;
-      color: var(--text-main);
-      padding: 4px 10px;
-      border-radius: 4px;
+    .brand { font-weight: 800; letter-spacing: 1px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+    .top-btns { display: flex; gap: 6px; align-items: center; }
+    button {
+      background: var(--panel-light);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 4px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
+    button:active { transform: scale(0.96); }
+    .btn-academy { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; font-weight: 800; }
+    .btn-fx-toggle { background: #7c3aed; border: none; color: #fff; }
+    .btn-rec { background: #dc2626; border: none; color: #fff; }
+    .btn-rec.recording { animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.5; } }
 
-    .btn-academy {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 176, 65, 0.12);
-    }
-
-    .btn-rec {
-      border-color: #e74c3c;
-      color: #ff6b6b;
-    }
-    .btn-rec.recording {
-      background: #e74c3c;
-      color: #fff;
-      animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-
-    .master-meter {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-    .meter-bars {
-      display: flex;
-      gap: 2px;
-    }
-    .meter-bars span {
-      width: 4px;
-      height: 10px;
-      background: #27303f;
-      border-radius: 1px;
-    }
-    .meter-bars span.active { background: var(--green); }
-    .meter-bars span.warn { background: var(--gold); }
-
-    /* Bannière pratique en direct DJ Academy */
+    /* LIVE PRACTICE BANNER */
     #livePracticeBanner {
       display: none;
-      background: linear-gradient(90deg, #1e2738, #2b1d2e);
-      border-bottom: 1px solid var(--gold);
-      padding: 4px 12px;
+      background: linear-gradient(90deg, #1e3a8a, #0f766e);
+      padding: 4px 10px;
       font-size: 11px;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid var(--accent-a);
     }
 
-    /* Zone infos pistes & formes d'onde */
-    .waveform-section {
-      height: 76px;
-      background: #0d1015;
-      border-bottom: 1px solid var(--panel-border);
-      display: grid;
-      grid-template-columns: 1fr 180px 1fr;
-      align-items: center;
-      padding: 4px 8px;
-      gap: 6px;
-    }
-
-    .track-box {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      overflow: hidden;
-    }
-
-    .track-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-    }
-
-    .track-title-a { color: var(--cyan); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
-    .track-title-b { color: var(--pink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
-
-    .track-controls-mini {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
-
-    select.preset-select, label.file-label {
-      background: #1d2330;
-      color: #fff;
-      border: 1px solid #343e52;
-      border-radius: 3px;
-      font-size: 10px;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-
-    canvas.wave-canvas {
-      width: 100%;
-      height: 42px;
-      background: #141821;
-      border-radius: 4px;
-      border: 1px solid #232936;
-    }
-
-    .center-bpm-overview {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #141821;
-      height: 100%;
-      border-radius: 4px;
-      border: 1px solid #262d3d;
-      padding: 4px;
-    }
-    .bpm-readout {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 0 6px;
-    }
-
-    /* Console Principale (3 colonnes) */
-    .console-grid {
+    /* MAIN CONSOLE (LANDSCAPE) */
+    .console {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 270px 1fr;
+      grid-template-columns: 1.15fr 0.9fr 1.15fr;
       gap: 6px;
       padding: 6px;
       overflow: hidden;
     }
-
     .deck {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
+      background: var(--panel);
       border-radius: 8px;
       padding: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      border: 1px solid #242d3d;
+    }
+    .deck-a { border-top: 2px solid var(--accent-a); }
+    .deck-b { border-top: 2px solid var(--accent-b); }
+
+    .deck-header { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .deck-title { font-weight: 800; font-size: 12px; }
+    .deck-a .deck-title { color: var(--accent-a); }
+    .deck-b .deck-title { color: var(--accent-b); }
+
+    select {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      font-size: 10px;
+      padding: 3px;
+      max-width: 115px;
     }
 
-    .deck-main-area {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-      gap: 6px;
-    }
-
-    /* Pitch Slider Vertical */
-    .pitch-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      height: 145px;
-      width: 34px;
-      background: #12151c;
-      border-radius: 5px;
-      padding: 4px 0;
-      border: 1px solid #252b38;
-    }
-    .pitch-col span { font-size: 9px; color: var(--text-muted); }
-    input[type=range].vertical-slider {
-      writing-mode: vertical-lr;
-      direction: rtl;
-      width: 18px;
-      height: 95px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-    .deck-b input[type=range].vertical-slider { accent-color: var(--pink); }
-
-    /* Jog Wheel (Platine) */
-    .jog-container {
-      position: relative;
-      width: 146px;
-      height: 146px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #1e232e 35%, #0c0e13 70%, #1b202b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 15px rgba(0,0,0,0.6);
-      cursor: grab;
-    }
-    .deck-a .jog-container { border: 3px solid var(--cyan); box-shadow: 0 0 12px rgba(0, 210, 255, 0.25); }
-    .deck-b .jog-container { border: 3px solid var(--pink); box-shadow: 0 0 12px rgba(255, 42, 133, 0.25); }
-
-    .jog-platter {
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      border: 2px dashed rgba(255,255,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .jog-marker {
-      position: absolute;
-      top: 4px;
-      width: 4px;
-      height: 14px;
-      background: #fff;
-      border-radius: 2px;
-    }
-
-    .jog-center {
+    /* PLATTER & WAVE */
+    .platter-row { display: flex; align-items: center; justify-content: space-around; margin: 2px 0; }
+    .platter {
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: #10131a;
-      border: 1px solid #2e3646;
+      background: radial-gradient(circle, #334155 15%, #0f172a 18%, #1e293b 45%, #090d16 70%);
+      border: 2px solid #475569;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      z-index: 2;
+      position: relative;
     }
-    .jog-bpm { font-size: 14px; font-weight: 800; }
-    .jog-pitch { font-size: 9px; color: var(--text-muted); }
+    .platter.spinning { animation: spin 2s linear infinite; }
+    .platter::after {
+      content: "";
+      width: 4px;
+      height: 26px;
+      background: var(--gold);
+      position: absolute;
+      top: 4px;
+      border-radius: 2px;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* Boutons latéraux platine */
-    .deck-side-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .btn-mini {
-      background: #232936;
-      border: 1px solid #363f52;
-      color: var(--text-main);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 6px 5px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .btn-mini.active-cyan { background: var(--cyan); color: #000; border-color: var(--cyan); }
-    .btn-mini.active-pink { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .bpm-box { text-align: center; font-size: 11px; }
+    .bpm-val { font-size: 15px; font-weight: 800; font-family: monospace; }
 
-    /* Transport & Pads */
-    .transport-row, .pads-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-top: 4px;
-    }
+    /* PITCH SLIDER */
+    .pitch-box { display: flex; flex-direction: column; align-items: center; font-size: 9px; }
+    input[type="range"] { accent-color: var(--gold); cursor: pointer; }
+    .pitch-slider { writing-mode: bt-lr; -webkit-appearance: slider-vertical; width: 18px; height: 64px; }
 
-    .btn-pad {
-      background: #202531;
-      border: 1px solid #323a4b;
-      color: #fff;
-      padding: 6px 2px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-    }
-    .btn-pad:active { transform: scale(0.96); }
-    .deck-a .btn-pad.play-active { background: var(--cyan); color: #000; }
-    .deck-b .btn-pad.play-active { background: var(--pink); color: #fff; }
-    .deck-a .pad-accent { border-bottom: 2px solid var(--cyan); }
-    .deck-b .pad-accent { border-bottom: 2px solid var(--pink); }
+    /* CONTROLS: HOT CUES & LOOPS */
+    .pads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .pad-cue { background: #1e293b; border-color: #0284c7; font-size: 10px; padding: 5px 0; }
+    .pad-cue.active { background: #0284c7; color: #fff; }
+    .pad-loop { background: #1e293b; border-color: #10b981; font-size: 10px; padding: 4px 0; }
+    .pad-loop.active { background: #10b981; color: #000; }
 
-    /* Section Centrale : PRO-FX + Mixer */
-    .center-mixer {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
+    .transport { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4px; }
+    .btn-play { background: #16a34a; border: none; color: #fff; font-size: 12px; padding: 6px; }
+    .btn-play.playing { background: #eab308; color: #000; }
+
+    /* CENTER MIXER */
+    .mixer {
+      background: var(--panel);
       border-radius: 8px;
-      padding: 5px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      border: 1px solid #242d3d;
+    }
+    .eq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .eq-strip { display: flex; flex-direction: column; gap: 3px; background: #0f131c; padding: 4px; border-radius: 6px; }
+    .knob-row { display: flex; flex-direction: column; font-size: 9px; color: var(--muted); }
+    .knob-row input[type="range"] { width: 100%; height: 14px; }
+
+    .cf-box { background: #090d14; padding: 5px; border-radius: 6px; text-align: center; }
+    .cf-labels { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; margin-bottom: 2px; }
+    #crossfader { width: 100%; height: 22px; }
+
+    /* PRO-FX OVERLAY / DRAWER */
+    #fxDrawer {
+      display: none;
+      position: fixed;
+      inset: 38px 6px 6px 6px;
+      background: rgba(11, 14, 20, 0.97);
+      border: 1px solid #7c3aed;
+      border-radius: 10px;
+      z-index: 40;
+      padding: 8px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+    .fx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .fx-btn { background: #1e1b4b; border: 1px solid #4c1d95; padding: 8px 4px; font-size: 11px; border-radius: 6px; }
+    .fx-btn.active { background: #7c3aed; color: #fff; box-shadow: 0 0 10px #7c3aed; }
+    .xy-pad-wrap { display: flex; flex-direction: column; gap: 4px; }
+    #xyPad {
+      flex: 1;
+      background: radial-gradient(circle at center, #2e1065, #090d16);
+      border: 2px solid #8b5cf6;
+      border-radius: 8px;
+      position: relative;
+      touch-action: none;
+    }
+    #xyDot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
-    /* Rack PRO-FX */
-    .pro-fx-rack {
-      background: #12151d;
-      border: 1px solid #2c3344;
-      border-radius: 6px;
-      padding: 4px;
+    /* DJ ACADEMY MODAL */
+    #academyModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.96);
+      z-index: 60;
+      padding: 8px;
+      flex-direction: column;
     }
-    .fx-header {
+    .acad-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 6px; border-bottom: 1px solid #334155;
+    }
+    .acad-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 8px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .lesson-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .lesson-cat { font-size: 10px; color: var(--gold); font-weight: 800; margin-top: 4px; text-transform: uppercase; }
+    .lesson-item {
+      text-align: left;
+      background: #141923;
+      border: 1px solid #263042;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 3px;
     }
-    .fx-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-    }
-    .fx-btn {
-      background: #1e2330;
-      border: 1px solid #30384a;
-      color: #cbd5e1;
-      font-size: 8.5px;
-      font-weight: 700;
-      padding: 3px 2px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    .fx-btn.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-    }
-
-    .fx-xy-row {
+    .lesson-item.active { border-color: var(--gold); background: #1e293b; }
+    .lesson-detail {
+      background: #141923;
+      border: 1px solid #263042;
+      border-radius: 8px;
+      padding: 10px;
+      overflow-y: auto;
       display: flex;
-      align-items: center;
-      gap: 6px;
-  
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fiche-card {
+      background: #0f172a;
+      border-left: 3px solid var(--accent-a);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .fiche-card p { margin-bottom: 5px; }
+    .fiche-card strong { color: var(--gold); }
+    .step-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .step-btn { padding: 8px 4px; font-size: 11px; border-radius: 6px; font-weight: 700; }
+    .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .step-watch { background: #0284c7; border: none; }
+    .step-practice { background: #16a34a; border: none; }
+    .step-listen { background: #d97706; border: none; color: #000; }
+
+    .badge-done { color: var(--green); font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">🎧 DJ NDULE <span style="font-size:10px;color:#94a3b8;">PRO OFFLINE</span></div>
+    <div class="top-btns">
+      <button class="btn-fx-toggle" onclick="toggleFXDrawer()">🎛️ PRO-FX (9)</button>
+      <button class="btn-academy" onclick="openAcademy()">🎓 DJ ACADEMY</button>
+      <button id="recBtn" class="btn-rec" onclick="toggleRecording()">⏺ REC MIX</button>
+      <button id="exportBtn" style="display:none;background:#059669;" onclick="exportMixWAV()">💾 WAV</button>
+      <button id="langBtn" onclick="toggleLang()">🌐 FR / LN</button>
+    </div>
+  </header>
+
+  <div id="livePracticeBanner">
+    <span id="practiceGoalText">🎯 Pratique en cours...</span>
+    <div style="display:flex;gap:5px;">
