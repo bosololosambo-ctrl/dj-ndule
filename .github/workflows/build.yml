@@ -2,7 +2,7 @@ name: Build DJ Ndule APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - name: Installer Node.js 18
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: '18'
 
       - name: Installer Java 17
         uses: actions/setup-java@v4
@@ -24,52 +24,35 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Vérifier et préparer le dossier www
-        run: |
-          mkdir -p www
-          if [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
-            cp index.html www/index.html
-          fi
-
-      - name: Initialiser Capacitor 5 et Android
+      - name: Installer les dépendances Capacitor
         run: |
           npm init -y
           npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5 @capacitor/assets sharp
-          npx cap init "DJ Ndule" "com.djndule.app" --web-dir=www
-          npx cap add android
 
       - name: Générer le logo personnalisé (1024x1024)
         run: |
           mkdir -p assets
           cat << 'EOF' > assets/logo.svg
           <svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
-            <defs>
-              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0f131a"/>
-                <stop offset="100%" stop-color="#1e2636"/>
-              </linearGradient>
-              <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00e5ff"/>
-                <stop offset="100%" stop-color="#ff2a85"/>
-              </linearGradient>
-            </defs>
-            <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
-            <circle cx="512" cy="512" r="360" fill="none" stroke="url(#neon)" stroke-width="32"/>
-            <circle cx="512" cy="512" r="240" fill="none" stroke="#2c3545" stroke-width="16" stroke-dasharray="30 20"/>
-            <circle cx="512" cy="512" r="110" fill="url(#neon)"/>
-            <circle cx="512" cy="512" r="32" fill="#0f131a"/>
+            <rect width="1024" height="1024" rx="220" fill="#13161c"/>
+            <circle cx="512" cy="512" r="360" fill="none" stroke="#19e6ff" stroke-width="28"/>
+            <circle cx="512" cy="512" r="260" fill="none" stroke="#ff2a85" stroke-width="20"/>
+            <circle cx="512" cy="512" r="95" fill="#e5b84b"/>
+            <text x="512" y="535" font-family="Arial, sans-serif" font-size="68" font-weight="bold" fill="#13161c" text-anchor="middle">DJ</text>
           </svg>
           EOF
-          node -e "const sharp = require('sharp'); sharp('assets/logo.svg').png().toFile('assets/logo.png');"
-          npx capacitor-assets generate --android
+          npx sharp-cli -i assets/logo.svg -o assets/logo.png resize 1024 1024 || node -e "require('sharp')('assets/logo.svg').png().toFile('assets/logo.png')"
 
-      - name: Verrouiller l'écran en Paysage (Landscape) et ajouter permissions
+      - name: Initialiser Android et appliquer les icônes
+        run: |
+          npx cap init "DJ Ndule" "com.djndule.app" --web-dir=www || true
+          npx cap add android || true
+          npx capacitor-assets generate --android || true
+
+      - name: Verrouiller l'écran en Paysage (Landscape)
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/g' "$MANIFEST"
-            sed -i 's/<application/<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" \/>\n    <application/g' "$MANIFEST"
-          fi
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/g' "$MANIFEST"
 
       - name: Synchroniser les fichiers web avec Android
         run: npx cap sync android
@@ -85,4 +68,3 @@ jobs:
         with:
           name: dj-ndule-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
