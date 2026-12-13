@@ -35,13 +35,14 @@ jobs:
           cat << 'EOF' > assets/logo.svg
           <svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
             <rect width="1024" height="1024" rx="220" fill="#13161c"/>
-            <circle cx="512" cy="512" r="360" fill="none" stroke="#19e6ff" stroke-width="28"/>
-            <circle cx="512" cy="512" r="260" fill="none" stroke="#ff2a85" stroke-width="20"/>
-            <circle cx="512" cy="512" r="95" fill="#e5b84b"/>
-            <text x="512" y="535" font-family="Arial, sans-serif" font-size="68" font-weight="bold" fill="#13161c" text-anchor="middle">DJ</text>
+            <circle cx="512" cy="512" r="370" fill="none" stroke="#19e6ff" stroke-width="32"/>
+            <circle cx="512" cy="512" r="265" fill="none" stroke="#ff2a85" stroke-width="24"/>
+            <circle cx="512" cy="512" r="160" fill="#1e2430"/>
+            <circle cx="512" cy="512" r="85" fill="#e5b84b"/>
+            <circle cx="512" cy="512" r="24" fill="#13161c"/>
           </svg>
           EOF
-          npx sharp-cli -i assets/logo.svg -o assets/logo.png resize 1024 1024 || node -e "require('sharp')('assets/logo.svg').png().toFile('assets/logo.png')"
+          node -e "const sharp = require('sharp'); sharp('assets/logo.svg').resize(1024, 1024).png().toFile('assets/logo.png');"
 
       - name: Initialiser Android et appliquer les icônes
         run: |
@@ -68,3 +69,4 @@ jobs:
         with:
           name: dj-ndule-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
