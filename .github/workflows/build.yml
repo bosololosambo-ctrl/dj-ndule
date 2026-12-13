@@ -27,22 +27,29 @@ jobs:
       - name: Installer les dépendances Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5 @capacitor/assets sharp
+          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5 @capacitor/assets
 
-      - name: Générer le logo personnalisé (1024x1024)
+      - name: Générer le logo PNG (1024x1024) via Python
         run: |
           mkdir -p assets
-          cat << 'EOF' > assets/logo.svg
-          <svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
-            <rect width="1024" height="1024" rx="220" fill="#13161c"/>
-            <circle cx="512" cy="512" r="370" fill="none" stroke="#19e6ff" stroke-width="32"/>
-            <circle cx="512" cy="512" r="265" fill="none" stroke="#ff2a85" stroke-width="24"/>
-            <circle cx="512" cy="512" r="160" fill="#1e2430"/>
-            <circle cx="512" cy="512" r="85" fill="#e5b84b"/>
-            <circle cx="512" cy="512" r="24" fill="#13161c"/>
-          </svg>
-          EOF
-          node -e "const sharp = require('sharp'); sharp('assets/logo.svg').resize(1024, 1024).png().toFile('assets/logo.png');"
+          python3 -c '
+          import zlib, struct, math
+          w = h = 1024
+          raw = bytearray()
+          for y in range(h):
+              raw.append(0)
+              for x in range(w):
+                  d = math.hypot(x - 512, y - 512)
+                  if d < 90: c = (229, 184, 75, 255)
+                  elif 240 < d < 275: c = (255, 42, 133, 255)
+                  elif 345 < d < 385: c = (25, 230, 255, 255)
+                  else: c = (19, 22, 28, 255)
+                  raw.extend(c)
+          def chunk(t, d):
+              return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b"")
+          open("assets/logo.png", "wb").write(png)
+          '
 
       - name: Initialiser Android et appliquer les icônes
         run: |
