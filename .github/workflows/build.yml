@@ -1,155 +1,27 @@
 name: Build DJ Ndule APK
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Récupérer le code source
-        uses: actions/checkout@v4
-
-      - name: Installer Node.js 18
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '18'
-
-      - name: Installer Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Créer l'interface DJ Ndule (www/index.html)
-        run: |
-          mkdir -p www
-          cat << 'EOF' > www/index.html
-          <!DOCTYPE html>
-          <html lang="fr">
-          <head>
-            <meta charset="UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-            <title>DJ Ndule Pro</title>
-            <style>
-              * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; font-family: sans-serif; }
-              html, body { width: 100%; height: 100%; background: #0e1117; color: #eef2fa; overflow: hidden; display: flex; flex-direction: column; }
-              .top { height: 34px; background: #181c26; border-bottom: 1px solid #2b3242; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 11px; }
-              .btn { background: #262c3a; border: 1px solid #3f495e; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 10px; }
-              .gold { border-color: #e5b84b; color: #e5b84b; }
-              .waves { height: 64px; background: #12151d; border-bottom: 1px solid #262c3a; display: grid; grid-template-columns: 1fr 160px 1fr; }
-              .wbox { position: relative; padding: 4px 6px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-              .wmeta { display: flex; justify-content: space-between; align-items: center; font-size: 10px; z-index: 2; background: rgba(18,21,29,0.75); padding: 2px 4px; border-radius: 3px; }
-              canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-              .mid-info { border-left: 1px solid #262c3a; border-right: 1px solid #262c3a; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; }
-              .console { flex: 1; display: grid; grid-template-columns: 1fr 220px 1fr; gap: 5px; padding: 5px; min-height: 0; }
-              .deck { background: #171b24; border: 1px solid #2b3344; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
-              .deck-top { display: flex; align-items: center; justify-content: space-around; flex: 1; }
-              .col { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-              .jog { width: 132px; height: 132px; border-radius: 50%; background: #0f1218; display: flex; align-items: center; justify-content: center; position: relative; }
-              .ring-a { border: 4px solid #19e6ff; box-shadow: 0 0 14px rgba(25,230,255,0.4); }
-              .ring-b { border: 4px solid #ff2a85; box-shadow: 0 0 14px rgba(255,42,133,0.4); }
-              .disc { width: 112px; height: 112px; border-radius: 50%; background: repeating-radial-gradient(#161920 0px, #161920 3px, #222733 4px, #161920 5px); display: flex; align-items: center; justify-content: center; position: relative; }
-              .needle { position: absolute; top: 3px; left: 50%; width: 3px; height: 18px; background: #fff; transform: translateX(-50%); }
-              .hub { width: 58px; height: 58px; border-radius: 50%; background: #171b24; border: 2px solid #3c4559; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
-              .pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-              .pad { height: 28px; background: #232936; border: 1px solid #3b4457; border-radius: 4px; color: #fff; font-size: 9px; font-weight: 700; }
-              .on-a { border-color: #19e6ff; color: #19e6ff; background: rgba(25,230,255,0.18); }
-              .on-b { border-color: #ff2a85; color: #ff2a85; background: rgba(255,42,133,0.18); }
-              .mixer { background: #161a22; border: 1px solid #2b3344; border-radius: 8px; padding: 5px; display: flex; flex-direction: column; justify-content: space-between; }
-              .fx-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-              .fx { background: #202532; border: 1px solid #363f54; color: #cbd5e1; font-size: 7px; font-weight: 700; padding: 4px 1px; text-align: center; border-radius: 3px; }
-              .fx.active { border-color: #19e6ff; color: #fff; background: rgba(25,230,255,0.28); }
-              .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; align-items: center; padding: 2px 4px; }
-              .eq-col { display: flex; flex-direction: column; gap: 4px; font-size: 8px; color: #94a3b8; }
-              input[type=range] { width: 100%; accent-color: #19e6ff; }
-              .pink-range { accent-color: #ff2a85 !important; }
-              .cf-wrap { display: flex; align-items: center; gap: 6px; background: #0f1218; padding: 4px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; }
-              .modal { position: fixed; inset: 0; background: rgba(10,12,18,0.96); z-index: 99; display: none; flex-direction: column; padding: 12px; }
-              .modal.open { display: flex; }
-              .card { background: #1a1f2b; border: 1px solid #30394d; border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 11px; }
-            </style>
-          </head>
-          <body>
-            <input type="file" id="fA" accept="audio/*" style="display:none" onchange="loadFile('A', this)" />
-            <input type="file" id="fB" accept="audio/*" style="display:none" onchange="loadFile('B', this)" />
-
-            <div class="top">
-              <div style="display:flex;gap:6px;">
-                <button class="btn gold" onclick="document.getElementById('acad').classList.add('open')">▶ DJ ACADEMY (FR/LN)</button>
-                <button class="btn" onclick="horn()">📯 AIRHORN</button>
-              </div>
-              <strong>DJ NDULE STUDIO</strong>
-              <button class="btn" id="recB" onclick="toggleRec()">● REC</button>
-            </div>
-
-            <div class="waves">
-              <div class="wbox">
-                <canvas id="cA" width="240" height="64"></canvas>
-                <div class="wmeta">
-                  <span style="color:#19e6ff;font-weight:700" id="tA">Deck A • Afrobeat</span>
-                  <button class="btn" style="padding:2px 5px" onclick="document.getElementById('fA').click()">+ MP3</button>
-                </div>
-              </div>
-              <div class="mid-info">
-                <span style="color:#19e6ff" id="bpmTopA">118.0 BPM</span>
-                <span style="color:#ff2a85" id="bpmTopB">128.0 BPM</span>
-              </div>
-              <div class="wbox">
-                <canvas id="cB" width="240" height="64"></canvas>
-                <div class="wmeta">
-                  <span style="color:#ff2a85;font-weight:700" id="tB">Deck B • Ndombolo</span>
-                  <button class="btn" style="padding:2px 5px" onclick="document.getElementById('fB').click()">+ MP3</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="console">
-              <div class="deck">
-                <div class="deck-top">
-                  <div class="col">
-                    <button class="btn" onclick="pitch('A', 0.5)">+</button>
-                    <button class="btn" onclick="pitch('A', -0.5)">-</button>
-                    <button class="btn" style="color:#19e6ff" onclick="sync('A')">SYNC</button>
-                  </div>
-                  <div class="jog ring-a">
-                    <div class="disc" id="dA">
-                      <div class="needle"></div>
-                      <div class="hub">
-                        <strong id="bA" style="font-size:13px">118.0</strong>
-                        <span style="font-size:7px;color:#8892a6">BPM</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <button class="btn" onclick="beat('A','afro')">AFRO</button>
-                    <button class="btn" onclick="beat('A','ndom')">NDOM</button>
-                    <button class="btn" onclick="beat('A','hous')">HOUS</button>
-                  </div>
-                </div>
-                <div class="pads">
-                  <button class="pad" onclick="cue('A')">CUE</button>
-                  <button class="pad" id="pA" onclick="play('A')">▶/❚❚</button>
-                  <button class="pad" id="lA" onclick="loop('A')">LOOP</button>
-                  <button class="pad" onclick="hot('A')">HOT</button>
-                </div>
-              </div>
-
-              <div class="mixer">
-                <div class="fx-row">
-                  <div class="fx" onclick="fx(this,'ECHO')">ECHO</div>
-                  <div class="fx" onclick="fx(this,'FILTER')">FILTER</div>
-                  <div class="fx" onclick="fx(this,'DELAY')">DELAY</div>
-                  <div class="fx" style="color:#ff6b6b" onclick="fx(this,'OFF')">OFF</div>
-                </div>
-                <div class="eq-grid">
-                  <div class="eq-col">
-                    <span>HIGH A</span><input type="range" min="-15" max="15" value="0" oninput="eq('A','high',this.value)">
-                    <span>LOW A</span><input type="range" min="-15" max="15" value="0" oninput="eq('A','low',this.value)">
-                    <span>VOL A</span><input type="range" min="0" max="1" step="0.05" value="0.9" oninput="vol('A',this.value)">
-                  </div>
-                  <div class="eq-col">
-                  
+      - run: |
+          npm init -y
+          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5
+          npx cap init "DJ Ndule" "com.djndule.app" --web-dir=www || true
+          npx cap add android || true
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/g' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dj-ndule-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          
