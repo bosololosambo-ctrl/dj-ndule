@@ -2,7 +2,7 @@ name: Build DJ Ndule APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -10,47 +10,77 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Récupérer le code source
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Installer Node.js 18
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 18
 
-      - name: Setup Java JDK 17
+      - name: Installer Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Initialize Capacitor & Android Project
+      - name: Vérifier et préparer le dossier www
         run: |
-          echo '{"name":"dj-ndule","version":"1.0.0","dependencies":{}}' > package.json
-          npm install @capacitor/core@5.7.0 @capacitor/cli@5.7.0 @capacitor/android@5.7.0
-          npx cap init "DJ Ndule" "com.bosololosambo.djndule" --web-dir=www
-          npx cap add android
-          npx cap copy android
+          mkdir -p www
+          if [ -f "index.html" ] && [ ! -f "www/index.html" ]; then
+            cp index.html www/index.html
+          fi
 
-      - name: Generate Custom DJ Ndule Icon
+      - name: Initialiser Capacitor 5 et Android
+        run: |
+          npm init -y
+          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5 @capacitor/assets sharp
+          npx cap init "DJ Ndule" "com.djndule.app" --web-dir=www
+          npx cap add android
+
+      - name: Générer le logo personnalisé (1024x1024)
         run: |
           mkdir -p assets
-          npm install -D sharp @capacitor/assets
-          node -e 'const fs=require("fs"),sharp=require("sharp"),ns="http"+"://www.w3.org/"+"2000/svg";const svg=`<svg xmlns="${ns}" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><radialGradient id="bg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1e2536"/><stop offset="100%" stop-color="#0b0e14"/></radialGradient><linearGradient id="nr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d2ff"/><stop offset="50%" stop-color="#f5b041"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><rect width="1024" height="1024" rx="220" fill="url(#bg)"/><circle cx="512" cy="480" r="330" fill="#11151f" stroke="url(#nr)" stroke-width="28"/><circle cx="512" cy="480" r="270" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="220" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="170" fill="none" stroke="#262f42" stroke-width="4"/><circle cx="512" cy="480" r="112" fill="url(#nr)"/><circle cx="512" cy="480" r="28" fill="#0b0e14"/><rect x="190" y="430" width="20" height="100" rx="10" fill="#00d2ff"/><rect x="230" y="390" width="20" height="180" rx="10" fill="#00d2ff"/><rect x="774" y="390" width="20" height="180" rx="10" fill="#ff2a85"/><rect x="814" y="430" width="20" height="100" rx="10" fill="#ff2a85"/><text x="512" y="916" font-family="DejaVu Sans, Arial, sans-serif" font-size="88" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="6">DJ <tspan fill="#00d2ff">NDULE</tspan></text></svg>`;fs.writeFileSync("assets/logo.svg",svg);sharp("assets/logo.svg").resize(1024,1024).png().toFile("assets/logo.png").then(()=>console.log("Icon OK")).catch(e=>{console.error(e);process.exit(1);});'
+          cat << 'EOF' > assets/logo.svg
+          <svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
+            <defs>
+              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f131a"/>
+                <stop offset="100%" stop-color="#1e2636"/>
+              </linearGradient>
+              <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00e5ff"/>
+                <stop offset="100%" stop-color="#ff2a85"/>
+              </linearGradient>
+            </defs>
+            <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+            <circle cx="512" cy="512" r="360" fill="none" stroke="url(#neon)" stroke-width="32"/>
+            <circle cx="512" cy="512" r="240" fill="none" stroke="#2c3545" stroke-width="16" stroke-dasharray="30 20"/>
+            <circle cx="512" cy="512" r="110" fill="url(#neon)"/>
+            <circle cx="512" cy="512" r="32" fill="#0f131a"/>
+          </svg>
+          EOF
+          node -e "const sharp = require('sharp'); sharp('assets/logo.svg').png().toFile('assets/logo.png');"
           npx capacitor-assets generate --android
 
-      - name: Add Android Audio & Storage Permissions
+      - name: Verrouiller l'écran en Paysage (Landscape) et ajouter permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" \/>\n    <application/' $MANIFEST
+          if [ -f "$MANIFEST" ]; then
+            sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/g' "$MANIFEST"
+            sed -i 's/<application/<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" \/>\n    <application/g' "$MANIFEST"
+          fi
 
-      - name: Build Debug APK
+      - name: Synchroniser les fichiers web avec Android
+        run: npx cap sync android
+
+      - name: Compiler l'APK Debug
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Publier l'APK compilé
         uses: actions/upload-artifact@v4
         with:
           name: dj-ndule-apk
