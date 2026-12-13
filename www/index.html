@@ -1,392 +1,159 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DJ Ndule Pro</title>
-  <style>
-    :root {
-      --bg-dark: #11151c;
-      --panel-bg: #181d26;
-      --panel-border: #28303d;
-      --cyan: #00d2ff;
-      --pink: #ff2a7a;
-      --gold: #f59e0b;
-      --green: #10b981;
-      --text: #e2e8f0;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DJ Ndule Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#0c0f15;color:#e2e8f0;font-family:sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;width:100%;height:100%;background:#11151d}
+.top{height:28px;background:#090c10;border-bottom:1px solid #242c3a;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-size:10px}
+.row{display:flex;align-items:center;gap:4px}
+button,select,.lbl-btn{background:#1e2532;border:1px solid #334155;color:#fff;border-radius:4px;padding:2px 6px;font-size:9px;font-weight:700;cursor:pointer}
+.gold{border-color:#f59e0b;color:#f59e0b}
+.waves{height:44px;background:#0a0d12;border-bottom:1px solid #242c3a;display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;padding:2px 6px;gap:4px;font-size:9px}
+canvas{width:100%;height:38px;background:#06080b;border:1px solid #1e2633;border-radius:3px}
+.grid{flex:1;display:grid;grid-template-columns:1.15fr 1.25fr 1.15fr;gap:4px;padding:4px;overflow:hidden}
+.panel{background:#171c26;border:1px solid #283141;border-radius:6px;padding:4px;display:flex;flex-direction:column;justify-content:space-between}
+.jog-area{display:flex;align-items:center;justify-content:space-around}
+.jog{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#1e2530 30%,#0c0f14 32%,#151a24 65%,#0a0d12 68%);border:3px solid #00d2ff;box-shadow:0 0 10px rgba(0,210,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.jog.b{border-color:#ff2a7a;box-shadow:0 0 10px rgba(255,42,122,.3)}
+.needle{position:absolute;top:3px;left:50%;width:2px;height:18px;background:#fff;transform-origin:50% 43px}
+.spin .needle{animation:sp 1.8s linear infinite}
+@keyframes sp{100%{transform:rotate(360deg)}}
+.pitch{writing-mode:bt-lr;-webkit-appearance:slider-vertical;width:14px;height:70px;accent-color:#00d2ff}
+.b .pitch{accent-color:#ff2a7a}
+.btns4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.tbtn{padding:5px 1px;font-size:9px;background:#222938}
+.on-a{background:#00d2ff!important;color:#000!important}
+.on-b{background:#ff2a7a!important;color:#fff!important}
+.fxbox{background:#0e1219;border:1px solid #283141;border-radius:4px;padding:3px}
+.fxgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:2px}
+.fx{padding:3px 1px;font-size:8px;background:#1c2331}
+.mixcols{flex:1;display:grid;grid-template-columns:1fr 18px 1fr;gap:3px;align-items:center;margin:2px 0}
+.strip{background:#11151e;padding:2px;border-radius:4px;display:flex;flex-direction:column;gap:2px;font-size:7.5px;text-align:center}
+.strip input{width:100%;height:10px}
+.vu{height:100%;display:flex;gap:2px;justify-content:center}
+.vbar{width:5px;height:100%;background:#080a0e;display:flex;flex-direction:column-reverse;gap:1px}
+.vseg{flex:1;background:#1e293b}
+.g{background:#22c55e}.y{background:#eab308}.r{background:#ef4444}
+.cf{display:flex;align-items:center;gap:4px;background:#0d1117;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:800}
+.cf input{flex:1;height:14px}
+.bot{height:24px;background:#090c10;border-top:1px solid #242c3a;display:grid;grid-template-columns:repeat(4,1fr);font-size:9px;font-weight:700}
+.tab{display:flex;align-items:center;justify-content:center;border-right:1px solid #1e2532;color:#94a3b8}
+.tab.act{color:#fff;background:#181f2c;border-top:2px solid #00d2ff}
+#modal{display:none;position:fixed;inset:28px 0 24px 0;background:#0d1118;z-index:50;padding:6px;flex-direction:column}
+.mgrid{flex:1;display:grid;grid-template-columns:180px 1fr;gap:6px;overflow:hidden;margin-top:4px}
+.mlist{overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.mitem{text-align:left;padding:5px;font-size:9.5px;background:#171d28}
+.mitem.act{border-color:#00d2ff;background:#1e293b}
+.mcard{background:#151b26;border:1px solid #2d3748;border-radius:5px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;font-size:10.5px;line-height:1.4}
+.fbox{background:#0b0e14;padding:6px;border-left:3px solid #00d2ff;border-radius:4px}
+.fbox b{color:#f59e0b}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#toast{display:none;position:fixed;top:30px;left:50%;transform:translateX(-50%);background:#0f766e;border:1px solid #00d2ff;padding:3px 8px;border-radius:12px;font-size:9px;z-index:60;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="row">
+      <b style="color:#00d2ff">🎧 DJ NDULE</b>
+      <button class="gold" onclick="openAcad()">▶ DJ ACADEMY</button>
+      <button id="recB" onclick="toggleRec()">⏺ REC MIX</button>
+      <button id="wavB" style="display:none;background:#059669" onclick="saveWav()">💾 WAV</button>
+    </div>
+    <div class="row">
+      <span style="color:#64748b">MASTER</span>
+      <button onclick="toggleLang()" id="langB">🌐 FR / LN</button>
+    </div>
+  </div>
 
-    /* FORCER LE PAYSAGE MEME SI LE TELEPHONE EST TENU DEBOUT */
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #0b0e13;
-      color: var(--text);
-      font-family: 'Segoe UI', Roboto, sans-serif;
-      overflow: hidden;
-    }
-    @media screen and (orientation: portrait) {
-      #appRoot {
-        transform: rotate(90deg);
-        transform-origin: bottom left;
-        position: absolute;
-        top: -100vw;
-        left: 0;
-        width: 100vh;
-        height: 100vw;
-      }
-    }
-    @media screen and (orientation: landscape) {
-      #appRoot {
-        width: 100vw;
-        height: 100vh;
-      }
-    }
+  <div id="toast"><span id="tTxt"></span><button onclick="donePrac()">✅ Valider</button><button onclick="stopPrac()">✕</button></div>
 
-    #appRoot {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-dark);
-    }
+  <div class="waves">
+    <div><div id="mA" style="color:#00d2ff;font-weight:700">Deck A • Afrobeat</div><div id="mB" style="color:#ff2a7a;font-weight:700">Deck B • House</div></div>
+    <canvas id="cv" width="300" height="38"></canvas>
+    <div style="text-align:right"><div id="bA">105.0 BPM</div><div id="bB">124.0 BPM</div></div>
+  </div>
 
-    /* TOP BAR */
-    .topbar {
-      height: 30px;
-      background: #0d1016;
-      border-bottom: 1px solid var(--panel-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      font-size: 11px;
-    }
-    .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
-    .btn-top {
-      background: #1e2430;
-      border: 1px solid #333e50;
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-acad-top {
-      background: linear-gradient(180deg, #2b3240, #1a1f29);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-    .led-meter-top {
-      display: flex; gap: 2px;
-    }
-    .led-dot { width: 4px; height: 8px; background: #1e293b; border-radius: 1px; }
-    .led-dot.on-g { background: #22c55e; }
-    .led-dot.on-y { background: #eab308; }
-    .led-dot.on-r { background: #ef4444; }
+  <div class="grid">
+    <!-- DECK A -->
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <select id="sA" onchange="setStyle('A')"></select>
+        <label class="lbl-btn">📂 MP3<input type="file" accept="audio/*" hidden onchange="loadMp3(event,'A')"></label>
+        <button onclick="sync('A')">SYNC</button>
+      </div>
+      <div class="jog-area">
+        <input type="range" class="pitch" id="pA" min="0.85" max="1.15" step="0.01" value="1" oninput="setPitch('A',this.value)">
+        <div class="jog" id="jA"><div class="needle"></div><b id="jbA" style="font-size:12px">105.0</b><span id="jpA" style="font-size:8px;color:#94a3b8">+0.0%</span></div>
+      </div>
+      <div class="btns4">
+        <button class="tbtn" onclick="cue('A')">CUE</button>
+        <button class="tbtn" id="plA" onclick="play('A')">▶/❚❚</button>
+        <button class="tbtn" onclick="loop('A',1)">IN</button>
+        <button class="tbtn" onclick="loop('A',0)">OUT</button>
+      </div>
+      <div class="btns4">
+        <button class="tbtn" onclick="cue('A')">HOT CUE</button>
+        <button class="tbtn" id="lpA" onclick="loop('A',1)">LOOP 1/2</button>
+        <button class="tbtn" onclick="roll('A')">ROLL</button>
+        <button class="tbtn" onclick="samp(0)">SAMPLER</button>
+      </div>
+    </div>
 
-    /* TRACK INFO & WAVEFORM STRIP */
-    .wave-section {
-      height: 54px;
-      background: #0f131a;
-      border-bottom: 1px solid var(--panel-border);
-      display: grid;
-      grid-template-columns: 1fr 1.6fr 1fr;
-      align-items: center;
-      padding: 2px 8px;
-      gap: 6px;
-    }
-    .track-meta { font-size: 10px; line-height: 1.25; }
-    .track-meta .t-a { color: var(--cyan); font-weight: 700; }
-    .track-meta .t-b { color: var(--pink); font-weight: 700; }
-    .wave-canvas-box {
-      height: 44px;
-      background: #080a0f;
-      border: 1px solid #222a36;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-    canvas { width: 100%; height: 100%; display: block; }
-    .wave-center-line {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff;
-    }
+    <!-- CENTER MIXER + 9 PRO-FX -->
+    <div class="panel">
+      <div class="fxbox">
+        <div class="row" style="justify-content:space-between;font-size:8px"><span>PRO-FX (9)</span><span id="fxLbl" style="color:#00d2ff">OFF</span></div>
+        <div class="fxgrid" id="fxGrid"></div>
+      </div>
+      <div class="mixcols">
+        <div class="strip">
+          <span>HIGH</span><input type="range" min="-15" max="15" value="0" oninput="eq('A','high',this.value)">
+          <span>MID</span><input type="range" min="-15" max="15" value="0" oninput="eq('A','mid',this.value)">
+          <span>LOW</span><input type="range" min="-15" max="15" value="0" oninput="eq('A','low',this.value)">
+          <span>FILTER</span><input type="range" min="-1" max="1" step="0.05" value="0" oninput="flt('A',this.value)">
+        </div>
+        <div class="vu"><div class="vbar" id="vA"></div><div class="vbar" id="vB"></div></div>
+        <div class="strip">
+          <span>HIGH</span><input type="range" min="-15" max="15" value="0" oninput="eq('B','high',this.value)">
+          <span>MID</span><input type="range" min="-15" max="15" value="0" oninput="eq('B','mid',this.value)">
+          <span>LOW</span><input type="range" min="-15" max="15" value="0" oninput="eq('B','low',this.value)">
+          <span>FILTER</span><input type="range" min="-1" max="1" step="0.05" value="0" oninput="flt('B',this.value)">
+        </div>
+      </div>
+      <div class="cf"><span>A</span><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="cf(this.value)"><span>B</span></div>
+    </div>
 
-    /* MAIN DECKS + MIXER AREA */
-    .main-area {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 1.25fr 1.15fr;
-      gap: 4px;
-      padding: 4px;
-      overflow: hidden;
-    }
+    <!-- DECK B -->
+    <div class="panel b">
+      <div class="row" style="justify-content:space-between">
+        <select id="sB" onchange="setStyle('B')"></select>
+        <label class="lbl-btn">📂 MP3<input type="file" accept="audio/*" hidden onchange="loadMp3(event,'B')"></label>
+        <button onclick="sync('B')">SYNC</button>
+      </div>
+      <div class="jog-area">
+        <div class="jog b" id="jB"><div class="needle"></div><b id="jbB" style="font-size:12px">124.0</b><span id="jpB" style="font-size:8px;color:#94a3b8">+0.0%</span></div>
+        <input type="range" class="pitch" id="pB" min="0.85" max="1.15" step="0.01" value="1" oninput="setPitch('B',this.value)">
+      </div>
+      <div class="btns4">
+        <button class="tbtn" onclick="cue('B')">CUE</button>
+        <button class="tbtn" id="plB" onclick="play('B')">▶/❚❚</button>
+        <button class="tbtn" onclick="loop('B',1)">IN</button>
+        <button class="tbtn" onclick="loop('B',0)">OUT</button>
+      </div>
+      <div class="btns4">
+        <button class="tbtn" onclick="cue('B')">HOT CUE</button>
+        <button class="tbtn" id="lpB" onclick="loop('B',1)">LOOP 1/2</button>
+        <button class="tbtn" onclick="roll('B')">ROLL</button>
+        <button class="tbtn" onclick="samp(1)">SAMPLER</button>
+      </div>
+    </div>
+  </div>
 
-    /* DECK PANEL */
-    .deck-panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      padding: 4px 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .deck-top-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 3px;
-    }
-    select.style-select {
-      background: #0f131a;
-      color: #fff;
-      border: 1px solid #334155;
-      border-radius: 4px;
-      font-size: 9px;
-      padding: 2px 4px;
-      max-width: 95px;
-    }
-    .mini-btn {
-      background: #232a36;
-      border: 1px solid #384354;
-      color: #cbd5e1;
-      font-size: 9px;
-      padding: 2px 5px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-    .mini-btn.active-cyan { background: var(--cyan); color: #000; border-color: var(--cyan); }
-    .mini-btn.active-pink { background: var(--pink); color: #fff; border-color: var(--pink); }
-
-    /* JOG WHEEL + PITCH */
-    .jog-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin: 2px 0;
-    }
-    .pitch-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .pitch-slider {
-      writing-mode: bt-lr;
-      -webkit-appearance: slider-vertical;
-      width: 16px;
-      height: 78px;
-      accent-color: var(--cyan);
-    }
-    .deck-b .pitch-slider { accent-color: var(--pink); }
-
-    .jog-wheel {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #1e2530 28%, #0d1016 30%, #161b24 62%, #0b0e13 66%);
-      border: 4px solid var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.35), inset 0 0 10px #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .deck-b .jog-wheel {
-      border-color: var(--pink);
-      box-shadow: 0 0 12px rgba(255, 42, 122, 0.35), inset 0 0 10px #000;
-    }
-    .jog-needle {
-      position: absolute;
-      top: 4px;
-      left: 50%;
-      width: 3px;
-      height: 22px;
-      background: #fff;
-      transform-origin: 50% 50px;
-    }
-    .jog-wheel.spinning .jog-needle {
-      animation: spinNeedle 1.8s linear infinite;
-    }
-    @keyframes spinNeedle { 100% { transform: rotate(360deg); } }
-
-    .jog-center {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #0d1117;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-    .jog-bpm { font-size: 13px; font-weight: 800; color: #fff; line-height: 1; }
-    .jog-sub { font-size: 8px; color: var(--muted); }
-
-    /* TRANSPORT & PADS */
-    .transport-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 0.8fr 0.8fr;
-      gap: 3px;
-    }
-    .t-btn {
-      background: #232a36;
-      border: 1px solid #384354;
-      color: #fff;
-      padding: 5px 2px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .t-play-a.playing { background: var(--cyan); color: #000; }
-    .t-play-b.playing { background: var(--pink); color: #fff; }
-
-    .pads-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
-    }
-    .pad-btn {
-      background: #141922;
-      border: 1px solid #2d3748;
-      color: #cbd5e1;
-      padding: 4px 1px;
-      border-radius: 4px;
-      font-size: 8.5px;
-      font-weight: 700;
-    }
-    .pad-btn.active { border-color: var(--gold); color: var(--gold); background: #262115; }
-
-    /* CENTER MIXER + PRO-FX */
-    .center-mixer {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .pro-fx-box {
-      background: #10141c;
-      border: 1px solid #2a3342;
-      border-radius: 5px;
-      padding: 3px 4px;
-    }
-    .fx-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9px;
-      font-weight: 800;
-      color: #94a3b8;
-      margin-bottom: 3px;
-    }
-    .fx-9-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-    }
-    .fx-chip {
-      background: #1d2432;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 3px 1px;
-      border-radius: 3px;
-      text-align: center;
-    }
-    .fx-chip.active {
-      background: var(--cyan);
-      color: #000;
-      border-color: #fff;
-    }
-
-    .mixer-channels {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 22px 1fr;
-      gap: 3px;
-      align-items: center;
-      margin: 2px 0;
-    }
-    .ch-strip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      background: #12161f;
-      padding: 3px;
-      border-radius: 4px;
-    }
-    .knob-item {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 7.5px;
-      color: #94a3b8;
-    }
-    .knob-item input[type="range"] {
-      width: 90%;
-      height: 11px;
-      accent-color: var(--cyan);
-    }
-    .ch-b .knob-item input[type="range"] { accent-color: var(--pink); }
-
-    .vu-col {
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      gap: 3px;
-      padding: 4px 0;
-    }
-    .vu-bar {
-      width: 5px;
-      height: 100%;
-      background: #090c10;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 1px;
-      padding: 1px;
-    }
-    .vu-seg { flex: 1; background: #1e293b; border-radius: 1px; }
-    .vu-seg.lit-g { background: #22c55e; }
-    .vu-seg.lit-y { background: #eab308; }
-    .vu-seg.lit-r { background: #ef4444; }
-
-    .cf-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #0e1219;
-      padding: 3px 6px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .cf-row input { flex: 1; height: 16px; accent-color: #cbd5e1; }
-
-    /* BOTTOM NAV BAR (LIKE PHOTO) */
-    .bottombar {
-      height: 26px;
-      background: #0b0e14;
-      border-top: 1px solid var(--panel-border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      font-size: 9.5px;
-      font-weight: 700;
-    }
-    .nav-tab {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    
+  <div class="bot">
+    <div class="tab act" onclick="closeAcad(this)">🎛️ DECKS</div>
+      
