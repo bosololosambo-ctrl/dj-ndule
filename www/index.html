@@ -1,205 +1,286 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DJ NDULE PRO</title>
-<style>
-  :root {
-    --bg-dark: #0b0e14;
-    --panel-bg: #131822;
-    --panel-border: #232b3a;
-    --cyan: #00d2ff;
-    --cyan-glow: rgba(0, 210, 255, 0.4);
-    --pink: #ff2a85;
-    --pink-glow: rgba(255, 42, 133, 0.4);
-    --gold: #f5b041;
-    --text-main: #e2e8f0;
-    --text-dim: #7f8ea3;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    width: 100%; height: 100%; background: var(--bg-dark); color: var(--text-main);
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; overflow: hidden;
-  }
-
-  /* FORCE PAYSAGE SI LE TELEPHONE EST EN PORTRAIT */
-  #app {
-    width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  @media screen and (orientation: portrait) {
-    #app {
-      width: 100vh; height: 100vw;
-      transform: rotate(90deg); transform-origin: top left;
-      position: absolute; top: 0; left: 100vw;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DJ Ndule</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: sans-serif;
+      background-color: #111;
+      color: #fff;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-  }
+    /* BARRE SUPÉRIEURE */
+    .top-bar {
+      height: 38px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .btn-gold {
+      background: #222;
+      border: 1.5px solid #f5d442;
+      color: #f5d442;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .btn-rec {
+      background: #400;
+      border: 1.5px solid #f33;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .btn-rec.active { background: #f00; }
 
-  /* 1. BARRE SUPERIEURE */
-  .top-bar {
-    height: 34px; background: #080a0f; border-bottom: 1px solid var(--panel-border);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 11px;
-  }
-  .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
-  .btn-top {
-    background: #1b2230; border: 1px solid #323e54; color: #fff; padding: 3px 8px;
-    border-radius: 4px; font-weight: bold; font-size: 10px; cursor: pointer;
-  }
-  .btn-academy {
-    background: linear-gradient(180deg, #3b2e14, #241b09); border: 1px solid var(--gold);
-    color: var(--gold); padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; cursor: pointer;
-  }
-  .master-knob-wrap { display: flex; align-items: center; gap: 6px; }
-  .vu-horiz { display: flex; gap: 2px; height: 10px; align-items: center; }
-  .vu-seg { width: 4px; height: 8px; background: #1e2636; border-radius: 1px; }
-  .vu-seg.on-g { background: #00e676; box-shadow: 0 0 4px #00e676; }
-  .vu-seg.on-y { background: #ffea00; }
-  .vu-seg.on-r { background: #ff1744; }
+    /* ONDES */
+    .wave-bar {
+      height: 44px;
+      background: #080808;
+      display: flex;
+      border-bottom: 1px solid #333;
+    }
+    .wave-box { flex: 1; position: relative; border-right: 1px solid #222; }
+    canvas { width: 100%; height: 100%; display: block; }
 
-  /* 2. ZONE INFOS & FORMES D'ONDE */
-  .wave-zone {
-    height: 62px; background: #0e121a; border-bottom: 1px solid var(--panel-border);
-    display: flex; flex-direction: column;
-  }
-  .wave-top {
-    height: 28px; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 8px; border-bottom: 1px solid #1a212e; font-size: 10px;
-  }
-  .track-titles { width: 32%; overflow: hidden; white-space: nowrap; }
-  .t-a { color: var(--cyan); font-weight: bold; }
-  .t-b { color: var(--pink); font-weight: bold; }
-  .bpm-center { width: 16%; text-align: center; font-weight: bold; line-height: 1.2; }
-  .overview-waves { width: 50%; height: 22px; background: #07090d; border-radius: 3px; position: relative; }
-  .wave-bottom {
-    height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; gap: 4px;
-  }
-  .zoom-box {
-    flex: 1; height: 28px; background: #07090d; border-radius: 3px; position: relative; overflow: hidden;
-    border: 1px solid #1c2433;
-  }
-  .time-badge {
-    position: absolute; bottom: 1px; right: 4px; font-size: 9px; background: rgba(0,0,0,0.75);
-    padding: 0 3px; border-radius: 2px; font-family: monospace;
-  }
-  canvas.wave-cv { width: 100%; height: 100%; display: block; }
+    /* CONSOLE PRINCIPALE */
+    .console {
+      flex: 1;
+      display: flex;
+      padding: 6px;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .deck {
+      flex: 1;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .deck-a { background: linear-gradient(180deg, #002b55, #00152b); border: 1px solid #0066cc; }
+    .deck-b { background: linear-gradient(180deg, #661a36, #330d1b); border: 1px solid #cc3366; }
 
-  /* 3. ZONE PRINCIPALE (PLATINE A - MIXER/FX - PLATINE B) */
-  .main-console {
-    flex: 1; display: flex; padding: 4px; gap: 4px; overflow: hidden;
-  }
+    .deck-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+    .track-title { font-weight: bold; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-load { background: rgba(255,255,255,0.15); border: 1px solid #fff; color: #fff; padding: 3px 7px; border-radius: 4px; font-size: 10px; }
 
-  /* PLATINES A & B */
-  .deck {
-    flex: 1.15; background: var(--panel-bg); border: 1px solid var(--panel-border);
-    border-radius: 6px; padding: 4px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .deck-upper { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 3px; }
-  .pitch-col {
-    width: 26px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  }
-  .btn-mini {
-    width: 24px; height: 18px; background: #1c2433; border: 1px solid #33415c; color: #fff;
-    border-radius: 3px; font-size: 10px; font-weight: bold; cursor: pointer;
-  }
-  input[type=range].v-slider {
-    -webkit-appearance: none; appearance: none; width: 78px; height: 6px; background: #090c12;
-    border-radius: 3px; transform: rotate(-90deg); border: 1px solid #2a3548;
-  }
-  input[type=range].v-slider::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 14px; height: 20px; background: #cbd5e1; border-radius: 2px; border: 1px solid #000;
-  }
+    .jog-zone { display: flex; align-items: center; justify-content: space-around; my: 4px; }
+    .jog {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #333 20%, #111 70%, #444 100%);
+      border: 3px solid #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+      position: relative;
+    }
+    .jog::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0af;
+    }
+    .deck-b .jog::after { background: #f48; }
 
-  /* JOG WHEEL */
-  .jog-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .jog-top-row { width: 100%; display: flex; justify-content: space-between; padding: 0 4px; margin-bottom: 2px; }
-  .jog-wheel {
-    width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle, #1c222d 38%, #0d1017 70%, #1a202c 100%);
-    display: flex; align-items: center; justify-content: center; position: relative;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
-  }
-  .deck-a .jog-wheel { border: 3px solid var(--cyan); box-shadow: 0 0 12px var(--cyan-glow); }
-  .deck-b .jog-wheel { border: 3px solid var(--pink); box-shadow: 0 0 12px var(--pink-glow); }
-  .jog-needle {
-    position: absolute; top: 4px; left: 50%; width: 3px; height: 24px; margin-left: -1.5px;
-    background: #fff; border-radius: 2px; transform-origin: 50% 50px;
-  }
-  .jog-center {
-    width: 58px; height: 58px; border-radius: 50%; background: #090c12; border: 1px solid #2d3748;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2;
-  }
-  .jog-bpm { font-size: 13px; font-weight: bold; color: #fff; }
-  .jog-pitch { font-size: 8px; color: var(--text-dim); }
-  .jog-bot-row { width: 100%; display: flex; justify-content: space-between; padding: 0 2px; margin-top: 2px; }
+    .controls-row { display: flex; gap: 4px; justify-content: space-between; }
+    .btn-ctrl {
+      flex: 1;
+      padding: 7px 2px;
+      background: #222;
+      border: 1px solid #555;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .btn-play.playing { background: #0c6; color: #000; border-color: #0f8; }
 
-  .pill-btn {
-    background: #1c2433; border: 1px solid #33415c; color: var(--text-main); font-size: 8px;
-    font-weight: bold; padding: 2px 5px; border-radius: 3px; cursor: pointer;
-  }
-  .pill-btn.active-c { background: var(--cyan); color: #000; border-color: #fff; }
-  .pill-btn.active-p { background: var(--pink); color: #fff; border-color: #fff; }
-  .pill-btn.load-btn { background: #263147; border-color: var(--gold); color: var(--gold); }
+    /* MIXER CENTRAL & PRO-FX */
+    .mixer {
+      width: 190px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .fx-btn {
+      background: #282828;
+      border: 1px solid #444;
+      color: #ccc;
+      font-size: 9px;
+      padding: 5px 1px;
+      border-radius: 3px;
+      text-align: center;
+    }
+    .fx-btn.active { background: #0af; color: #000; font-weight: bold; border-color: #fff; }
 
-  /* TRANSPORT & PADS */
-  .transport-row, .pads-row {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 3px;
-  }
-  .t-btn {
-    height: 22px; background: #1b2230; border: 1px solid #323e54; color: #fff;
-    border-radius: 4px; font-size: 9px; font-weight: bold; cursor: pointer;
-  }
-  .deck-a .t-btn.play-active { background: var(--cyan); color: #000; box-shadow: 0 0 8px var(--cyan); }
-  .deck-b .t-btn.play-active { background: var(--pink); color: #fff; box-shadow: 0 0 8px var(--pink); }
-  .pad-btn {
-    height: 24px; background: #141a24; border: 1px solid #2b364a; color: #cbd5e1;
-    border-radius: 4px; font-size: 8px; font-weight: bold; line-height: 1.05; cursor: pointer;
-  }
-  .deck-a .pad-btn { border-bottom: 2px solid var(--cyan); }
-  .deck-b .pad-btn { border-bottom: 2px solid var(--pink); }
-  .pad-btn.lit { background: #2d3b55; color: #fff; }
+    .faders-row { display: flex; justify-content: space-around; align-items: center; flex: 1; padding: 4px 0; }
+    .fader-col { display: flex; flex-direction: column; align-items: center; font-size: 9px; color: #aaa; }
+    input[type=range].v-slider {
+      writing-mode: bt-lr;
+      -webkit-appearance: slider-vertical;
+      width: 24px;
+      height: 75px;
+    }
+    .crossfader-box { text-align: center; font-size: 9px; color: #aaa; }
+    .crossfader-box input { width: 100%; }
 
-  /* COLONNE CENTRALE : PRO-FX + MIXER */
-  .center-col {
-    flex: 1.05; display: flex; flex-direction: column; gap: 4px;
-  }
-  .fx-rack {
-    background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 6px; padding: 4px;
-  }
-  .fx-header { text-align: center; font-size: 8px; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 2px; }
-  .fx-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-bottom: 4px; }
-  .fx-btn {
-    background: #1a212e; border: 1px solid #2e3a4f; color: #cbd5e1; font-size: 7px;
-    font-weight: bold; padding: 3px 1px; border-radius: 3px; cursor: pointer;
-  }
-  .fx-btn.selected { border-color: var(--cyan); color: var(--cyan); background: #122836; }
-  .fx-controls { display: flex; align-items: center; justify-content: space-between; gap: 3px; }
-  .beat-group { display: flex; gap: 2px; }
-  .beat-btn {
-    background: #1a212e; border: 1px solid #2e3a4f; color: #cbd5e1; font-size: 8px; padding: 2px 4px; border-radius: 2px;
-  }
-  .beat-btn.active { background: var(--cyan); color: #000; font-weight: bold; }
-  .fx-on-btn {
-    background: #1a212e; border: 1px solid #3a4760; color: #fff; font-size: 8px; font-weight: bold;
-    padding: 3px 6px; border-radius: 3px; cursor: pointer;
-  }
-  .fx-on-btn.on { background: var(--gold); color: #000; box-shadow: 0 0 6px var(--gold); }
+    /* MODALE ACADEMY */
+    #academy-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 99;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f5d442; padding-bottom: 8px; margin-bottom: 10px; }
+    .lesson-card { background: #222; padding: 10px; border-radius: 6px; margin-bottom: 8px; border-left: 3px solid #f5d442; font-size: 13px; }
+  </style>
+</head>
+<body>
 
-  /* MIXER */
-  .mixer-box {
-    flex: 1; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 6px;
-    padding: 4px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .mixer-channels { flex: 1; display: flex; justify-content: space-between; align-items: stretch; }
-  .ch-fader-wrap { width: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .vu-vert {
-    width: 8px; display: flex; flex-direction: column-reverse; gap: 2px; justify-content: center; padding: 4px 0;
-  }
-  .vu-v-seg { width: 8px; height: 5px; background: #1d2533; border-radius: 1px; }
-  .knobs-col {
-    display: flex; flex-direction: column; align-items: center; justify-content: space-around; flex: 1;
-  }
-  .knob-unit { display: flex; flex-direction: column; align-items: center; }
-  .knob-lbl { font-size: 7px; color: var(--text-dim); margin-top: 1px; }
-  input[type=range].mini-knob {
-    -webkit-appearance: none; appearance: none; width: 42px; height: 4px; background: #090c12; border-radius: 2px;
-  }
-  input[type=range].mini-knob::-webkit-slider-thumb {
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      <button class="btn-gold" onclick="openAcademy()">DJ ACADEMY (FR/LN)</button>
+    </div>
+    <div>MASTER: <span id="bpm-val">124.0</span> BPM</div>
+    <div>
+      <button id="btn-rec" class="btn-rec" onclick="toggleRec()">REC</button>
+    </div>
+  </div>
+
+  <!-- WAVEFORMS -->
+  <div class="wave-bar">
+    <div class="wave-box"><canvas id="waveA"></canvas></div>
+    <div class="wave-box"><canvas id="waveB"></canvas></div>
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="console">
+    <!-- DECK A -->
+    <div class="deck deck-a">
+      <div class="deck-header">
+        <span class="track-title" id="titleA">Beat Afrobeat 124</span>
+        <label class="btn-load">MP3 <input type="file" accept="audio/*" style="display:none" onchange="loadFile(event, 'A')"></label>
+      </div>
+      <div class="jog-zone">
+        <div class="jog" id="jogA">DECK A</div>
+        <div style="font-size:10px;">
+          <div>BPM: <b id="bpmA">124</b></div>
+          <button class="btn-ctrl" style="margin-top:6px;" onclick="syncDeck('A')">SYNC</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-ctrl" onclick="cueDeck('A')">CUE</button>
+        <button class="btn-ctrl btn-play" id="playA" onclick="togglePlay('A')">PLAY</button>
+        <button class="btn-ctrl" onclick="loopDeck('A')">LOOP</button>
+      </div>
+    </div>
+
+    <!-- CENTRAL MIXER + PRO-FX -->
+    <div class="mixer">
+      <div style="font-size:9px; text-align:center; color:#0af; font-weight:bold;">PRO-FX RACK</div>
+      <div class="fx-grid" id="fx-grid">
+        <div class="fx-btn" onclick="toggleFx(this, 'ECHO')">ECHO</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'REVERB')">REVERB</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'DELAY')">DELAY</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'FILTER')">FILTER</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'FLANGER')">FLANGER</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'PHASER')">PHASER</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'ROLL')">ROLL</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'CRUSH')">CRUSH</div>
+        <div class="fx-btn" onclick="toggleFx(this, 'BRAKE')">BRAKE</div>
+      </div>
+
+      <div class="faders-row">
+        <div class="fader-col">
+          <span>VOL A</span>
+          <input type="range" class="v-slider" min="0" max="1" step="0.05" value="0.9" oninput="setVol('A', this.value)">
+        </div>
+        <div class="fader-col">
+          <span>BASS A</span>
+          <input type="range" class="v-slider" min="-20" max="10" step="1" value="0" oninput="setBass('A', this.value)">
+        </div>
+        <div class="fader-col">
+          <span>BASS B</span>
+          <input type="range" class="v-slider" min="-20" max="10" step="1" value="0" oninput="setBass('B', this.value)">
+        </div>
+        <div class="fader-col">
+          <span>VOL B</span>
+          <input type="range" class="v-slider" min="0" max="1" step="0.05" value="0.9" oninput="setVol('B', this.value)">
+        </div>
+      </div>
+
+      <div class="crossfader-box">
+        <div>CROSSFADER A &lt;---&gt; B</div>
+        <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setCrossfader(this.value)">
+      </div>
+    </div>
+
+    <!-- DECK B -->
+    <div class="deck deck-b">
+      <div class="deck-header">
+        <span class="track-title" id="titleB">Beat Ndombolo 126</span>
+        <label class="btn-load">MP3 <input type="file" accept="audio/*" style="display:none" onchange="loadFile(event, 'B')"></label>
+      </div>
+      <div class="jog-zone">
+        <div style="font-size:10px;">
+          <div>BPM: <b id="bpmB">126</b></div>
+          <button class="btn-ctrl" style="margin-top:6px;" onclick="syncDeck('B')">SYNC</button>
+        </div>
+        <div class="jog" id="jogB">DECK B</div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-ctrl" onclick="cueDeck('B')">CUE</button>
+        <button class="btn-ctrl btn-play" id="playB" onclick="togglePlay('B')">PLAY</button>
+        <button class="btn-ctrl" onclick="loopDeck('B')">LOOP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DJ ACADEMY MODAL -->
+  <div id="academy-modal">
+    <div class="modal-header">
+      <strong style="color:#f5d442;">DJ ACADEMY — FR / LINGALA</strong>
+      <button class="btn-gold" onclick="closeAcademy()">FERMER / KOKANGA</button>
+    </div>
+    <div class="lesson-card">
+      <b>1. Beatmatching &amp; BPM :</b> Aligne le tempo des deux platines avec SYNC.<br>
+      <i>Lingala :</i> Kokokanisa mbangu ya banzembo mibale na bouton SYNC.
+    </div>
+    <div class="lesson-card">
+      <b>2. Bass Swap (EQ) :</b> Baisse BASS B avant de monter le volume de B, puis échange les basses.<br>
+  
