@@ -3,445 +3,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DJ Ndule Pro Console</title>
+<title>DJ Ndule Pro</title>
 <style>
-  :root {
-    --bg-dark: #16181d;
-    --panel-bg: #1e2128;
-    --panel-border: #2c313c;
-    --cyan: #00d8ff;
-    --cyan-glow: rgba(0, 216, 255, 0.45);
-    --pink: #ff2a7a;
-    --pink-glow: rgba(255, 42, 122, 0.45);
-    --gold: #e5b84b;
-    --text-main: #e6e9ef;
-    --text-dim: #7b8394;
-  }
-
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    user-select: none;
     -webkit-user-select: none;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    font-family: Arial, Helvetica, sans-serif;
   }
-
   html, body {
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: var(--bg-dark);
-    color: var(--text-main);
-  }
-
-  #app {
-    display: flex;
-    flex-direction: column;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 50% 30%, #252932 0%, #14161b 100%);
+    background-color: #14161b;
+    color: #ffffff;
+    overflow: hidden;
   }
-
-  /* ================= 1. TOP BAR ================= */
-  .top-bar {
-    height: 7.5%;
-    min-height: 30px;
-    background: linear-gradient(180deg, #272b34 0%, #1b1e24 100%);
-    border-bottom: 1px solid #0e1013;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 12px;
+  table.main-layout {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #16181e;
   }
-
-  .top-left, .top-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* 1. TOP BAR */
+  .top-row {
+    height: 34px;
+    background: #20242c;
+    border-bottom: 1px solid #0b0c0f;
   }
-
+  .top-row td {
+    padding: 0 8px;
+    vertical-align: middle;
+  }
   .btn-top {
-    background: linear-gradient(180deg, #2e333e 0%, #1f232b 100%);
-    border: 1px solid #3c4250;
+    display: inline-block;
+    background: #2b303b;
+    border: 1px solid #444b5c;
     color: #fff;
     font-size: 10px;
-    font-weight: 700;
-    padding: 4px 10px;
+    font-weight: bold;
+    padding: 4px 9px;
     border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    cursor: pointer;
   }
-
-  .btn-academy {
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    box-shadow: 0 0 8px rgba(229, 184, 75, 0.25);
+  .btn-gold {
+    border: 1px solid #e5b84b;
+    color: #e5b84b;
+    margin-left: 6px;
   }
-
-  .top-center-knob {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #4a505e, #181a20);
-    border: 2px solid #111317;
-    position: relative;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.7);
-  }
-  .top-center-knob::after {
-    content: '';
-    position: absolute;
-    top: 2px; left: 50%;
-    transform: translateX(-50%);
-    width: 2px; height: 7px;
-    background: #fff;
-  }
-
-  .master-out-box {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .master-meter {
+    display: inline-block;
+    vertical-align: middle;
     font-size: 8px;
-    color: var(--text-dim);
-    font-weight: 700;
-    text-align: right;
-    line-height: 1.1;
-  }
-
-  .master-leds {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .led-row {
-    display: flex;
-    gap: 1.5px;
-  }
-  .m-led {
-    width: 3px;
-    height: 4px;
-    background: #2c313a;
-    border-radius: 1px;
-  }
-  .m-led.g { background: #2ecc71; }
-  .m-led.y { background: #f1c40f; }
-  .m-led.r { background: #e74c3c; }
-
-  .top-icon {
-    font-size: 13px;
     color: #9aa3b2;
-    cursor: pointer;
+    text-align: right;
+    margin-right: 6px;
   }
+  .led-strip {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .led {
+    display: inline-block;
+    width: 3px;
+    height: 7px;
+    margin-right: 1px;
+    background: #2ecc71;
+  }
+  .led.y { background: #f1c40f; }
+  .led.r { background: #e74c3c; }
 
-  /* ================= 2. TRACK INFO & WAVEFORMS ================= */
-  .wave-section {
-    height: 18.5%;
-    min-height: 68px;
-    background: #121418;
-    border-bottom: 1px solid #2b303a;
-    display: flex;
-    flex-direction: column;
+  /* 2. WAVEFORM & TRACK BAR */
+  .wave-row {
+    height: 68px;
+    background: #111317;
+    border-bottom: 1px solid #2d323e;
   }
-
-  .track-header {
-    height: 44%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 12px;
-    background: linear-gradient(180deg, #1b1e25 0%, #14171c 100%);
-    border-bottom: 1px solid #22262f;
+  .track-bar {
+    height: 28px;
+    background: #191c23;
+    padding: 2px 8px;
+    font-size: 9px;
+    border-bottom: 1px solid #252932;
   }
-
-  .track-titles {
-    width: 38%;
-    font-size: 9.5px;
-    line-height: 1.25;
-  }
-  .t-deck { color: var(--cyan); font-weight: 700; font-size: 8.5px; }
-  .t-song1 { color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .t-song2 { color: #8c95a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .bpm-keys {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 10px;
-    font-weight: 700;
-    margin-right: 8px;
-  }
-  .bk-row { display: flex; gap: 6px; align-items: center; }
-  .key-a { color: var(--cyan); font-size: 9px; }
-  .key-b { color: var(--pink); font-size: 9px; }
-
-  .mini-overview {
-    flex: 1;
-    height: 82%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #0d0f12;
-    border: 1px solid #252932;
-    border-radius: 3px;
-    padding: 2px 4px;
-    position: relative;
-  }
-  .mini-overview canvas {
+  .wave-boxes {
+    height: 40px;
     width: 100%;
-    height: 46%;
-    display: block;
+    display: table;
+    table-layout: fixed;
   }
-
-  .main-waveforms {
-    height: 56%;
-    display: flex;
+  .wave-cell {
+    display: table-cell;
+    width: 50%;
+    height: 40px;
     position: relative;
+    border-right: 1px solid #2d323e;
     background: #0b0d10;
   }
-  .wave-half {
-    width: 50%;
-    height: 100%;
-    position: relative;
-    border-right: 1px solid #2c313c;
-  }
-  .wave-half:last-child { border-right: none; }
-  .wave-half canvas {
+  .wave-cell canvas {
     width: 100%;
-    height: 100%;
+    height: 40px;
     display: block;
   }
-  .playhead {
+  .cursor-line {
     position: absolute;
-    top: 0; bottom: 0;
-    left: 48%;
+    top: 0;
+    bottom: 0;
+    left: 50%;
     width: 2px;
     background: #ffffff;
-    box-shadow: 0 0 6px #fff;
   }
-  .time-badge {
+  .time-txt {
     position: absolute;
     bottom: 2px;
     right: 6px;
     font-size: 9px;
-    font-weight: 700;
-    color: #d0d6e0;
-    background: rgba(11, 13, 16, 0.75);
+    font-weight: bold;
+    background: rgba(0,0,0,0.7);
     padding: 1px 4px;
-    border-radius: 2px;
   }
 
-  /* ================= 3. CONSOLE MAIN BODY ================= */
-  .console-body {
-    height: 67%;
-    display: flex;
-    padding: 5px 8px;
-    gap: 6px;
-    background: linear-gradient(180deg, #1d2027 0%, #15171c 100%);
+  /* 3. CONSOLE DECKS & MIXER */
+  .console-row {
+    vertical-align: top;
+    padding: 4px;
   }
-
-  /* --- DECKS (LEFT & RIGHT) --- */
-  .deck-panel {
-    width: 34.5%;
-    background: linear-gradient(180deg, #21252d 0%, #181b21 100%);
-    border: 1px solid #2f3440;
+  table.console-grid {
+    width: 100%;
+    height: 100%;
+    border-collapse: separate;
+    border-spacing: 4px 0;
+    table-layout: fixed;
+  }
+  .deck-box {
+    width: 34%;
+    background: #1e222a;
+    border: 1px solid #323846;
     border-radius: 6px;
+    padding: 4px;
+    vertical-align: top;
+  }
+  .mixer-box {
+    width: 32%;
+    background: #1c2027;
+    border: 1px solid #323846;
+    border-radius: 6px;
+    padding: 4px;
+    vertical-align: top;
+  }
+
+  /* JOG WHEEL */
+  .jog-wrap {
+    width: 112px;
+    height: 112px;
+    margin: 2px auto;
+    border-radius: 50%;
+    background: #111317;
     padding: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-  }
-
-  .deck-top {
-    height: 68%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     position: relative;
   }
-
-  /* Pitch Slider Column */
-  .pitch-col {
-    width: 14%;
+  .jog-cyan {
+    border: 3px solid #00d8ff;
+    box-shadow: 0 0 10px rgba(0,216,255,0.4);
+  }
+  .jog-pink {
+    border: 3px solid #ff2a7a;
+    box-shadow: 0 0 10px rgba(255,42,122,0.4);
+  }
+  .jog-inner {
+    width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2px 0;
-  }
-
-  .btn-pm {
-    width: 22px;
-    height: 18px;
-    background: #262a33;
-    border: 1px solid #3a404e;
-    color: #cfd6e3;
-    font-size: 11px;
-    font-weight: 700;
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
-  .pitch-track {
-    flex: 1;
-    width: 22px;
-    margin: 4px 0;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .pitch-groove {
-    width: 3px;
-    height: 100%;
-    background: #0d0f13;
-    border-radius: 2px;
-    position: relative;
-  }
-  .pitch-ticks {
-    position: absolute;
-    inset: 4px 2px;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      #525a6b 0px,
-      #525a6b 1px,
-      transparent 1px,
-      transparent 8px
-    );
-    opacity: 0.6;
-  }
-  .pitch-cap {
-    position: absolute;
-    top: 46%;
-    width: 20px;
-    height: 11px;
-    background: linear-gradient(180deg, #4b5262 0%, #272b34 100%);
-    border: 1px solid #111317;
-    border-radius: 2px;
-    box-shadow: 0 2px 3px rgba(0,0,0,0.8);
-  }
-  .pitch-cap::after {
-    content: '';
-    position: absolute;
-    top: 4px; left: 2px; right: 2px;
-    height: 1.5px;
-    background: #fff;
-  }
-
-  /* Jog Wheel Center */
-  .jog-area {
-    width: 68%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
-  .jog-outer {
-    aspect-ratio: 1 / 1;
-    height: 94%;
-    max-width: 100%;
     border-radius: 50%;
-    background: #121418;
-    padding: 5px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.75);
-  }
-
-  .jog-ring-cyan {
-    border: 3px solid var(--cyan);
-    box-shadow: 0 0 14px var(--cyan-glow), inset 0 0 10px var(--cyan-glow);
-  }
-  .jog-ring-pink {
-    border: 3px solid var(--pink);
-    box-shadow: 0 0 14px var(--pink-glow), inset 0 0 10px var(--pink-glow);
-  }
-
-  .jog-ticks {
-    position: absolute;
-    inset: 3px;
-    border-radius: 50%;
-    border: 4px dashed rgba(255,255,255,0.22);
-  }
-
-  .jog-vinyl {
-    width: 82%;
-    height: 82%;
-    border-radius: 50%;
-    background: repeating-radial-gradient(
-      circle at center,
-      #191c22 0px,
-      #191c22 2px,
-      #111317 3px,
-      #111317 4px
-    );
-    border: 2px solid #2c313c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
-  /* Tonearm needle indicator */
-  .needle-line {
-    position: absolute;
-    top: -6%;
-    right: 22%;
-    width: 3px;
-    height: 44%;
-    background: linear-gradient(180deg, #9aa3b2, #fff);
-    transform-origin: top center;
-    transform: rotate(28deg);
-    border-radius: 2px;
-    box-shadow: 0 0 4px rgba(255,255,255,0.6);
-  }
-
-  .jog-center-display {
-    width: 56%;
-    height: 56%;
-    border-radius: 50%;
-    background: radial-gradient(circle, #1c2028 0%, #0e1014 100%);
-    border: 1.5px solid #353b48;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: #181b22;
+    border: 2px solid #2d3340;
     text-align: center;
-    z-index: 2;
+    padding-top: 18px;
+    position: relative;
   }
-  .jog-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    margin-bottom: 1px;
+  .jog-bpm {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
   }
-  .jog-bpm { font-size: 13px; font-weight: 800; color: #fff; line-height: 1; }
-  .jog-sub { font-size: 6.5px; color: var(--text-dim); font-weight: 700; margin-top: 1px; }
-  .jog-pitch { font-size: 8px; font-weight: 700; color: #cfd6e3; }
-
-  /* Deck Side Controls (Keylock / Master / Sync / Tap) */
-  .deck-side-col {
-    width: 16%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2px 0;
+  .jog-lbl {
+    font-size: 7px;
+    color: #8c95a6;
+  }
+  .jog-pitch {
+    font-size: 9px;
+    font-weight: bold;
+    color: #d0d6e0;
+    margin-top: 2px;
   }
 
-  .btn-keylock {
-    width: 34px;
-    height: 24px;
+  /* PITCH & SIDE BUTTONS */
+  .side-btn {
+    display: block;
+    width: 100%;
+    background: #272c36;
+    border: 1px solid #3e4554;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 8px;
+    font-weight: bold;
+    text-align: center;
+    padding: 4px 0;
+    margin-bottom: 4px;
+  }
+  .pitch-bar {
+    width: 6px;
+    height: 62px;
+    background: #0d0f12;
+    margin: 3px auto;
+    position: relative;
+    border-radius: 3px;
+  }
+  .pitch-thumb {
+    width: 18px;
+    height: 10px;
+    background: #555e70;
+    border: 1px solid #111;
+    position: absolute;
+    left: -6px;
+    top: 26px;
+    border-radius: 2px;
+  }
+
+  /* 8 PERFORMANCE PADS */
+  table.pads-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+    margin-top: 4px;
+    table-layout: fixed;
+  }
+  .pad {
+    background: #262b35;
+    border: 1px solid #3d4454;
+    border-radius: 4px;
+    color: #e6e9ef;
+    font-size: 8px;
+    font-weight: bold;
+    text-align: center;
+    height: 25px;
+    vertical-align: middle;
+  }
+  .pad-cyan { border-bottom: 2px solid #00d8ff; }
+  .pad-pink { border-bottom: 2px solid #ff2a7a; }
+
+  /* PRO-FX & MIXER */
+  .fx-panel {
+    background: #16191f;
+    border: 1px solid #2d323e;
+    border-radius: 4px;
+    padding: 3px;
+    margin-bottom: 4px;
+  }
+  .fx-tag {
+    display: inline-block;
+    width: 15.2%;
     background: #232730;
+    border: 1px solid #3d4454;
+    border-radius: 2px;
+    font-size: 6.5px;
+    font-weight: bold;
+    text-align: center;
+    padding: 3px 0;
+    color: #cfd6e3;
+  }
+  .knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2b303c;
+    border: 2px solid #00d8ff;
+    margin: 2px auto;
+    position: relative;
+  }
+  .knob.pink { border-color: #ff2a7a; }
+  .knob-line {
+    width: 2px;
+    height: 7px;
+    background: #fff;
+    margin: 1px auto 0;
+  }
+  .knob-txt {
+    font-size: 6.5px;
+    color: #9aa3b2;
+    text-align: center;
+    font-weight: bold;
+  }
+  .vol-track {
+    width: 6px;
+    height: 82px;
+    background: #0c0e12;
+    margin: 4px auto;
+    position: relative;
+    border-radius: 3px;
+  }
+  .vol-thumb {
+    width: 20px;
+    height: 12px;
+    background: #555e70;
+    border: 1px solid #000;
+    position: absolute;
+    left: -7px;
+    top: 18px;
+    border-radius: 2px;
+  }
+  .cf-bar {
+    width: 76%;
+    height: 5px;
+    background: #0c0e12;
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+  .cf-thumb {
+    width: 14px;
+    height: 16px;
+    background: #555e70;
+    border: 1px solid #000;
+    position: absolute;
+    left: 45%;
+    top: -6px;
+    border-radius: 2px;
+  }
+
+  /* 4. BOTTOM NAV */
+  .bot-row {
+    height: 28px;
+    background: #191c23;
+    border-top: 1px solid #2d323e;
+  }
+  .bot-row td {
+    text-align: center;
+    font-size: 9px;
+    font-weight: bold;
+    color: #8c95a6;
+  }
+</style>
+</head>
+<body>
+
+<table class="main-layout">
+  <!-- 1. TOP BAR -->
+  <tr class="top-row">
+    <td style="width:45%;">
+      <span class="btn-top">BPM</span>
+      <span class="btn-top btn-gold">&#9654; DJ ACADEMY</span>
+    </td>
+    <td style="width:10%; text-align:center;">
+      <div style="width:18px;height:18px;border-radius:50%;background:#343a46;border:1px solid #555;margin:auto;"></div>
+    </td>
+    <td style="width:45%; text-align:right;">
+      <span class="master-meter">MASTER<br>OUT</span>
+      <span class="led-strip">
+        <span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span>
+        <span class="led"></span><span class="led"></span><span class="led y"></span><span class="led y"></span><span class="led r"></span>
+      </span>
+    </td>
+  </tr>
+
+  <!-- 2. WAVEFORMS -->
+  <tr class="wave-row">
+    <td colspan="3" style="padding:0;">
+      <div class="track-bar">
+        <span style="color:#00d8ff;font-weight:bold;">Deck A</span> &nbsp;
+        <span style="color:#fff;font-weight:bold;">Neon Pulse - Extended Mix</span> &nbsp;|&nbsp;
+        <span style="color:#ff2a7a;font-weight:bold;">Deck B</span> &nbsp;
+        <span style="color:#aeb6c4;">Solar Flare - Original Mix</span>
+        <span style="float:right;font-weight:bold;">
+          <span style="color:#00d8ff;">124.0 4A</span> &nbsp;&nbsp;
+          <span style="color:#ff2a7a;">126.5 7B</span>
+        </span>
+      </div>
+      <div class="wave-boxes">
+        <div class="wave-cell">
+          <canvas id="waveA"></canvas>
+          <div class="cursor-line"></div>
+          <div class="time-txt">02:41 / 05:14</div>
+        </div>
+        <div class="wave-cell">
+          <canvas id="waveB"></canvas>
+          <div class="cursor-line"></div>
+          <div class="time-txt">01:18 / 04:45</div>
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- 3. CONSOLE -->
+  <tr class="console-row">
+    <td colspan="3">
+      <table class="console-grid">
+        <tr>
+          <!-- DECK A (CYAN) -->
+          <td class="deck-box">
+            <table style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="width:20%;text-align:center;">
+                  <div class="side-btn">+</div>
+                  <div class="pitch-bar"><div class="pitch-thumb"></div></div>
+                  <div class="side-btn">-</div>
+                </td>
+                <td style="width:58%;text-align:center;">
+                  <div class="jog-wrap jog-cyan">
+                    <div class="jog-inner">
+                      <div style="width:8px;height:8px;border-radius:50%;background:#00d8ff;margin:0 auto 2px;"></div>
+                      <div class="jog-bpm">124.0</div>
+                      <div class="jog-lbl">BPM</div>
+                      <div class="jog-pitch">+0.0%</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="width:22%;text-align:center;">
+                  <div class="side-btn" style="font-size:6.5px;">KEYLOCK</div>
+                  <div style="font-size:7px;color:#7b8394;margin:14px 0;">EQ</div>
   
