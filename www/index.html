@@ -1,290 +1,106 @@
-<!-- ===================================================================== -->
-<!-- MODULE COMPLET & AUTONOME : DJ ACADEMY PRO (FRANÇAIS / LINGALA)       -->
-<!-- ===================================================================== -->
-<style>
-  #academyModal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 8, 15, 0.98);
-    z-index: 9999;
-    flex-direction: column;
-    color: #fff;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  }
-  #academyModal.open { display: flex; }
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DJ Ndule</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body { background: #0b0e14; color: #ffffff; font-family: sans-serif; overflow: hidden; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+    #err-box { display: none; background: #d90429; color: #fff; padding: 8px; font-size: 12px; z-index: 9999; }
+    .topbar { height: 14%; background: #151a24; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 2px solid #2b3344; }
+    .logo { font-weight: bold; font-size: 18px; color: #00f5d4; }
+    .console { height: 86%; display: flex; width: 100%; }
+    .deck { width: 38%; height: 100%; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .deck-a { background: #0f1c2e; border-right: 2px solid #00bbf9; }
+    .deck-b { background: #261124; border-left: 2px solid #f15bb5; }
+    .mixer { width: 24%; height: 100%; background: #14171f; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+    .btn { padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; color: #fff; cursor: pointer; }
+    .btn-play { background: #00b4d8; width: 100%; }
+    .btn-play-b { background: #f15bb5; width: 100%; }
+    .btn-load { background: #333c4d; width: 100%; font-size: 12px; }
+    input[type="range"] { width: 100%; }
+  </style>
+</head>
+<body>
 
-  .acad-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 14px;
-    background: #0f172a;
-    border-bottom: 2px solid #f59e0b;
-    flex-shrink: 0;
-  }
-  .acad-title {
-    font-weight: 800;
-    font-size: 13px;
-    color: #f59e0b;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .acad-progress-pill {
-    background: rgba(16, 185, 129, 0.15);
-    color: #10b981;
-    border: 1px solid #10b981;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 10px;
-  }
-  .acad-controls { display: flex; gap: 6px; align-items: center; }
+  <div id="err-box"></div>
 
-  .lang-btn, .close-acad-btn {
-    border: none;
-    border-radius: 6px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
-  .lang-btn.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
-  .close-acad-btn { background: #ef4444; color: #fff; }
+  <div class="topbar">
+    <div class="logo">🎧 DJ NDULE</div>
+    <div id="status" style="font-size:12px; color:#aaa;">Prêt (Mode Hors-Ligne)</div>
+  </div>
 
-  .acad-body {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-  }
-  .acad-sidebar {
-    width: 36%;
-    background: #090d16;
-    border-right: 1px solid #1e293b;
-    overflow-y: auto;
-    padding: 8px;
-  }
-  .mod-group-title {
-    font-size: 10px;
-    text-transform: uppercase;
-    color: #38bdf8;
-    font-weight: 800;
-    margin: 10px 0 5px;
-    padding-left: 4px;
-    letter-spacing: 0.4px;
-  }
-  .mod-group-title:first-child { margin-top: 2px; }
-
-  .lesson-item {
-    background: #131c2e;
-    border: 1px solid #1e293b;
-    border-radius: 6px;
-    padding: 7px 8px;
-    margin-bottom: 5px;
-    font-size: 11px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
-  .lesson-item.active {
-    border-color: #f59e0b;
-    background: #271f10;
-    color: #fde68a;
-    font-weight: 600;
-  }
-  .lesson-item.done { border-left: 3px solid #10b981; }
-
-  .acad-content {
-    flex: 1;
-    padding: 12px 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #0b1120;
-  }
-  .lesson-badge {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-bottom: 4px;
-  }
-  .lesson-h2 { font-size: 15px; margin: 2px 0 8px; color: #fff; }
-
-  .acad-card {
-    background: #111827;
-    border: 1px solid #1f2937;
-    border-radius: 8px;
-    padding: 9px 11px;
-    margin-bottom: 7px;
-    font-size: 12px;
-    line-height: 1.45;
-    color: #e2e8f0;
-  }
-  .acad-card strong {
-    color: #f59e0b;
-    display: block;
-    margin-bottom: 2px;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-  .acad-card.practice-card { border-color: #2563eb; background: rgba(37, 99, 235, 0.08); }
-  .acad-card.practice-card strong { color: #60a5fa; }
-  .acad-card.pro-tip { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
-  .acad-card.pro-tip strong { color: #34d399; }
-
-  .acad-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 6px;
-    padding-top: 8px;
-    border-top: 1px solid #1e293b;
-  }
-  .btn-nav {
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .btn-practice {
-    flex: 2;
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 8px;
-    font-weight: 700;
-    font-size: 11.5px;
-    cursor: pointer;
-  }
-  .btn-complete {
-    flex: 1.2;
-    background: #10b981;
-    color: #000;
-    border: none;
-    border-radius: 6px;
-    padding: 8px;
-    font-weight: 800;
-    font-size: 11.5px;
-    cursor: pointer;
-  }
-
-  /* Bannière d'exercice en direct au-dessus de la console */
-  #livePracticeBanner {
-    display: none;
-    position: fixed;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    border: 2px solid #f59e0b;
-    color: #fff;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    z-index: 9500;
-    align-items: center;
-    gap: 8px;
-    max-width: 92%;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.85);
-  }
-  #livePracticeBanner.active { display: flex; }
-  #livePracticeText {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-</style>
-
-<!-- BANNIÈRE EXERCICE EN DIRECT -->
-<div id="livePracticeBanner">
-  <span id="livePracticeText">Exercice en cours...</span>
-  <button onclick="reopenAcademy()" style="background:#f59e0b;color:#000;border:none;border-radius:10px;padding:3px 9px;font-weight:800;font-size:10px;flex-shrink:0;">Cours</button>
-  <button onclick="closePracticeBanner()" style="background:#ef4444;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;flex-shrink:0;">✕</button>
-</div>
-
-<!-- MODALE DJ ACADEMY -->
-<div id="academyModal">
-  <div class="acad-header">
-    <div class="acad-title">
-      <span>🎓 DJ ACADEMY — NDULE PRO</span>
-      <span class="acad-progress-pill" id="acadProgressBadge">0 / 25</span>
+  <div class="console">
+    <!-- DECK A -->
+    <div class="deck deck-a">
+      <div style="color:#00bbf9; font-weight:bold;" id="title-a">DECK A - Aucun son</div>
+      <input type="file" id="file-a" accept="audio/*" style="display:none;">
+      <button class="btn btn-load" onclick="document.getElementById('file-a').click()">📂 CHARGER MP3 (A)</button>
+      <button class="btn btn-play" id="play-a" onclick="togglePlay('a')">▶ PLAY / PAUSE</button>
     </div>
-    <div class="acad-controls">
-      <button class="lang-btn active" id="btnLangFR" onclick="setAcademyLang('fr')">FRANÇAIS</button>
-      <button class="lang-btn" id="btnLangLN" onclick="setAcademyLang('ln')">LINGALA</button>
-      <button class="close-acad-btn" onclick="closeAcademy()">✕ FERMER</button>
+
+    <!-- MIXER -->
+    <div class="mixer">
+      <div style="font-size:12px; color:#aaa;">CROSSFADER</div>
+      <input type="range" id="crossfader" min="0" max="1" step="0.01" value="0.5" oninput="updateCrossfader()">
+      <div style="font-size:11px; color:#00f5d4;">A ◄───┼───► B</div>
+    </div>
+
+    <!-- DECK B -->
+    <div class="deck deck-b">
+      <div style="color:#f15bb5; font-weight:bold;" id="title-b">DECK B - Aucun son</div>
+      <input type="file" id="file-b" accept="audio/*" style="display:none;">
+      <button class="btn btn-load" onclick="document.getElementById('file-b').click()">📂 CHARGER MP3 (B)</button>
+      <button class="btn btn-play-b" id="play-b" onclick="togglePlay('b')">▶ PLAY / PAUSE</button>
     </div>
   </div>
-  <div class="acad-body">
-    <div class="acad-sidebar" id="acadSidebar"></div>
-    <div class="acad-content" id="acadContent"></div>
-  </div>
-</div>
 
-<script>
-(function() {
-  let acadLang = 'fr';
-  let currentLessonIdx = 0;
-  let completedLessons = JSON.parse(localStorage.getItem('dj_ndule_academy_v2') || '[]');
+  <script>
+    window.onerror = function(msg, url, line) {
+      var box = document.getElementById('err-box');
+      box.style.display = 'block';
+      box.innerHTML += 'Erreur L.' + line + ': ' + msg + '<br>';
+    };
 
-  const academyLessons = [
-    // ================= MODULE 1 : DÉBUTANT =================
-    {
-      mod_fr: "Module 1 : Débutant — Les Bases du Mixage",
-      mod_ln: "Etape 1 : Mobandeli — Mibeko ya Mixage",
-      title_fr: "1.1 Découverte de la console DJ Ndule",
-      title_ln: "1.1 Koyeba esaleli ya DJ Ndule",
-      theory_fr: "Rôle des platines (Deck A à gauche et Deck B à droite), des faders de volume verticaux, du crossfader central et des boutons Play/Cue.",
-      theory_ln: "Mosala ya ba platines (Deck A na loboko ya mwasi, Deck B na mobali), ba faders ya volume, crossfader ya katikati pe bouton Play/Cue.",
-      practice_fr: "Charger une piste sur le Deck A, lancer la lecture et déplacer le crossfader de gauche à droite.",
-      practice_ln: "Tia nzembo na Deck A, beta yango pe tambwisa crossfader banda loboko ya mwasi tii na mobali.",
-      tip_fr: "Objectif : Comprendre la console et enchaîner deux morceaux sans décalage.",
-      tip_ln: "Mokano : Koyeba table de mixage pe kokangisa banzembo mibale kozanga kokata rythme."
-    },
-    {
-      mod_fr: "Module 1 : Débutant — Les Bases du Mixage",
-      mod_ln: "Etape 1 : Mobandeli — Mibeko ya Mixage",
-      title_fr: "1.2 Comprendre le Tempo (BPM) et les Temps",
-      title_ln: "1.2 Koyeba Tempo (BPM) pe Ba Temps",
-      theory_fr: "Qu'est-ce que le BPM ? C'est la vitesse du morceau. Apprenez à compter les 4 temps d'une mesure (1 - 2 - 3 - 4).",
-      theory_ln: "BPM ezali mbangu ya nzembo. Yekola kotanga ba temps 4 ya mesure moko (1 - 2 - 3 - 4).",
-      practice_fr: "Ajuster le curseur de Pitch du Deck B pour égaliser son BPM avec celui du Deck A.",
-      practice_ln: "Bongisa Pitch ya Deck B pona BPM na yango ekokana na oyo ya Deck A.",
-      tip_fr: "Astuce Pro : Deux morceaux calés sur le même BPM gardent la même cadence du début à la fin.",
-      tip_ln: "Mayele ya Pro : Banzembo mibale oyo ezali na BPM moko etambolaka na rythme moko."
-    },
-    {
-      mod_fr: "Module 1 : Débutant — Les Bases du Mixage",
-      mod_ln: "Etape 1 : Mobandeli — Mibeko ya Mixage",
-      title_fr: "1.3 Le Calage Rythmique (Beatmatching)",
-      title_ln: "1.3 Kokokanisa Midundo (Beatmatching)",
-      theory_fr: "Aligner les grosses caisses (kicks) des deux morceaux pour qu'ils tapent exactement ensemble au même instant.",
-      theory_ln: "Kokokanisa ba kicks ya banzembo mibale pona ebeta esika moko na ngonga moko.",
-      practice_fr: "Utiliser le bouton SYNC, puis refaire l'exercice manuellement en ralentissant ou accélérant le plateau tactile (Jog Wheel).",
-      practice_ln: "Fina bouton SYNC, sima meka kosala yango na maboko na kokitisa to komatisa mbangu ya plateau.",
-      tip_fr: "Astuce Pro : Écoutez si les kicks font un double bruit ('ta-tam') ; si oui, recalez légèrement.",
-      tip_ln: "Mayele ya Pro : Yoka malamu soki kicks ezali kobeta mbala mibale ('ta-tam') : bongisa yango."
-    },
-    {
-      mod_fr: "Module 1 : Débutant — Les Bases du Mixage",
-      mod_ln: "Etape 1 : Mobandeli — Mibeko ya Mixage",
-      title_fr: "1.4 La Transition par les Basses (EQ Swap)",
-      title_ln: "1.4 Kolekisa Nzembo na Ba Basses (EQ Swap)",
-      theory_fr: "Pourquoi deux basses qui jouent ensemble créent un son brouillon et saturé. Il faut remplacer une basse par l'autre.",
-      theory_ln: "Ba basses mibale soki ebeti elongo ebebisaka mongongo. Esengeli kolongola moko tango mosusu ezali kokota.",
-      practice_fr: "Baisser le bouton LOW (Basses) du Deck B à zéro, monter son volume à fond, puis inverser les basses des deux platines sur le 1er temps d'une phrase musicale.",
+    var audioA = new Audio();
+    var audioB = new Audio();
+
+    document.getElementById('file-a').addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        audioA.src = URL.createObjectURL(e.target.files[0]);
+        document.getElementById('title-a').innerText = e.target.files[0].name;
+      }
+    });
+
+    document.getElementById('file-b').addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        audioB.src = URL.createObjectURL(e.target.files[0]);
+        document.getElementById('title-b').innerText = e.target.files[0].name;
+      }
+    });
+
+    function togglePlay(deck) {
+      var player = (deck === 'a') ? audioA : audioB;
+      if (!player.src) {
+        document.getElementById('status').innerText = '⚠️ Chargez d’abord un MP3 sur le Deck ' + deck.toUpperCase();
+        return;
+      }
+      if (player.paused) {
+        player.play();
+        document.getElementById('status').innerText = '🔊 Lecture Deck ' + deck.toUpperCase();
+      } else {
+        player.pause();
+        document.getElementById('status').innerText = '⏸ Pause Deck ' + deck.toUpperCase();
+      }
+    }
+
+    function updateCrossfader() {
+      var val = parseFloat(document.getElementById('crossfader').value);
+      audioA.volume = 1 - val;
+      audioB.volume = val;
+    }
+  </script>
+</body>
+        </html>
   
