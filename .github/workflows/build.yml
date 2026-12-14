@@ -15,9 +15,19 @@ jobs:
       - run: |
           npm init -y
           npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5
-          npx cap init "DJ Ndule" "com.djndule.app" --web-dir=www || true
-          npx cap add android || true
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.djndule.app",
+            "appName": "DJ Ndule",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "http"
+            }
+          }
+          EOF
+          npx cap add android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" \/>\n    <application/g' android/app/src/main/AndroidManifest.xml
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
