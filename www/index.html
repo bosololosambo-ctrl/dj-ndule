@@ -3,459 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="screen-orientation" content="landscape">
 <title>DJ Ndule</title>
 <style>
-:root{--bg:#0c0e12;--p:#151922;--p2:#1d222c;--ln:#2a303c;--A:#2fd0ff;--B:#ff4fa0;--Y:#ffb020;--tx:#e8ecf2;--mt:#8a93a3}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
-html,body{height:100%;background:var(--bg);color:var(--tx);font:600 1.9vh/1.2 'Bahnschrift','Segoe UI',system-ui,sans-serif;overflow:hidden}
-button{font:inherit;color:var(--tx);background:linear-gradient(#323946,#222731);border:1px solid #3b4352;border-radius:.8vh;cursor:pointer}
-button:active{filter:brightness(1.4)}
-#rot{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);align-items:center;justify-content:center;text-align:center;padding:8vw;font-size:4vw}
-@media(orientation:portrait){#rot{display:flex}}
-#app{height:100%;display:grid;grid-template-columns:1fr .92fr 1fr;grid-template-rows:9vh 12vh 17vh 1fr 9vh;grid-template-areas:"hd hd hd" "inf inf inf" "wa fx wb" "da mx db" "nav nav nav"}
-header{grid-area:hd;display:flex;align-items:center;gap:1.5vh;padding:0 1.5vh;background:var(--p);border-bottom:1px solid var(--ln)}
-header .sp{flex:1}
-header button{height:6vh;padding:0 2vh}
-#acad{border-color:var(--Y);color:var(--Y)}
-.mt{display:flex;flex-direction:column;gap:.5vh;font-size:1.3vh;color:var(--mt)}.mt div{display:flex;gap:1vh;align-items:center}.mt canvas{width:18vh;height:1vh}
-#inf{grid-area:inf;display:grid;grid-template-columns:1fr 1fr;background:var(--p);border-bottom:1px solid var(--ln);padding:.8vh 1.5vh;gap:2vh}
-.ti{display:flex;justify-content:space-between;gap:1vh}.ti b{font-size:1.5vh}.ti span{font-size:2.3vh}
-.ti p{font-size:2.1vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vh}
-#ov0{display:flex;flex-direction:column;gap:.6vh}#ov0 canvas{width:100%;height:4vh;background:#0a0c10;border-radius:.4vh}
-canvas.w{width:100%;height:100%;display:block;background:#0b0d11}
-#wa{grid-area:wa;position:relative}#wb{grid-area:wb;position:relative}
-.tm{position:absolute;right:1vh;bottom:.5vh;font-size:1.7vh;text-shadow:0 0 .5vh #000}
-#fx{grid-area:fx;background:var(--p);border-left:1px solid var(--ln);border-right:1px solid var(--ln);padding:.8vh 1vh;display:flex;flex-direction:column;gap:.8vh;align-items:center}
-#fx h4{font-size:1.5vh;letter-spacing:.2vh;color:var(--mt)}
-.fb{display:flex;flex-wrap:wrap;gap:.6vh;justify-content:center}
-.fb button{height:3.6vh;padding:0 1vh;font-size:1.4vh;background:#10141a;border-width:2px}
-.fb button.on{box-shadow:0 0 1.2vh currentColor,inset 0 0 1vh currentColor}
-.fr{display:flex;gap:1vh;align-items:center}
-.dv{display:flex;border:1px solid #3b4352;border-radius:.8vh;overflow:hidden}.dv button{border:0;border-radius:0;height:3.6vh;padding:0 .7vh;font-size:1.2vh}.dv button.on{background:#0e5a73;box-shadow:inset 0 -.4vh var(--A)}
-.sw{width:3.4vh;height:4.6vh}.sw.on{border-color:var(--Y);background:#5a3d0a}
-.dk{background:var(--p);padding:1vh;display:flex;gap:1vh;min-height:0}
-#da{grid-area:da}#db{grid-area:db;flex-direction:row-reverse}
-.pc{display:flex;flex-direction:column;align-items:center;gap:.7vh;width:6vh}
-.pc button{width:100%;height:3.6vh;font-size:1.3vh}
-.pc input{flex:1;min-height:0}
-.vf{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;background:transparent;width:5vh}
-.vf::-webkit-slider-runnable-track{width:.8vh;background:#05070a;border-radius:1vh;border:1px solid #333b48}
-.vf::-webkit-slider-thumb{-webkit-appearance:none;width:4.6vh;height:2.8vh;margin-left:-1.9vh;border-radius:.6vh;background:linear-gradient(#aeb6c4,#5b6270 45%,#8d95a3);border:1px solid #222;box-shadow:0 .4vh .8vh #000}
-.hf{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:5vh}
-.hf::-webkit-slider-runnable-track{height:.8vh;background:#05070a;border-radius:1vh;border:1px solid #333b48}
-.hf::-webkit-slider-thumb{-webkit-appearance:none;width:3vh;height:4.6vh;margin-top:-2vh;border-radius:.6vh;background:linear-gradient(90deg,#aeb6c4,#5b6270 45%,#8d95a3);border:1px solid #222;box-shadow:0 .4vh .8vh #000}
-.mid{flex:1;display:flex;flex-direction:column;gap:1vh;min-width:0}
-.pl{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.plat{height:100%;aspect-ratio:1;border-radius:50%;border:.9vh solid var(--c);box-shadow:0 0 2.2vh var(--c),inset 0 0 2vh var(--c);position:relative;background:#06080b;touch-action:none}
-.disc{position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(#10131a 0 .35vh,#181c24 .35vh .7vh);transform:rotate(var(--r,0deg))}
-.disc::after{content:"";position:absolute;left:50%;top:6%;width:.5vh;height:40%;margin-left:-.25vh;background:#f2f4f8;border-radius:1vh;transform-origin:50% 100%;transform:rotate(38deg) translateY(0)}
-.lab{position:absolute;inset:30%;border-radius:50%;border:.5vh solid var(--c);background:#0d1016;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.lab .bp{font-size:3.4vh}.lab small{font-size:1.3vh;color:var(--mt)}
-.tr,.pd{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vh}
-.tr button{height:5vh}
-.pd button{height:5.6vh;background:#10141a;border:2px solid var(--c);font-size:1.4vh;line-height:1.3}
-.pd button.on,.tr .pl2.on{box-shadow:0 0 1.2vh var(--c),inset 0 0 1vh var(--c)}
-.tr .pl2{border:2px solid var(--c)}
-#mx{grid-area:mx;background:var(--p2);padding:1vh;display:flex;flex-direction:column;gap:.8vh;min-height:0}
-.ch{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1vh;min-height:0}
-.cc{display:flex;gap:.8vh;min-height:0;justify-content:space-around}
-.col{display:flex;flex-direction:column;justify-content:space-around;align-items:center}
-.kw{display:flex;flex-direction:column;align-items:center;gap:.3vh}.kw label{font-size:1.25vh;color:var(--mt)}
-.kn{width:5.6vh;height:5.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#454d5b,#171a21);border:.4vh solid var(--c);box-shadow:0 0 1vh var(--c);position:relative;touch-action:none}
-.kn i{position:absolute;left:50%;top:8%;width:.5vh;height:36%;margin-left:-.25vh;border-radius:1vh;background:var(--c);transform-origin:50% 117%;transform:rotate(var(--a,0deg))}
-.vm{width:1.6vh;height:100%;background:#05070a;border-radius:.4vh}
-.cf{display:flex;align-items:center;gap:1.5vh;font-size:2.6vh}
-#nav{grid-area:nav;display:flex;background:var(--p);border-top:1px solid var(--ln)}
-#nav button{flex:1;border:0;border-radius:0;background:none;color:var(--mt);font-size:1.7vh}
-#nav button.on{color:var(--tx);box-shadow:inset 0 .4vh var(--Y)}
-.flash{animation:fl .9s}
-@keyframes fl{30%{outline:.5vh solid var(--Y);outline-offset:-.5vh}}
-#ovl{display:none;position:fixed;inset:0 0 9vh 0;z-index:50;background:rgba(8,10,14,.97);flex-direction:column;padding:1.5vh 3vh}
-#ovl.show{display:flex}
-#ovl .hd{display:flex;gap:1.5vh;align-items:center;margin-bottom:1vh}#ovl .hd h2{flex:1;font-size:2.8vh}
-#ovl .hd button{height:5vh;padding:0 2vh}
-#ovb{flex:1;overflow:auto;display:flex;gap:2vh;min-height:0}
-.lst{display:flex;flex-direction:column;gap:.6vh;overflow:auto;flex:1}
-.lst button{text-align:left;padding:1vh 1.4vh;min-height:4.6vh}
-.lst button.on{border-color:var(--Y)}
-.lst h3{margin-top:1vh;color:var(--Y);font-size:1.8vh}
-.row{display:flex;gap:.8vh;align-items:center;background:var(--p);border-radius:.8vh;padding:.6vh 1vh}.row span{flex:1}.row button{height:4vh;width:6vh}
-.rd{flex:1.3;background:var(--p);border-radius:1vh;padding:2vh;overflow:auto;font-size:2.2vh;line-height:1.5;font-weight:500}.rd h3{margin-bottom:1vh;color:var(--Y)}.rd button{margin-top:2vh;padding:1.2vh 2vh}
-.tabs{display:flex;gap:.6vh;flex-wrap:wrap;margin-bottom:.8vh}.tabs button{padding:.8vh 1.3vh}.tabs button.on{border-color:var(--Y);color:var(--Y)}
-@media(prefers-reduced-motion:reduce){.flash{animation:none}}
-.vd{width:100%;max-height:34vh;aspect-ratio:16/9;background:#000;border-radius:1vh;display:flex;align-items:center;justify-content:center;color:var(--mt);text-align:center;font-size:1.7vh;padding:1vh;margin-bottom:1vh}.sc{font-size:3.6vh;color:var(--Y);margin:1vh 0}.tp{color:var(--Y);font-size:2vh}#pbar{display:none;position:fixed;top:10vh;left:50%;transform:translateX(-50%);z-index:60;gap:1.5vh;align-items:center;background:#2a0f14;border:2px solid #ff4040;border-radius:2vh;padding:.8vh 2vh}#pbar button{height:4.4vh;padding:0 2vh}.fr{flex-wrap:wrap;justify-content:center}
-.spot{outline:.5vh solid var(--Y);outline-offset:-.3vh;box-shadow:0 0 2.5vh var(--Y);animation:pl .9s infinite alternate;z-index:6}.dim{box-shadow:0 0 0 200vmax rgba(0,0,0,.62),0 0 2.5vh var(--Y)}#fng{position:fixed;width:5.5vh;height:5.5vh;margin:-2.7vh 0 0 -2.7vh;border-radius:50%;background:rgba(255,176,32,.4);border:.45vh solid #fff;z-index:80;pointer-events:none;opacity:0;left:50%;top:50%;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),opacity .3s}#fng.tap{animation:tp .6s}@keyframes tp{40%{transform:scale(.55);background:#ffb020}100%{transform:scale(1)}}@keyframes pl{to{outline-color:#fff}}@media(prefers-reduced-motion:reduce){.spot{animation:none}}#tut{display:none;position:fixed;top:9.5vh;left:50%;transform:translateX(-50%);width:84%;z-index:70;background:rgba(10,12,16,.96);border:2px solid var(--Y);border-radius:1.4vh;padding:1vh 1.6vh;flex-direction:column;gap:.8vh}#tcap{font-size:2.2vh;font-weight:500;line-height:1.3}#tbar{height:.6vh;background:#2a303c}#tpg{height:100%;background:var(--Y);width:0;transition:width .4s}#tctl{display:flex;gap:.8vh;align-items:center}#tctl button{height:4.2vh;padding:0 1.4vh;font-size:1.5vh}
-</style>
-</head>
-<body>
-<div id="rot">Tourne ton téléphone en mode paysage<br>Zongisa telefone na paysage</div>
-<div id="app">
-<header>
- <button id="bpmb">BPM</button><button id="acad">DJ ACADEMY</button><span class="sp"></span>
- <div class="mt"><div>MASTER<canvas id="mm"></canvas></div><div>OUT<canvas id="mo"></canvas></div></div>
- <button id="setb">RÉGLAGES</button>
-</header>
-<section id="inf">
- <div><div class="ti"><div><b style="color:var(--A)">Deck A</b><p id="na">Charge un morceau</p></div><span id="ba">--</span></div>
- <div class="ti"><div><b style="color:var(--B)">Deck B</b><p id="nb">Charge un morceau</p></div><span id="bb">--</span></div></div>
- <div id="ov0"><canvas id="oa"></canvas><canvas id="ob"></canvas></div>
-</section>
-<div id="wa"><canvas class="w" id="wva"></canvas><span class="tm" id="ta">00:00 / 00:00</span></div>
-<section id="fx"><h4>PRO-FX</h4><div class="fb" id="fxb"></div>
- <div class="fr"><div id="wd"></div><div class="dv" id="dv"></div><button class="sw" id="fxo" title="FX ON/OFF"></button></div></section>
-<div id="wb"><canvas class="w" id="wvb"></canvas><span class="tm" id="tb">00:00 / 00:00</span></div>
-<section class="dk" id="da"></section>
-<section id="mx"><div class="ch" id="chs"></div><div class="cf"><b style="color:var(--A)">A</b><input class="hf" id="xf" type="range" min="0" max="1" step=".01" value=".5"><b style="color:var(--B)">B</b></div></section>
-<section class="dk" id="db"></section>
-<nav id="nav"></nav>
-</div>
-<div id="ovl"><div class="hd"><h2 id="ovt"></h2><span id="ovx"></span><button id="ovc">Fermer</button></div><div id="ovb"></div></div>
-<div id="tut"><div id="tcap"></div><div id="tbar"><div id="tpg"></div></div><div id="tctl"><button id="tpv">Précédent</button><button id="tpp">Pause</button><button id="tnx">Suivant</button><button id="tvo">Voix : oui</button><span id="tcnt" style="flex:1;text-align:right;color:var(--mt)"></span><button id="tcl">Fermer</button></div></div>
-<div id="pbar"><span id="ptime">● PRATIQUE 00:00</span><button id="pend">Terminer</button></div>
-<input type="file" id="file" accept="audio/*" hidden>
-<script>
-const $=s=>document.querySelector(s),E=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;if(p)p.append(e);return e};
-const CL=['#2fd0ff','#ff4fa0'],FXC=['#2fd0ff','#2fd0ff','#2fd0ff','#ff4fa0','#ff4fa0','#ff4fa0','#ffb020','#ffb020','#ffb020'];
-/* ---------- AUDIO ---------- */
-const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
-const g=(v=1)=>{const n=ctx.createGain();n.gain.value=v;return n},bq=(t,f)=>{const n=ctx.createBiquadFilter();n.type=t;n.frequency.value=f;return n};
-const link=(...n)=>n.reduce((a,b)=>(a.connect(b),b));
-const master=g(.9),comp=ctx.createDynamicsCompressor(),anM=ctx.createAnalyser();anM.fftSize=256;
-link(master,comp,ctx.destination);master.connect(anM);
-const recDst=ctx.createMediaStreamDestination();master.connect(recDst);
-const fxIn=g(),fxWet=g(.4);fxWet.connect(master);
-const D=[0,1].map(i=>{const d={i,c:CL[i],buf:null,src:null,off:0,t0:0,rate:1,bpm:120,playing:false,cue:0,hot:null,loop:false,ls:0,le:0,pk:[],name:'',ang:0,div:1,taps:[],hots:[null,null,null],hs:0};
- d.trim=g();d.hi=bq('highshelf',3500);d.lo=bq('lowshelf',200);d.flt=bq('lowpass',22000);d.ch=g(.8);d.xf=g();d.an=ctx.createAnalyser();d.an.fftSize=256;
- link(d.trim,d.hi,d.lo,d.flt,d.ch,d.xf,master);d.ch.connect(d.an);d.ch.connect(fxIn);return d});
-const FX={};let fxOn=true,fxDiv=1,wetV=.4;
-(function(){const mk=(n,f)=>{const i=g(0);f(i);FX[n]=i;fxIn.connect(i)};
- const dly=(i,max,fb)=>{const d=ctx.createDelay(max),f=g(fb);i.connect(d);d.connect(f);f.connect(d);d.connect(fxWet);return d};
- mk('ECHO',i=>FX.eD=dly(i,3,.55));mk('DELAY',i=>FX.dD=dly(i,3,.25));
- mk('REVERB',i=>{const c=ctx.createConvolver(),n=ctx.sampleRate*2,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let k=0;k<2;k++){const a=b.getChannelData(k);for(let j=0;j<n;j++)a[j]=(Math.random()*2-1)*Math.pow(1-j/n,3)}c.buffer=b;i.connect(c);c.connect(fxWet)});
- const lfo=(f,a,t)=>{const o=ctx.createOscillator(),k=g(a);o.frequency.value=f;o.connect(k);k.connect(t);o.start()};
- mk('FLANGER',i=>{const d=ctx.createDelay(.05),f=g(.6);d.delayTime.value=.004;lfo(.3,.003,d.delayTime);i.connect(d);d.connect(f);f.connect(d);d.connect(fxWet)});
- mk('PHASER',i=>{let p=i;for(let k=0;k<4;k++){const a=bq('allpass',900+k*300);lfo(.4,500,a.frequency);p.connect(a);p=a}p.connect(fxWet);i.connect(fxWet)});
- mk('FILTER',i=>{const b=bq('bandpass',900);b.Q.value=4;lfo(.25,700,b.frequency);i.connect(b);b.connect(fxWet)});
- mk('CRUSH',i=>{const w=ctx.createWaveShaper(),c=new Float32Array(257);for(let k=0;k<257;k++)c[k]=Math.round((k/128-1)*6)/6;w.curve=c;i.connect(w);w.connect(fxWet)});
-})();
-const beat=()=>60/(D[0].bpm*D[0].rate);
-function fxTimes(){FX.eD.delayTime.value=Math.min(2.9,beat()*fxDiv*.75);FX.dD.delayTime.value=Math.min(2.9,beat()*fxDiv*.5)}
-function applyWet(){fxWet.gain.value=fxOn?wetV:0}
-function applyXf(){const x=+$('#xf').value;D[0].xf.gain.value=Math.cos(x*Math.PI/2);D[1].xf.gain.value=Math.sin(x*Math.PI/2)}
-function stopSrc(d){if(d.src){try{d.src.stop()}catch(e){}d.src.disconnect();d.src=null}}
-function pos(d){if(!d.buf)return 0;if(!d.playing)return d.off;let p=d.off+(ctx.currentTime-d.t0)*d.rate;if(d.loop&&p>=d.ls&&d.le>d.ls)p=d.ls+(p-d.ls)%(d.le-d.ls);return p%d.buf.duration}
-function start(d){stopSrc(d);if(!d.buf)return;const s=ctx.createBufferSource();s.buffer=d.buf;s.loop=true;if(d.loop){s.loopStart=d.ls;s.loopEnd=d.le}s.playbackRate.value=d.rate;s.connect(d.trim);d.off%=d.buf.duration;s.start(0,d.off);d.t0=ctx.currentTime;d.src=s;d.playing=true}
-function pause(d){d.off=pos(d);stopSrc(d);d.playing=false}
-function rebase(d){d.off=pos(d);d.t0=ctx.currentTime}
-function seek(d,t){const w=d.playing;d.off=((t%d.buf.duration)+d.buf.duration)%d.buf.duration;d.t0=ctx.currentTime;if(w)start(d)}
-function setRate(d,r){rebase(d);d.rate=r;if(d.src)d.src.playbackRate.value=r}
-function setLoop(d,on,ls,le){rebase(d);d.loop=on;if(on){d.ls=ls;d.le=le}if(d.src){d.src.loopStart=on?d.ls:0;d.src.loopEnd=on?d.le:0}}
-function toggleLoop(d){if(!d.buf)return;if(d.loop)setLoop(d,false);else{const p=pos(d);setLoop(d,true,p,Math.min(d.buf.duration,p+60/d.bpm*d.div))}}
-function peaks(b){const a=b.getChannelData(0),n=Math.ceil(b.duration*50),s=Math.floor(a.length/n),o=new Float32Array(n);for(let i=0;i<n;i++){let m=0;for(let j=0;j<s;j+=4)m=Math.max(m,Math.abs(a[i*s+j]||0));o[i]=m}return o}
-function load(d,buf,name,bpm){pause(d);d.buf=buf;d.off=0;d.cue=0;d.hots=[null,null,null];d.loop=false;if(pr.on)pr.lb.push(bpm);d.bpm=bpm;d.rate=1;d.name=name;d.pk=peaks(buf);$('#p'+d.i).value=0;$('#n'+'ab'[d.i]).textContent=name;fxTimes()}
-/* ---------- TRACKS (synth) ---------- */
-const ST=[['EDM',[126,132],'x...x...x...x...','....x.......x...','..x...x...x...x.',0],['House',[120,126],'x...x...x...x...','....x.......x...','..x...x...x...x.',0],
-['Hip-Hop',[84,96],'x.....x...x.....','....x.......x...','x.x.x.x.x.x.x.x.',1],['Trap',[130,148],'x.......x.x.....','........x.......','xxxxxxxxxxxxxxxx',1],
-['Pop',[100,120],'x...x...x...x...','....x.......x...','x.x.x.x.x.x.x.x.',0],['Drill',[138,146],'x.....x.....x...','........x.......','x.x.xx.x.x.xx.x.',1],
-['Afrobeat',[98,112],'x..x..x...x.x...','....x..x....x...','x.xxx.xxx.xxx.xx',1],['Rumba / Ndombolo',[104,134],'x..x..x.x..x..x.','..x...x...x...x.','x.x.x.x.x.x.x.x.',1],
-['Coupé-décalé / Biama',[124,134],'x...x...x...x...','..x...x.x.x...x.','.xx..xx..xx..xx.',0]];
-const NM=['Pulse','Neon','Solar','Ndule','Kinshasa','Midnight','Flare','Lagos','Matonge','Horizon','Voltage','Sunset','Bantu','Chrome','Echo','Rhythm','Fire','Congo','Aurora','Zenith'];
-const tName=(s,i)=>ST[s][0]+' Base '+String(i+1).padStart(2,'0')+' - '+NM[(i+s*3)%20],tBpm=(s,i)=>Math.round(ST[s][1][0]+(ST[s][1][1]-ST[s][1][0])*i/19);
-function gen(si,i){const[,,K,S,H,bm]=ST[si],bpm=tBpm(si,i),sr=32000,st=60/bpm/4,n=Math.round(st*64*sr),f=new Float32Array(n),mf=m=>440*Math.pow(2,(m-69)/12);
- const add=(t,len,fn)=>{for(let j=0;j<len*sr&&t+j<n;j++)f[t+j]+=fn(j/sr,j)};
- const root=36+((i*5+si*2)%12),sc=[0,0,3,5,7,3,5,10];let q=0;
- for(let bar=0;bar<4;bar++)for(let s=0;s<16;s++){const t=Math.round((bar*16+s)*st*sr);
-  if(K[s]=='x'||(i>9&&s==3+i%5&&bar%2)){let p=0;add(t,.2,x=>{p+=6.283*(48+120*Math.exp(-x*35))/sr;return Math.sin(p)*Math.exp(-x*12)*.9})}
-  if(S[s]=='x')add(t,.15,x=>((Math.random()*2-1)*.5+Math.sin(x*1194)*.3)*Math.exp(-x*22)*.6);
-  if(H[s]=='x'){const v=s%4==2?.35:.2;add(t,.05,x=>{const r=Math.random()*2-1,o=(r-q)*v*Math.exp(-x*70);q=r;return o})}
-  if(bm?K[s]=='x':s%4==2){const fr=mf(root+sc[(bar*2+(s>>3)+i)%8]);add(t,.24,x=>Math.tanh(Math.sin(6.283*fr*x)*2)*.35*Math.exp(-x*5))}
-  if(i%2&&s%8==6){const fr=mf(root+24+sc[(bar+s+i)%8]);add(t,.18,x=>Math.sin(6.283*fr*x)*.18*Math.exp(-x*9))}}
- for(let j=0;j<n;j++)f[j]=Math.tanh(f[j]);const b=ctx.createBuffer(1,n,sr);b.copyToChannel(f,0);return b}
-function loadTrack(d,s,i){load(d,gen(s,i),tName(s,i),tBpm(s,i))}
-/* ---------- UI ---------- */
-function knob(par,lab,min,max,v,cb,c){const w=E('div','kw',par),k=E('div','kn',w);k.innerHTML='<i></i>';k.style.setProperty('--c',c);E('label','',w).textContent=lab;const d0=v;let y0,v0;
- const set=x=>{v=Math.max(min,Math.min(max,x));k.style.setProperty('--a',(-135+270*(v-min)/(max-min))+'deg');cb(v)};set(v);
- k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);y0=e.clientY;v0=v};k.onpointermove=e=>{if(y0!=null)set(v0+(y0-e.clientY)/(innerHeight*.3)*(max-min))};k.onpointerup=()=>y0=null;k.ondblclick=()=>set(d0);w.set=set;return w}
-const mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
-const L='ab';
-D.forEach(d=>{const i=d.i,r=$('#d'+L[i]);r.style.setProperty('--c',d.c);
- r.innerHTML=`<div class="pc"><button id="up${i}" disabled>+</button><input class="vf" id="p${i}" type="range" min="-8" max="8" step=".1" value="0"><button disabled>-</button><button id="sy${i}" style="border-color:${d.c}">SYNC</button><button id="tp${i}" style="border-color:${d.c}">TAP</button></div>
- <div class="mid"><div class="pl"><div class="plat" id="pt${i}"><div class="disc" id="dc${i}"></div><div class="lab"><div class="bp" id="lb${i}">--</div><small>BPM</small><small id="pc${i}">+0.0%</small></div></div></div>
- <div class="tr"><button id="cu${i}">CUE</button><button class="pl2" id="pp${i}">PLAY</button><button id="in${i}">IN</button><button id="ou${i}">OUT</button></div>
- <div class="pd"><button id="hc${i}">HOT CUE<br>1</button><button id="lp${i}">LOOP<br>1/2</button><button id="rl${i}">ROLL<br>-</button><button id="sm${i}">SAMPLER<br>1</button></div></div>`;
- const $$=s=>$(s+i);
- $$('#p').oninput=e=>{setRate(d,1+e.target.value/100);$$('#pc').textContent=(e.target.value>=0?'+':'')+(+e.target.value).toFixed(1)+'%';fxTimes()};
- $$('#cu').onclick=()=>{if(!d.buf)return;if(d.playing){pause(d);seek(d,d.cue)}else d.cue=pos(d)};
- $$('#pp').onclick=()=>{if(!d.buf)return;d.playing?pause(d):start(d)};
- $$('#in').onclick=()=>{if(d.buf){d.ls=pos(d);d.pin=1}};
- $$('#ou').onclick=()=>{if(d.buf&&d.pin){const e=pos(d);if(e>d.ls+.05)setLoop(d,true,d.ls,e)}};
- $$('#hc').onclick=()=>{if(!d.buf||d.lp)return;if(d.hots[d.hs]==null)d.hots[d.hs]=pos(d);else{seek(d,d.hots[d.hs]);if(pr.on)pr.hits++}};
- {const b=$$('#hc');let tm;b.onpointerdown=()=>{d.lp=0;tm=setTimeout(()=>{d.lp=1;d.hs=(d.hs+1)%3;b.innerHTML='HOT CUE<br>'+(d.hs+1)},500)};b.onpointerup=b.onpointerleave=()=>clearTimeout(tm)}
- 
- $$('#lp').onclick=()=>toggleLoop(d);
- $$('#rl').onclick=()=>{d.rl=!d.rl;rollSet(d,d.rl)};
- let sn=1;$$('#sm').onclick=()=>{sample(sn);sn=sn%4+1;$$('#sm').innerHTML='SAMPLER<br>'+sn};
- $$('#sy').onclick=()=>{const o=D[1-i];if(!d.buf||!o.buf)return;const r=o.bpm*o.rate/d.bpm;if(r<.8||r>1.2)return;setRate(d,r);const v=(r-1)*100;$$('#p').value=Math.max(-8,Math.min(8,v));$$('#pc').textContent=(v>=0?'+':'')+v.toFixed(1)+'%';fxTimes()};
- $$('#tp').onclick=()=>{const n=performance.now();d.taps=d.taps.filter(t=>n-t<2500);d.taps.push(n);if(d.taps.length>2){d.bpm=Math.round(600*(d.taps.length-1)/((n-d.taps[0])/100))/10;fxTimes()}};
- const pt=$$('#pt');let a0=null;const ang=e=>{const b=pt.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*57.3};
- pt.onpointerdown=e=>{pt.setPointerCapture(e.pointerId);a0=ang(e)};
- pt.onpointermove=e=>{if(a0==null||!d.buf)return;let da=ang(e)-a0;if(da>180)da-=360;if(da<-180)da+=360;a0=ang(e);d.ang+=da;if(pr.on)pr.scr+=Math.abs(da);seek(d,pos(d)+da/360*1.8)};
- pt.onpointerup=()=>a0=null;
-});
-/* samples + roll + brake */
-function sample(n){const t=ctx.currentTime,o=ctx.createOscillator(),e=g(0);o.connect(e);e.connect(master);
- if(n==1){o.type='sawtooth';o.frequency.value=440;const o2=ctx.createOscillator();o2.type='sawtooth';o2.frequency.value=554;o2.connect(e);o2.start(t);o2.stop(t+.7)}
- if(n==2){o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.3)}
- if(n==3){o.type='square';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(100,t+.5)}
- if(n==4){o.type='triangle';o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(2400,t+.6)}
- e.gain.setValueAtTime(.5,t);e.gain.exponentialRampToValueAtTime(.001,t+.7);o.start(t);o.stop(t+.7)}
-function rollSet(d,on){if(!d.buf||!d.playing&&on)return;if(on){d.sv=d.loop?[d.ls,d.le]:null;const p=pos(d);setLoop(d,true,p,Math.min(d.buf.duration,p+60/d.bpm*fxDiv))}else{d.sv?setLoop(d,true,...d.sv):setLoop(d,false)}$('#rl'+d.i).classList.toggle('on',on)}
-function brake(on){D.forEach(d=>{if(!d.playing||!d.src)return;const p=d.src.playbackRate,t=ctx.currentTime;if(on){if(pr.on)pr.used.add('BRAKE');rebase(d);p.cancelScheduledValues(t);p.setValueAtTime(d.rate,t);p.linearRampToValueAtTime(.02,t+.9);d.bt=t}else{const el=Math.min(.9,t-d.bt);d.off=(d.off+el*d.rate*(1-el/1.8))%d.buf.duration;d.t0=t;p.cancelScheduledValues(t);p.setValueAtTime(.05,t);p.linearRampToValueAtTime(d.rate,t+.25)}})}
-/* mixer */
-D.forEach(d=>{const col=E('div','cc',$('#chs')),k=E('div','col',col);
- knob(k,'GAIN',0,1.5,1,v=>d.trim.gain.value=v,d.c);knob(k,'HIGH',-18,12,0,v=>d.hi.gain.value=v,d.c);knob(k,'LOW',-30,12,0,v=>d.lo.gain.value=v,d.c);
- knob(k,'FILTER',-1,1,0,v=>{if(Math.abs(v)<.04){d.flt.type='lowpass';d.flt.frequency.value=22000}else if(v<0){d.flt.type='lowpass';d.flt.frequency.value=200*Math.pow(100,1+v)}else{d.flt.type='highpass';d.flt.frequency.value=20*Math.pow(400,v)}},d.c==CL[0]?'#2fd0ff':'#ffb020');
- const m=E('canvas','vm',col);m.id='vu'+d.i;m.width=24;m.height=200;
- const f=E('input','vf',col);f.type='range';f.min=0;f.max=1;f.step=.01;f.value=.8;f.oninput=()=>d.ch.gain.value=f.value});
-$('#xf').oninput=applyXf;applyXf();
-/* fx panel */
-const FN=['ECHO','REVERB','DELAY','FILTER','FLANGER','PHASER','ROLL','CRUSH','BRAKE'];
-FN.forEach((n,i)=>{const b=E('button','',$('#fxb'));b.textContent=n;b.style.borderColor=b.style.color=FXC[i];
- if(n=='BRAKE'){b.onpointerdown=()=>{brake(1);b.classList.add('on')};b.onpointerup=b.onpointerleave=()=>{if(b.classList.contains('on')){brake(0);b.classList.remove('on')}}}
- else b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);if(n=='ROLL')D.forEach(d=>{d.rl=on;rollSet(d,on)});else{FX[n].gain.value=on?1:0;fxTimes()}}});
-knob($('#wd'),'WET/DRY',0,1,.4,v=>{wetV=v;applyWet()},'#2fd0ff');
-[['1/8',.125],['1/4',.25],['1/2',.5],['1',1],['2',2],['4',4],['8',8]].forEach(([l,v])=>{const b=E('button',v==1?'on':'',$('#dv'));b.textContent=l;b.onclick=()=>{fxDiv=v;[...$('#dv').children].forEach(x=>x.classList.toggle('on',x==b));D.forEach(d=>{d.div=v;$('#lp'+d.i).innerHTML='LOOP<br>'+l;if(d.loop&&d.buf)setLoop(d,true,d.ls,Math.min(d.buf.duration,d.ls+60/d.bpm*v))});fxTimes()}});
-$('#fxo').classList.add('on');$('#fxo').onclick=e=>{fxOn=!fxOn;e.target.classList.toggle('on',fxOn);applyWet()};
-/* waveforms + loop */
-const cv=id=>{const c=$(id);return c};
-function fit(c){const r=c.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(r.width*p)){c.width=Math.round(r.width*p);c.height=Math.round(r.height*p)}return c.getContext('2d')}
-function drawWave(d,c){const x=fit(c),W=c.width,H=c.height;x.clearRect(0,0,W,H);if(!d.pk.length)return;const n=d.pk.length,cen=pos(d)*50,sp=300;
- for(let px=0;px<W;px+=2){const k=Math.floor(cen+(px/W-.5)*sp),i=((k%n)+n)%n,h=Math.min(1,d.pk[i]*1.3)*H*.46;x.fillStyle=px<W/2?d.c:d.c+'88';x.fillRect(px,H/2-h,1.5,h*2)}
- if(d.loop){const a=(d.ls*50-cen)/sp+.5,b=(d.le*50-cen)/sp+.5;x.fillStyle='rgba(255,176,32,.25)';x.fillRect(a*W,0,(b-a)*W,H)}
- x.fillStyle='#fff';x.fillRect(W/2-1,0,2,H)}
-function drawOv(d,c){const x=fit(c),W=c.width,H=c.height;x.clearRect(0,0,W,H);if(!d.pk.length)return;const n=d.pk.length;for(let px=0;px<W;px+=2){const i=Math.floor(px/W*n);x.fillStyle=d.c;x.fillRect(px,H/2-d.pk[i]*H*.5,1.5,d.pk[i]*H)}x.fillStyle='#fff';x.fillRect(pos(d)/d.buf.duration*W,0,2,H)}
-function seg(c,v,v2){const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);const N=14,h=H/N;for(let k=0;k<N;k++){const on=k/N<v;x.fillStyle=!on?'#1b2029':k>11?'#ff4040':k>8?'#ffd23a':'#3cff7a';x.fillRect(0,H-(k+1)*h+1,W,h-2)}}
-function hseg(c,v){const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);const N=24,w=W/N;for(let k=0;k<N;k++){x.fillStyle=k/N>=v?'#1b2029':k>19?'#ff4040':k>15?'#ffd23a':'#3cff7a';x.fillRect(k*w,0,w-2,H)}}
-const u8=new Uint8Array(128),lvl=a=>{a.getByteTimeDomainData(u8);let m=0;for(const v of u8)m=Math.max(m,Math.abs(v-128));return m/110};
-let lt=performance.now();
-function frame(now){const dt=(now-lt)/1000;lt=now;
- D.forEach(d=>{const i=d.i;if(d.playing)d.ang+=360*.55*d.rate*dt;$('#dc'+i).style.setProperty('--r',d.ang+'deg');
-  drawWave(d,$('#wv'+L[i]));drawOv(d,$('#o'+L[i]));
-  $('#lb'+i).textContent=d.buf?(d.bpm*d.rate).toFixed(1):'--';$('#b'+L[i]).textContent=d.buf?(d.bpm*d.rate).toFixed(1):'--';
-  $('#t'+L[i]).textContent=d.buf?mmss(pos(d))+' / '+mmss(d.buf.duration):'00:00 / 00:00';
-  const pp=$('#pp'+i);pp.classList.toggle('on',d.playing);pp.textContent=d.playing?'PAUSE':'PLAY';$('#lp'+i).classList.toggle('on',d.loop);$('#hc'+i).classList.toggle('on',d.hots[d.hs]!=null);
-  d.lv=lvl(d.an);seg($('#vu'+i),d.lv)});
- const m=lvl(anM);hseg($('#mm'),m);hseg($('#mo'),m*.95);if(pr.on)track(dt,m);requestAnimationFrame(frame)}
-['#mm','#mo'].forEach(s=>{$(s).width=180;$(s).height=10});
-/* overlays */
-const ov=$('#ovl'),ovb=$('#ovb');let lang='fr';
-function openOv(t,fn){$('#ovt').textContent=t;$('#ovx').innerHTML='';ovb.innerHTML='';fn();ov.classList.add('show')}
-function closeOv(){ov.classList.remove('show');nav('DECKS')}
-$('#ovc').onclick=closeOv;
-function libUI(){let cur=0;const tabs=E('div','tabs'),lst=E('div','lst');
- const show=()=>{lst.innerHTML='';[...tabs.children].forEach((b,k)=>b.classList.toggle('on',k==cur));for(let i=0;i<20;i++){const r=E('div','row',lst);E('span','',r).textContent=tName(cur,i)+'  ('+tBpm(cur,i)+' BPM)';[0,1].forEach(k=>{const b=E('button','',r);b.textContent='>'+'AB'[k];b.style.borderColor=CL[k];b.onclick=()=>{loadTrack(D[k],cur,i);b.textContent='OK';setTimeout(()=>b.textContent='>'+'AB'[k],700)}})}};
- ST.forEach((s,k)=>{const b=E('button','',tabs);b.textContent=s[0];b.onclick=()=>{cur=k;show()}});
- const w=E('div','lst',ovb);w.style.flex=1;const imp=E('div','row',w);[0,1].forEach(k=>{const b=E('button','',imp);b.style.width='auto';b.style.padding='0 1.5vh';b.textContent='Importer MP3 > '+'AB'[k];b.style.borderColor=CL[k];b.onclick=()=>{$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await ctx.decodeAudioData(await f.arrayBuffer());load(D[k],buf,f.name.replace(/\.[^.]+$/,''),120);e.target.value=''};$('#file').click()}});
- E('span','',imp).textContent='  (BPM 120 par défaut : ajuste avec TAP)';w.append(tabs,lst);show()}
-const AC_=[
-[['Module 1 : Débutant - Les bases du mixage','Eteni 1 : Ya ebandeli - Misala ya moboko ya mixage'],[
-['1.1 Découverte de la console','1.1 Koyeba console ya DJ Ndule','Deux platines (A bleu, B rose), le mixeur au centre et les PRO-FX en haut. Lance PLAY sur chaque platine pour repérer chaque zone.','Platine mibale (A bleu, B rose), mixeur na katikati mpe PRO-FX likolo. Pusa PLAY na platine nyonso mpo na koyeba bisika.'],
-['1.2 Tempo (BPM) et temps','1.2 Tempo (BPM) mpe ba temps','Le BPM est le nombre de temps par minute. Compte 1-2-3-4 avec la grosse caisse et regarde le BPM au centre du disque.','BPM ezali motango ya ba temps na miniti. Bola 1-2-3-4 elongo na kick mpe tala BPM na katikati ya disque.'],
-['1.3 Calage rythmique (Beatmatching)','1.3 Kokokanisa ba beats (Beatmatching)','Lance A, puis B. Règle le pitch de B jusqu\'à ce que les deux BPM soient égaux, ou appuie sur SYNC.','Pesa A, sima B. Bongisa pitch ya B kino BPM mibale ekokana, to pusa SYNC.'],
-['1.4 Transition par les basses (EQ Swap)','1.4 Kobongola ba basses (EQ Swap)','Baisse LOW de B, avance le crossfader, puis échange : LOW A vers le bas, LOW B remonte.','Kitisa LOW ya B, bendana crossfader, sima bongola : LOW A na nse, LOW B na likolo.']]],
-[['Module 2 : Intermédiaire - Rythme et créativité','Eteni 2 : Ya katikati - Rythme mpe bokeli'],[
-['2.1 Repères instantanés (Hot Cues)','2.1 Bilembo ya noki (Hot Cues)','Appuie sur HOT CUE pour poser un repère, ré-appuie pour y revenir instantanément.','Pusa HOT CUE mpo na kotia elembo, pusa lisusu mpo na kozonga noki.'],
-['2.2 Maîtriser les boucles (Loops)','2.2 Kosalela ba boucles (Loops)','LOOP boucle 1/4, 1/2, 1 ou 2 temps (boutons du centre). IN et OUT fixent la boucle à la main.','LOOP ezongelaka 1/4, 1/2, 1 to 2 temps. IN mpe OUT etiyaka boucle na loboko.'],
-['2.3 Effets audio (PRO-FX)','2.3 Ba efekɛ ya mingongo (PRO-FX)','Active un effet, règle WET/DRY, puis coupe-le sur un temps fort. Un seul effet à la fois au début.','Pesa efekɛ, bongisa WET/DRY, sima kata yango na temps makasi. Efekɛ moko mpo na ebandeli.'],
-['2.4 Mix harmonique','2.4 Mix ya harmonique','Les codes 4A, 7B... sont des tonalités. Mixe des clés voisines (4A vers 5A ou 4B) pour éviter les fausses notes.','Ba code 4A, 7B... ezali ba tonalité. Mixa ba clé oyo ekokani (4A na 5A to 4B).']]],
-[['Module 3 : Avancé - Techniques de performance','Eteni 3 : Makasi - Mayele ya kolakisa'],[
-['3.1 Initiation au scratch','3.1 Kobanda scratch','Pose le doigt sur le disque et fais-le avancer et reculer en rythme, crossfader près d\'un bord.','Tia misapi na disque mpe zongisa liboso-sima na rythme, crossfader pene na ebandeli.'],
-['3.2 Tone Play & Wordplay','3.2 Tone Play & Wordplay','Joue avec HIGH et LOW et des phrases vocales coupées sur le temps pour créer ta signature.','Meka na HIGH mpe LOW mpe maloba oyo okataki na temps mpo na kosala elembo na yo.'],
-['3.3 Changement de tempo (Transition BPM)','3.3 Kobongola tempo (Transition BPM)','Passe de 100 à 128 BPM en ajustant le pitch par petits pas pendant la transition.','Longwa na 100 kino 128 BPM na kobongisa pitch moke-moke na transition.']]],
-[['Module 4 : Professionnel - Maîtrise scénique et régie','Eteni 4 : Mosali ya makasi - Kokamba scène'],[
-['4.1 Gain et qualité sonore','4.1 Gain mpe kitoko ya mingongo','Garde les vumètres dans le vert, avec de brèves pointes jaunes. Jamais de rouge : le son sature.','Bika ba vumètre na vert, jaune moke. Rouge te : mingongo ekobeba.'],
-['4.2 Construction d\'un set','4.2 Kosala set (Warm-up & Peak Time)','Warm-up : 100-118 BPM, énergie douce. Peak time : 124-140 BPM, énergie maximale. Monte progressivement.','Warm-up : 100-118 BPM, makasi moke. Peak time : 124-140 BPM, makasi mingi. Bakisa makasi moke-moke.'],
-['4.3 Enregistrement et diffusion','4.3 Kobomba mix mpe kokabola','Dans RÉGLAGES, appuie sur ENREGISTRER, mixe, puis arrête : le fichier se télécharge pour le partager.','Na RÉGLAGES, pusa ENREGISTRER, mixa, sima tika : fichier ekoya mpo na kokabola.']]],
-[['Module 5 : Maîtriser les 9 effets PRO-FX','Eteni 5 : Koyeba ba efekɛ 9 ya PRO-FX'],[
-['Règle d\'or du DJ professionnel','Mobeko ya wolo ya DJ','Un effet sert la musique : ajoute-le avec intention, coupe-le sur un temps fort, ne le laisse jamais tourner sans raison.','Efekɛ ezali mpo na mozika : tia yango na ntina, kata yango na temps makasi, tika yango tango nyonso te.'],
-['1. ECHO (espace)','1. ECHO','Répète le son en s\'atténuant. Parfait pour finir un morceau en douceur.','Ebakisaka mingongo oyo ezali kokita. Malamu mpo na kosukisa lisano na kimya.'],
-['2. REVERB (espace)','2. REVERB','Donne de l\'espace comme une grande salle. Utilise-le en fin de phrase.','Epesi esika monene lokola ndako monene. Salela yango na suka ya phrase.'],
-['3. DELAY (espace)','3. DELAY','Un retard net, plus sec que l\'écho, calé sur le tempo.','Mbala moko ya kozonga, makasi koleka echo, ekokani na tempo.'],
-['4. FILTER (texture)','4. FILTER','Coupe les aigus (LPF) ou les graves (HPF) pour monter la tension avant un drop.','Ekataka ba aigus (LPF) to ba graves (HPF) mpo na kopesa tension liboso ya drop.'],
-['5. FLANGER (texture)','5. FLANGER','Souffle métallique en mouvement, idéal sur les hi-hats.','Mingongo ya metal ezali kotambola, malamu na hi-hats.'],
-['6. PHASER (texture)','6. PHASER','Balayage doux et tournant, plus rond que le flanger.','Mingongo ya kozinga, pɛtɛpɛtɛ koleka flanger.'],
-['7. ROLL (performance)','7. ROLL','Boucle instantanée très courte qui crée un roulement avant le drop.','Loop moke mpenza oyo esalaka roulement liboso ya drop.'],
-['8. CRUSH (performance)','8. CRUSH','Écrase la qualité du son pour un grain numérique agressif.','Ebebisaka qualité ya mingongo mpo na mingongo ya numérique makasi.'],
-['9. BRAKE (performance)','9. BRAKE','Ralentit le disque jusqu\'à l\'arrêt, comme un vinyle coupé. Maintiens le bouton.','Epekisaka disque kino ekoti, lokola vinyle. Bomba bouton.']]]];
-/* ---------- ACADEMY v2 : théorie > pratique > correction ---------- */
-const newPr=()=>({on:false,t:0,pl:0,ov:0,sy:0,bm:0,clip:0,xmin:1,xmax:0,side:null,cross:0,lo:[0,0],flt:0,loop:0,ll:new Set(),used:new Set(),fxm:0,lv:[0,0],lt:[0,0],hn:0,hits:0,scr:0,lb:[],bmin:999,bmax:0});
-let pr=newPr(),pmr=null,pch=[],LAST={},RES={};try{RES=JSON.parse(localStorage.getItem('ndule')||'{}')}catch(e){}
-const FXA=()=>FN.filter(n=>FX[n]&&FX[n].gain.value>0);
-function track(dt,m){const[A,B]=D,x=+$('#xf').value;pr.t+=dt;$('#ptime').textContent='● PRATIQUE '+mmss(pr.t);
- if(m>=1)pr.clip+=dt;if(A.playing||B.playing)pr.pl+=dt;
- pr.xmin=Math.min(pr.xmin,x);pr.xmax=Math.max(pr.xmax,x);const s=x<.5?0:1;if(pr.side!=null&&s!=pr.side)pr.cross++;pr.side=s;
- D.forEach(d=>{const i=d.i;if(d.lo.gain.value<-12)pr.lo[i]=1;if(d.flt.type=='highpass'||d.flt.frequency.value<20000)pr.flt=1;
-  if(d.loop){pr.loop=1;pr.ll.add(Math.round((d.le-d.ls)/(60/d.bpm)*8))}if(d.rl)pr.used.add('ROLL');
-  if(d.playing){pr.lv[i]+=d.lv*dt;pr.lt[i]+=dt;const e=d.bpm*d.rate;pr.bmin=Math.min(pr.bmin,e);pr.bmax=Math.max(pr.bmax,e)}
-  pr.hn=Math.max(pr.hn,d.hots.filter(v=>v!=null).length)});
- const f=FXA();f.forEach(n=>pr.used.add(n));pr.fxm=Math.max(pr.fxm,f.length);
- if(A.playing&&B.playing){pr.ov+=dt;const ea=A.bpm*A.rate,eb=B.bpm*B.rate;if(Math.abs(ea-eb)<.8){pr.bm+=dt;const pa=pos(A)/(60/A.bpm)%1,pb=pos(B)/(60/B.bpm)%1;let df=Math.abs(pa-pb);df=Math.min(df,1-df);if(df<.15)pr.sy+=dt}}}
-const LB={play:'Lecture lancée',two:'Deux morceaux mixés en même temps',xf:'Crossfader déplacé',bpm:'BPM des deux decks égalisés',sync:'BPM égaux et kicks alignés',eq:'Basses échangées (LOW coupé sur A et B)',hot:'3 Hot Cues posés',jump:'Saut sur un Hot Cue',tone:'Hot Cues tapotés en rythme (8 fois)',loop:'Boucle activée',loop4:'Boucle réduite sur 3 tailles',flt:'Filtre utilisé',scratch:'Scratch réalisé sur le disque',gain:'Niveaux des deux morceaux équilibrés',sets4:'4 morceaux enchaînés, BPM en hausse',trans3:'Mini-set de 3 min avec 3 transitions',fxoff:'Tous les effets coupés à la fin',fxmax:'Pas plus de 2 effets en même temps',tempo:'Changement de BPM d\'au moins 15'};
-const G={'1.1':'play=2,xf=3','1.2':'two=2,bpm=5','1.3':'two=2,bpm=3,sync=5','1.4':'two=2,eq=5,xf=2','2.1':'play=1,hot=5,jump=2','2.2':'loop=3,loop4=4,two=2','2.3':'flt=3,fx:ECHO=3,fxoff=2','2.4':'two=5,bpm=3,xf=1','3.1':'scratch=8,play=1','3.2':'hot=3,tone=6','3.3':'loop=3,fx:ECHO=3,tempo=3,xf=1','4.1':'gain=8,play=1','4.2':'sets4=7,two=2,tempo=1','4.3':'trans3=8,two=1','5.0':'fxmax=4,fxoff=3,play=2'};
-const FXN=['ECHO','REVERB','DELAY','FILTER','FLANGER','PHASER','ROLL','CRUSH','BRAKE'];FXN.forEach((n,i)=>G['5.'+(i+1)]='fx:'+n+'=5,fxmax=2,fxoff=2');
-const LS={
-'1.1':['Rôle des platines (Deck A et Deck B), des faders de volume, du crossfader et du bouton Play/Cue.','Charge une piste sur le Deck A, lance la lecture et déplace le crossfader de gauche à droite.'],
-'1.2':['Qu\'est-ce que le BPM ? Apprends à compter les 4 temps d\'une mesure (1 - 2 - 3 - 4).','Charge un morceau sur chaque deck, puis ajuste le curseur de Pitch du Deck B pour égaliser son BPM avec celui du Deck A.'],
-'1.3':['Aligne les grosses caisses (kicks) des deux morceaux pour qu\'elles tapent exactement ensemble.','Utilise le bouton SYNC, puis refais l\'exercice à la main en ralentissant ou en accélérant le disque tactile (Jog Wheel).'],
-'1.4':['Deux basses qui jouent ensemble créent un son brouillon.','Baisse LOW du Deck B à zéro, monte son volume à fond, puis inverse les basses des deux platines sur le 1er temps d\'une phrase musicale.'],
-'2.1':['Marque les moments clés d\'un titre (Intro, Refrain/Drop, Outro) pour y sauter instantanément. Appui long sur HOT CUE : change d\'emplacement (1, 2, 3).','Place 3 Hot Cues sur le Deck A et déclenche le refrain en rythme sur le morceau en cours.'],
-'2.2':['Répète une section de 4, 8 ou 16 temps pour prolonger une intro ou créer une montée en tension.','Active une boucle de 8 temps sur le Deck A (boutons de taille au centre), puis réduis-la progressivement (4, 2, 1, 1/2) avant de lancer le Deck B.'],
-'2.3':['Les filtres (High-Pass / Low-Pass), l\'Écho et la Réverbération adoucissent une coupure.','Applique un filtre passe-haut (HPF) et un léger Écho sur le Deck A pendant les 8 derniers temps avant de couper son volume, puis désactive les effets.'],
-'2.4':['Associe des tonalités compatibles (ex. 8A avec 8A, 7A ou 9A) pour éviter les fausses notes quand les mélodies se superposent.','Choisis deux morceaux de tonalités compatibles dans la bibliothèque et superpose leurs mélodies pendant 16 temps.'],
-'3.1':['Combine les mouvements du disque tactile et les coupures rapides du crossfader.','Réalise un Baby Scratch (va-et-vient sur le disque sans toucher au crossfader) en suivant un métronome à 90 BPM.'],
-'3.2':['Enchaîne deux morceaux grâce à un mot commun dans les paroles, ou joue une mélodie avec plusieurs Hot Cues.','Tapote 4 Hot Cues réglés sur des notes différentes pour recréer un rythme avant d\'envoyer le drop.'],
-'3.3':['Passe d\'un style lent (ex. Afrobeat 100 BPM) à un style rapide (ex. Amapiano ou Coupé-Décalé 115-125 BPM).','Utilise une boucle de 1 temps avec un Echo Out sur le morceau lent pour couper net et lancer le morceau rapide sur le temps fort.'],
-'4.1':['Comprends le vumètre : vert = optimal, orange = limite, rouge = saturation/distorsion.','Règle le Gain de deux morceaux de volumes différents pour qu\'ils atteignent exactement le même niveau lumineux.'],
-'4.2':['Gère l\'énergie d\'une soirée : démarre en douceur, fais monter l\'ambiance progressivement, ménage des temps calmes.','Enchaîne 4 morceaux de la bibliothèque en augmentant progressivement le BPM et l\'intensité.'],
-'4.3':['Prépare une session propre, sans erreur technique, pour l\'enregistrer et la partager.','Réalise un mini-set de 3 minutes avec au moins 3 transitions réussies. L\'enregistrement démarre tout seul avec la pratique.'],
-'5.0':['Les effets (FX) sont les épices d\'un mix. Bien dosés, ils créent émotion, énergie et transitions fluides. En excès, ils fatiguent l\'oreille et détruisent le rythme. Règle d\'or : un effet sert toujours la musique et le tempo (BPM), jamais il ne masque une erreur de calage.\n\nCatégorie 1 : espace et transition (ECHO, REVERB, DELAY). Catégorie 2 : filtrage et texture (FILTER, FLANGER, PHASER). Catégorie 3 : rythme et performance (ROLL, CRUSH, BRAKE).','Mixe 30 secondes avec 2 effets au maximum à la fois, puis remets tous les effets à zéro.','Les 3 erreurs à éviter : 1) cumuler 3 ou 4 effets sur la même piste ; 2) oublier de désactiver un effet après la transition ; 3) ignorer le volume : Reverb et Flanger augmentent le volume perçu, surveille les VU-mètres.'],
-'5.1':['Rôle : répète le son à intervalles réguliers en diminuant son volume. Quand : à la fin d\'un couplet ou juste avant de couper une piste, pour éviter un silence brutal.','','Règle la répétition sur 1/2 temps ou 3/4 de temps. Monte l\'effet sur les 4 derniers temps, puis baisse le fader d\'un coup sec : l\'écho résonne tout seul pendant que tu lances le morceau suivant.'],
-'5.2':['Rôle : simule l\'acoustique d\'une grande salle, d\'une cathédrale ou d\'un stade avec une queue sonore diffuse. Quand : sur une voix a cappella, un instrument seul ou un breakdown, pour une sensation d\'immensité.','','Pas de forte réverbération sur les basses (le kick) : le son devient boueux. Coupe légèrement les basses avant d\'enclencher la Reverb.'],
-'5.3':['Rôle : comme l\'écho, mais avec des répétitions plus nettes, précises et rythmiques. Quand : pour enrichir un passage instrumental minimaliste ou dynamiser une boucle.','','Utilise le Delay sur une boucle courte (1 ou 2 temps) pour créer une montée en tension hypnotique avant le drop.'],
-'5.4':['Rôle : coupe progressivement les graves (HPF) ou les aigus (LPF). Quand : c\'est l\'effet numéro 1 des DJ pour des transitions invisibles entre deux morceaux.','','Tourne le filtre vers la droite (suppression des basses) sur le morceau qui sort, tout en introduisant les basses du nouveau. Les deux pistes ne se chevauchent jamais dans les graves.'],
-'5.5':['Rôle : balayage métallique et tourbillonnant, comme un avion à réaction qui décolle. Quand : pendant les montées d\'énergie (build-ups), juste avant l\'explosion du rythme.','','Jamais plus de 8 ou 16 temps. Dès que le refrain démarre, désactive-le instantanément pour libérer toute la puissance du morceau.'],
-'5.6':['Rôle : ondulation douce et spatiale, plus subtile et chaleureuse que le Flanger. Quand : sur des nappes de synthé, des guitares ou des rythmes Afro/House, pour du mouvement sans agresser.','','Applique-le à faible intensité (25 % à 40 %) pendant un couplet pour garder le public en éveil.'],
-'5.7':['Rôle : capture un fragment très court du morceau et le répète en boucle, sans interrompre la lecture réelle en arrière-plan. Quand : pour un roulement de tambour artificiel avant un drop, ou relancer l\'énergie.','','Réduis la taille du Roll : 1 temps, 1/2, 1/4 puis 1/8 sur les 4 derniers temps avant le refrain, puis relâche d\'un coup.'],
-'5.8':['Rôle : dégrade la résolution numérique du son pour un aspect robotique, saturé et rétro (8-bit). Quand : sur un cri, un effet vocal ou juste avant une coupure nette, pour un contraste agressif.','','Combine une montée progressive du Crush avec un filtre passe-haut : le rythme devient un laser strident juste avant le retour des basses.'],
-'5.9':['Rôle : simule l\'arrêt brutal d\'une platine vinyle dont le moteur s\'éteint, avec chute de hauteur (pitch). Quand : pour stopper net un morceau en fin de couplet et lancer un titre d\'un autre style ou tempo.','','Ne lance pas le nouveau morceau pendant que le Brake ralentit. Attends la fraction de seconde où le vinyle s\'arrête, puis frappe PLAY sur l\'autre platine. (Maintiens le bouton BRAKE.)']};
-const TX=[{pick:'Choisis une leçon.',th:'1. Théorie',pr:'2. Pratique',co:'3. Correction',tip:'Astuce Pro : ',start:'Commencer la pratique',load:'Charger les morceaux d\'exercice',crit:'Critères de notation',none:'Fais d\'abord la pratique pour recevoir ta note.',note:'Ta note',listen:'Écoute ton mix',lv:['Excellent','Bien','À refaire'],redo:'Refaire la pratique',how:'Appuie sur Commencer : l\'enregistrement démarre. Fais l\'exercice sur la console, puis appuie sur Terminer.'},
-{pick:'Pona liteya.',th:'1. Liteya',pr:'2. Meko',co:'3. Bobongisi',tip:'Mayele ya Pro : ',start:'Banda meko',load:'Bimisa ba morceaux ya meko',crit:'Makambo ya kotala',none:'Salá meko liboso mpo na kozwa note.',note:'Note na yo',listen:'Yoka mix na yo',lv:['Malamu mingi','Malamu','Meka lisusu'],redo:'Meka lisusu',how:'Pusa Banda : kobomba mingongo ebandi. Salá meko na console, sima pusa Suka.'}];
-const LSN=[];AC_.forEach((m,mi)=>m[1].forEach((l,j)=>LSN.push({id:mi==4?'5.'+j:l[0].split(' ')[0],mi,m:m[0],l})));
-function vid(par,id,kind){const f='videos/'+id.replace('.','-')+'-'+kind+'.mp4',v=E('video','vd',par);v.controls=true;v.preload='none';v.playsInline=true;v.src=f;
- let tried=0;v.onerror=()=>{if(!tried){tried=1;v.src='videos/tutoriel.mp4';return}const p=E('div','vd');p.textContent='Vidéo bientôt disponible. Ajoute le fichier : '+f;v.replaceWith(p)}}
-const P=(par,t,c)=>{const p=E('p',c||'',par);p.style.whiteSpace='pre-line';p.textContent=t;return p};
-function exoText(id){const e=LS[id][1];return e||('Active '+FXN[+id[2]-1]+' sur le morceau en cours pendant 8 temps, puis coupe-le. Un seul effet à la fois, et surveille les VU-mètres.')}
-function reader(rd,o,step){const k=lang=='fr'?0:1,T=TX[k],L=LS[o.id];rd.innerHTML='';E('h3','',rd).textContent=o.l[k];
- const tb=E('div','tabs',rd);['th','pr','co'].forEach(s=>{const b=E('button',s==step?'on':'',tb);b.textContent=T[s];b.onclick=()=>reader(rd,o,s)});
- if(step=='th'){tutBtn(rd,o,'th');P(rd,(k?o.l[3]+'\n\nFR : ':'')+L[0]);if(L[2])P(rd,T.tip+L[2],'tp')}
- else if(step=='pr'){tutBtn(rd,o,'pr');P(rd,(k?'FR : ':'')+exoText(o.id));P(rd,T.how,'tp');
-  P(rd,'Méthode de notation : onglet 3. Correction.','tp');
-  const a=E('button','',rd);a.textContent=T.load;a.onclick=()=>{const mi=o.mi;loadTrack(D[0],mi==2?3:0,3);loadTrack(D[1],mi==2?5:1,5);a.textContent='OK'};
-  const b=E('button','',rd);b.textContent=T.start;b.style.cssText='margin-left:1.5vh;border-color:var(--Y);color:var(--Y)';b.onclick=()=>startPr(o)}
- else{const R=LAST[o.id];if(!R){P(rd,T.none);method(rd,o);if(RES[o.id])P(rd,T.note+' (max) : '+RES[o.id]+' / 10')}
-  else{if(R.url){E('h3','',rd).textContent=T.listen;const a=E('audio','',rd);a.controls=true;a.src=R.url;a.style.width='100%'}
-   const lv=R.s>=8?0:R.s>=6?1:2;E('div','sc',rd).textContent=T.note+' : '+R.s+' / 10  ('+T.lv[lv]+')';
-   R.rows.forEach(([n,c])=>{const p=P(rd,(c>=.95?'✓ ':c>=.4?'~ ':'✗ ')+(LB[n]||'Effet '+n.slice(3)+' utilisé')+(c>.05&&c<.95?'  ('+Math.round(c*100)+'%)':''));p.style.color=c>=.95?'#3cff7a':c>=.4?'#ffd23a':'#ff6a6a'});
-   method(rd,o);if(R.cp>.2)P(rd,'Saturation détectée : -'+R.cp.toFixed(1)+' point. Garde les vumètres hors du rouge.','tp');
-   if(L[2])P(rd,T.tip+L[2],'tp');const b=E('button','',rd);b.textContent=T.redo;b.onclick=()=>reader(rd,o,'pr')}}}
-function score(id){const r=pr,A=D.map(d=>r.lt[d.i]>1?r.lv[d.i]/r.lt[d.i]:0),df=A[0]&&A[1]?Math.abs(A[0]-A[1])/Math.max(A[0],A[1]):1,
- inc=r.lb.reduce((n,b,i)=>n+(i&&b>=r.lb[i-1]?1:0),0),act=FXA().length+(D.some(d=>d.rl)?1:0);
- const C={play:Math.min(1,r.pl/10),two:Math.min(1,r.ov/8),xf:Math.max(0,Math.min(1,(r.xmax-r.xmin)/.6)),bpm:r.ov?Math.min(1,r.bm/r.ov/.7):0,sync:r.ov?Math.min(1,r.sy/r.ov/.6):0,eq:(r.lo[0]+r.lo[1])/2,hot:Math.min(1,r.hn/3),jump:Math.min(1,r.hits/2),tone:Math.min(1,r.hits/8),loop:r.loop,loop4:Math.min(1,r.ll.size/3),flt:r.flt,scratch:Math.min(1,r.scr/720),gain:df<.15?1:Math.max(0,1-(df-.15)/.35),sets4:Math.min(1,r.lb.length/4)*(r.lb.length>1?inc/(r.lb.length-1):0),trans3:(Math.min(1,r.t/180)+Math.min(1,r.cross/3))/2,fxoff:act?0:1,fxmax:r.fxm<=2?1:0,tempo:Math.max(0,Math.min(1,(r.bmax-r.bmin)/15))};
- let a=0,w=0;const rows=G[id].split(',').map(s=>{const i=s.lastIndexOf('='),n=s.slice(0,i),wt=+s.slice(i+1),c=n.startsWith('fx:')?(r.used.has(n.slice(3))||(n=='fx:FILTER'&&r.flt)?1:0):C[n];a+=c*wt;w+=wt;return[n,c]});
- const cp=Math.min(2,r.clip/Math.max(r.pl,1)*20);let s=Math.max(0,a/w*10-cp);if(r.pl<10)s=Math.min(s,1);return{s:Math.round(s*10)/10,rows,cp}}
-function startPr(o){pr=newPr();pr.on=true;pr.lesson=o;ctx.resume();pch=[];try{pmr=new MediaRecorder(recDst.stream);pmr.ondataavailable=e=>pch.push(e.data);pmr.start()}catch(e){pmr=null}$('#pbar').style.display='flex';ov.classList.remove('show');nav('DECKS')}
-function endPr(){pr.on=false;$('#pbar').style.display='none';const o=pr.lesson,fin=url=>{const r=score(o.id);r.url=url;LAST[o.id]=r;if(!RES[o.id]||r.s>RES[o.id]){RES[o.id]=r.s;try{localStorage.setItem('ndule',JSON.stringify(RES))}catch(e){}}openOv('DJ Academy',()=>acadUI(o,'co'))};
- if(pmr&&pmr.state=='recording'){pmr.onstop=()=>fin(URL.createObjectURL(new Blob(pch,{type:'audio/webm'})));pmr.stop()}else fin(null)}
-$('#pend').onclick=endPr;
-function acadUI(sel,step){const k=lang=='fr'?0:1,li=E('div','lst',ovb),rd=E('div','rd',ovb);
- const tg=E('button','',$('#ovx'));tg.textContent=k?'Lingala > Français':'Français > Lingala';tg.style.cssText='height:5vh;padding:0 2vh';tg.onclick=()=>{lang=k?'fr':'ln';openOv('DJ Academy',()=>acadUI(sel,step))};
- let cm=-1;LSN.forEach(o=>{if(o.mi!=cm){cm=o.mi;E('h3','',li).textContent=o.m[k]}const b=E('button',sel&&o.id==sel.id?'on':'',li);b.textContent=o.l[k]+(RES[o.id]?'   ['+RES[o.id]+'/10]':'');
-  b.onclick=()=>{[...li.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x==b));sel=o;reader(rd,o,'th')}});
- if(sel)reader(rd,sel,step||'th');else rd.textContent=TX[k].pick}
-/* ---------- TUTORIELS ANIMÉS + MÉTHODE DE CORRECTION ---------- */
-const TU={ids:[],i:0,steps:[],paused:false,voice:true,o:null,kind:'th',u:null};
-const kn=(d,l)=>[...document.querySelectorAll('#chs .cc')[d].querySelectorAll('.kw')].find(w=>w.querySelector('label').textContent==l);
-function anim(el,to,ms,cb){if(!ms){el.value=to;cb&&cb();return}const a=+el.value,t0=performance.now();TU.ids.push(setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);el.value=a+(to-a)*k;cb&&cb()},30))}
-const CMD={
- load:(d,s,i)=>loadTrack(D[d],s,i),
- play:d=>{if(D[d].buf&&!D[d].playing)start(D[d])},
- xf:(v,ms)=>anim($('#xf'),v,ms,applyXf),
- knob:(d,l,v)=>kn(d,l).set(v),
- fader:(d,v)=>{const e=document.querySelectorAll('#chs .vf')[d];e.value=v;e.dispatchEvent(new Event('input'))},
- pitch:(d,v)=>{const e=$('#p'+d);e.value=v;e.dispatchEvent(new Event('input'))},
- match:d=>{const o=D[1-d],r=o.bpm*o.rate/D[d].bpm;CMD.pitch(d,Math.max(-8,Math.min(8,(r-1)*100)).toFixed(1))},
- sync:d=>$('#sy'+d).click(),
- click:s=>$(s).click(),
- seek:(d,t)=>D[d].buf&&seek(D[d],t),
- hs:(d,k)=>{D[d].hs=k;D[d].lp=0;$('#hc'+d).innerHTML='HOT CUE<br>'+(k+1)},
- taps:(d,q)=>q.forEach((k,i)=>TU.ids.push(setTimeout(()=>{CMD.hs(d,k);$('#hc'+d).click()},i*300))),
- div:l=>{const b=[...$('#dv').children].find(x=>x.textContent==l);b&&b.click()},
- fx:(n,on)=>{const b=[...document.querySelectorAll('#fxb button')].find(x=>x.textContent==n);if(!b||b.classList.contains('on')==!!on)return;if(n=='BRAKE'){brake(!!on);b.classList.toggle('on',!!on)}else b.click()},
- scratch:d=>{let n=0;TU.ids.push(setInterval(()=>{const x=D[d];if(!x.buf||n++>16)return;const da=(n%4<2?.14:-.14);x.ang+=da*200;seek(x,pos(x)+da)},110))}};
-function resetCons(){D.forEach(d=>{if(d.buf){pause(d);d.off=0;if(d.loop)setLoop(d,false)}d.hots=[null,null,null];CMD.hs(d.i,0);CMD.pitch(d.i,0);CMD.fader(d.i,.8);[['GAIN',1],['HIGH',0],['LOW',0],['FILTER',0]].forEach(([l,v])=>kn(d.i,l).set(v))});FXN.forEach(n=>CMD.fx(n,0));CMD.xf(.5,0);CMD.div('1')}
-const spot=z=>{document.querySelectorAll('.spot,.dim').forEach(e=>e.classList.remove('spot','dim'));if(z){const l=document.querySelectorAll(z);l.forEach(e=>e.classList.add('spot'));if(l.length==1)l[0].classList.add('dim')}};
-const fg=E('div','',document.body);fg.id='fng';
-function pointTo(z,tap){const e=z&&document.querySelector(z.split(',')[0]);if(!e){fg.style.opacity=0;return}const r=e.getBoundingClientRect();fg.style.opacity=1;fg.style.left=r.left+r.width/2+'px';fg.style.top=r.top+r.height/2+'px';if(tap)TU.ids.push(setTimeout(()=>{fg.classList.remove('tap');void fg.offsetWidth;fg.classList.add('tap')},950))}
-function typeCap(t){const el=$('#tcap');let n=0;TU.ids.push(setInterval(()=>{n+=2;el.textContent=t.slice(0,n)},22))}
-function clearT(){TU.ids.forEach(i=>{clearTimeout(i);clearInterval(i)});TU.ids=[];if(TU.u){TU.u.onend=TU.u.onerror=null;TU.u=null}if(window.speechSynthesis)speechSynthesis.cancel()}
-const LOWA='#chs .cc:nth-child(1) .kw:nth-child(3)',LOWB='#chs .cc:nth-child(2) .kw:nth-child(3)',FLT='#chs .kw:nth-child(4)';
-const pre=(a,b,c,d)=>['Charge un morceau sur chaque deck depuis LIBRARY (ici, automatique).','#da,#db',[['load',0,a,b],['load',1,c,d]]],bt=n=>'#fxb button:nth-child('+n+')',both=['Lance les deux decks.','#pp0,#pp1',[['play',0],['play',1]]];
-const TH={
-'1.1':[['Deck A (bleu) et Deck B (rose) : chaque platine lit un morceau.','#da,#db'],['Les faders de volume règlent le niveau de chaque deck.','#chs .vf'],['Le crossfader mélange A et B : à gauche seulement A, à droite seulement B.','#xf'],['CUE pose un repère de départ, PLAY lance ou arrête la lecture.','#cu0,#pp0,#cu1,#pp1']],
-'1.2':[['Le BPM est le nombre de battements par minute : il donne la vitesse du morceau.','#lb0,#lb1'],['Une mesure compte 4 temps : 1 - 2 - 3 - 4. Le kick tombe sur chaque temps.','#pt0,#pt1'],['Le curseur de Pitch accélère ou ralentit un deck, donc change son BPM.','#da .pc,#db .pc']],
-'1.3':[['Beatmatching : aligner les grosses caisses des deux morceaux pour qu\'elles tapent ensemble.','#da,#db'],['D\'abord, égalise les BPM avec le Pitch ou le bouton SYNC.','#sy0,#sy1,#da .pc,#db .pc'],['Ensuite, corrige le décalage en freinant ou en accélérant le disque.','#pt0,#pt1']],
-'1.4':[['Deux basses qui jouent ensemble créent un son brouillon.',LOWA+','+LOWB],['Le bouton LOW règle les graves de chaque deck.',LOWA+','+LOWB],['Coupe les basses du deck entrant, puis échange-les sur le 1er temps d\'une phrase.',LOWA+','+LOWB+',#xf']],
-'2.1':[['Les Hot Cues marquent les moments clés : intro, refrain (drop), outro.','#hc0,#hc1'],['Appuie pour poser un repère, appuie encore pour y sauter instantanément.','#hc0'],['Appui long : change d\'emplacement (1, 2, 3).','#hc0,#hc1']],
-'2.2':[['Une boucle répète une section de 4, 8 ou 16 temps.','#lp0,#lp1'],['Choisis la taille avec les boutons du centre, de 1/8 à 8 temps.','#dv'],['IN et OUT fixent une boucle à la main.','#in0,#ou0,#in1,#ou1']],
-'2.3':[['Les effets adoucissent une coupure ou préparent un changement d\'énergie.','#fx'],['Le filtre du mixeur coupe les graves (HPF) ou les aigus (LPF).',FLT],['ECHO et REVERB prolongent le son ; WET/DRY dose l\'effet.',bt(1)+','+bt(2)+',#wd']],
-'2.4':[['Les tonalités se notent 4A, 7B... Des tonalités voisines (8A avec 7A, 8A ou 9A) sonnent juste ensemble.','#inf'],['Choisis deux morceaux compatibles dans la bibliothèque.','#nav button:nth-child(5)'],['Superpose-les pendant 16 temps, crossfader au milieu.','#xf']],
-'3.1':[['Le scratch combine le mouvement du disque et les coupures du crossfader.','#pt0,#xf'],['Le Baby Scratch est un simple va-et-vient du disque.','#pt0'],['Reste régulier, en rythme avec un métronome à 90 BPM.','#pt0']],
-'3.2':[['Le Wordplay enchaîne deux morceaux grâce à un mot commun dans les paroles.','#inf'],['Le Tone Play joue une mélodie avec plusieurs Hot Cues.','#hc0'],['Tapote-les en rythme avant d\'envoyer le drop.','#hc0']],
-'3.3':[['Passer d\'un style lent à un style rapide demande une transition nette.','#inf'],['Une boucle de 1 temps avec un Echo Out coupe le morceau lent.','#lp0,'+bt(1)],['Lance le morceau rapide sur le temps fort.','#pp1']],
-'4.1':[['Les vumètres montrent le niveau de chaque deck.','#vu0,#vu1'],['Vert : optimal. Orange : limite. Rouge : saturation.','#vu0,#vu1,#mm'],['Le bouton GAIN égalise deux morceaux de volumes différents.','#chs .kw:nth-child(1)']],
-'4.2':[['Un set raconte une histoire d\'énergie.','#inf'],['Warm-up : démarre en douceur, BPM bas.','#da'],['Peak time : fais monter le BPM et l\'ambiance, puis ménage des temps calmes.','#db']],
-'4.3':[['Prépare une session propre, sans erreur technique.','#mm,#mo'],['La pratique enregistre ta sortie MASTER.','#mm,#mo'],['Tu réécoutes ensuite ton mix et tu peux le partager.','#setb']],
-'5.0':[['Les effets sont les épices d\'un mix : bien dosés, ils créent émotion et transitions fluides.','#fx'],['En excès, ils fatiguent l\'oreille et détruisent le rythme.','#fx'],['Règle d\'or : un effet sert la musique et le tempo, jamais il ne masque une erreur.','#fxb'],['Catégorie 1 : ECHO, REVERB, DELAY. Catégorie 2 : FILTER, FLANGER, PHASER. Catégorie 3 : ROLL, CRUSH, BRAKE.','#fxb'],['Évite de cumuler 3 effets, d\'en oublier un actif, ou d\'ignorer le volume.','#fxb,#mm']]};
-const PR={
-'1.1':[['Charge une piste sur le Deck A.','#da',[['load',0,0,3]]],['Lance la lecture avec PLAY.','#pp0',[['play',0]]],['Déplace le crossfader de gauche à droite.','#xf',[['xf',0,0],['xf',1,3000]]]],
-'1.2':[pre(0,3,1,3),both,['Compare les BPM au centre des disques.','#lb0,#lb1'],['Ajuste le Pitch du Deck B pour égaliser les BPM.','#p1',[['match',1]]]],
-'1.3':[pre(0,3,1,3),both,['Appuie sur SYNC : les BPM s\'égalisent.','#sy1',[['sync',1]]],['Vérifie que les kicks tapent ensemble.','#pt0,#pt1'],['Corrige à la main avec le disque si les kicks se décalent.','#pt1',[['scratch',1]]]],
-'1.4':[pre(0,3,1,3),['Lance le Deck A.','#pp0',[['play',0]]],['Baisse LOW du Deck B à zéro, lance B et avance le crossfader.',LOWB+',#xf',[['knob',1,'LOW',-30],['play',1],['xf',.5,1500]]],['Sur le 1er temps, échange les basses : LOW A à zéro, LOW B remonte.',LOWA+','+LOWB,[['knob',0,'LOW',-30],['knob',1,'LOW',0]]],['Termine la transition vers B.','#xf',[['xf',1,2500]]]],
-'2.1':[['Charge un morceau sur le Deck A et lance-le.','#da',[['load',0,0,3],['play',0]]],['Hot Cue 1 : pose le repère sur l\'intro.','#hc0',[['seek',0,0],['hs',0,0],['click','#hc0']]],['Appui long pour passer à l\'emplacement 2, puis pose un repère plus loin.','#hc0',[['hs',0,1],['seek',0,2.5],['click','#hc0']]],['Emplacement 3 : pose un repère sur le refrain.','#hc0',[['hs',0,2],['seek',0,5],['click','#hc0']]],['Déclenche le refrain en rythme : saute sur le repère 3.','#hc0',[['seek',0,0.3],['taps',0,[2,0,2,1]]]]],
-'2.2':[['Charge et lance le Deck A.','#da',[['load',0,0,3],['play',0]]],['Choisis 8 temps puis active LOOP.','#dv,#lp0',[['div','8'],['click','#lp0']]],['Réduis la boucle : 4 temps.','#dv',[['div','4']]],['Puis 2 temps.','#dv',[['div','2']]],['Puis 1 temps.','#dv',[['div','1']]],['Puis 1/2 temps, et lance le Deck B.','#dv,#pp1',[['div','1/2'],['load',1,1,3],['play',1]]]],
-'2.3':[['Charge A et B, lance A.','#da,#db',[['load',0,0,3],['load',1,1,3],['play',0]]],['Pendant les 8 derniers temps : filtre passe-haut (HPF).',FLT,[['knob',0,'FILTER',.5]]],['Ajoute un léger Écho.',bt(1),[['fx','ECHO',1]]],['Coupe le volume de A : l\'écho continue seul.','#chs .vf',[['fader',0,0],['play',1],['xf',.5,0]]],['Désactive les effets et remets le filtre à zéro.',bt(1)+','+FLT,[['fx','ECHO',0],['knob',0,'FILTER',0]]]],
-'2.4':[pre(0,4,0,6),['Lance A, puis B, crossfader au milieu.','#pp0,#pp1,#xf',[['play',0],['play',1],['xf',.5,0]]],['Superpose les mélodies pendant 16 temps.','#vu0,#vu1'],['Puis passe doucement sur B.','#xf',[['xf',1,3000]]]],
-'3.1':[['Charge un morceau sur le Deck A et lance-le.','#da',[['load',0,2,3],['play',0]]],['Pose le doigt sur le disque.','#pt0'],['Fais un va-et-vient régulier : c\'est le Baby Scratch.','#pt0',[['scratch',0]]],['Reste en rythme avec le métronome à 90 BPM.','#pt0']],
-'3.2':[['Charge un morceau et lance-le.','#da',[['load',0,0,3],['play',0]]],['Pose 3 Hot Cues sur des moments différents.','#hc0',[['hs',0,0],['seek',0,0],['click','#hc0'],['hs',0,1],['seek',0,2],['click','#hc0'],['hs',0,2],['seek',0,4],['click','#hc0']]],['Tapote les Hot Cues en rythme pour jouer un motif.','#hc0',[['taps',0,[0,1,2,1,0,2]]]],['Envoie le drop.','#hc0',[['hs',0,2],['click','#hc0']]]],
-'3.3':[['Charge un morceau lent (Afrobeat) sur A et un rapide (Coupé-décalé) sur B.','#da,#db',[['load',0,6,0],['load',1,8,0],['play',0]]],['Boucle de 1 temps avec un Echo Out sur le morceau lent.','#dv,#lp0,'+bt(1),[['div','1'],['click','#lp0'],['fx','ECHO',1]]],['Coupe A net et lance B sur le temps fort.','#pp1,#xf',[['fader',0,0],['play',1],['xf',1,300]]],['Désactive l\'écho.',bt(1),[['fx','ECHO',0]]]],
-'4.1':[['Charge deux morceaux de volumes différents.','#da,#db',[['load',0,2,3],['load',1,3,3]]],both,['Observe les vumètres : ils ne montent pas pareil.','#vu0,#vu1'],['Baisse le GAIN du deck le plus fort.','#chs .kw:nth-child(1)',[['knob',0,'GAIN',.7]]],['Les deux niveaux lumineux sont maintenant égaux.','#vu0,#vu1']],
-'4.2':[['Warm-up : démarre avec un morceau calme (Pop, BPM bas).','#da',[['load',0,4,0],['play',0]]],['Morceau 2 : House, BPM plus haut.','#db',[['load',1,1,0],['play',1],['xf',.5,0],['xf',1,3000]]],['Morceau 3 : EDM, l\'énergie monte.','#da',[['load',0,0,10],['play',0],['xf',0,3000]]],['Peak time : Coupé-décalé, BPM le plus haut.','#db',[['load',1,8,10],['play',1],['xf',1,3000]]]],
-'4.3':[['Appuie sur Commencer la pratique : l\'enregistrement démarre.','#mm,#mo',[['load',0,1,2],['load',1,0,2],['play',0]]],['Transition 1 : de A vers B.','#xf',[['play',1],['xf',1,3000]]],['Transition 2 : retour vers A.','#xf',[['xf',0,3000]]],['Transition 3 : de nouveau vers B, puis appuie sur Terminer.','#xf',[['xf',1,3000]]]],
-'5.0':[['Charge deux morceaux et lance-les.','#da,#db',[['load',0,0,3],['load',1,1,3],['play',0],['play',1]]],['Active ECHO : un seul effet.',bt(1),[['fx','ECHO',1]]],['Ajoute REVERB : 2 effets, c\'est le maximum.',bt(2),[['fx','REVERB',1]]],['Remets tous les effets à zéro avant de terminer.',bt(1)+','+bt(2),[['fx','ECHO',0],['fx','REVERB',0]]]]};
-const THA={'1.1':{2:[['xf',0,0],['xf',1,3000]]},'1.2':{2:[['pitch',1,4]]},'1.3':{1:[['sync',1]]},'1.4':{2:[['knob',1,'LOW',-30],['knob',0,'LOW',-30]]},'2.1':{1:[['seek',0,0],['click','#hc0']]},'2.2':{0:[['click','#lp0']],1:[['div','1/2']]},'2.3':{1:[['knob',0,'FILTER',.6]],2:[['fx','ECHO',1]]},'3.1':{1:[['scratch',0]]},'4.1':{2:[['knob',0,'GAIN',.6]]},'5.0':{1:[['fx','ECHO',1]],2:[['fx','ECHO',0]]}};
-function tutSteps(o,kind){const id=o.id,n=+id[2];
- if(kind=='th'){if(TH[id])return TH[id].map(([c,z],i)=>({c,z,a:(THA[id]||{})[i]}));const[ro,qu]=LS[id][0].split(' Quand : ');return[{c:ro,z:bt(n),a:[['fx',FXN[n-1],1]]},{c:'Quand : '+qu,z:bt(n)},{c:'Astuce Pro : '+LS[id][2],z:bt(n)+',#wd',a:[['fx',FXN[n-1],0]]}]}
- if(PR[id])return PR[id].map(([c,z,a])=>({c,z,a}));const nm=FXN[n-1];
- return[{c:'Charge un morceau sur le Deck A et lance-le.',z:'#da',a:[['load',0,n%9,3],['play',0]]},{c:'Active '+nm+' pendant 8 temps.',z:bt(n),a:[['fx',nm,1]]},{c:'Écoute l\'effet et surveille les vumètres.',z:'#vu0,#mm'},{c:'Coupe '+nm+' sur un temps fort : un seul effet à la fois.',z:bt(n),a:[['fx',nm,0]]}]}
-function tutStart(o,kind){TU.o=o;TU.kind=kind;TU.steps=tutSteps(o,kind);TU.paused=false;$('#tpp').textContent='Pause';ov.classList.remove('show');nav('DECKS');ctx.resume();resetCons();if(kind=='th'){CMD.load(0,0,3);CMD.load(1,1,3);CMD.play(0);CMD.play(1)}$('#tut').style.display='flex';go(0)}
-function go(i){clearT();if(i>=TU.steps.length)return tutClose();TU.i=i;const s=TU.steps[i];spot(s.z);typeCap(s.c);pointTo(s.z,(s.a||[]).some(c=>['click','taps','sync','fx','knob','div','scratch'].includes(c[0])));$('#tpg').style.width=(i+1)/TU.steps.length*100+'%';$('#tcnt').textContent=(i+1)+' / '+TU.steps.length;(s.a||[]).forEach(c=>CMD[c[0]](...c.slice(1)));sched(s.c)}
-function sched(c){if(TU.paused)return;const t0=Date.now(),nx=()=>TU.ids.push(setTimeout(()=>go(TU.i+1),Math.max(700,3000-(Date.now()-t0))));
- if(TU.voice&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(c);u.lang='fr-FR';u.onend=nx;u.onerror=()=>TU.ids.push(setTimeout(()=>go(TU.i+1),Math.max(4000,c.length*70)));TU.u=u;speechSynthesis.speak(u)}else TU.ids.push(setTimeout(()=>go(TU.i+1),Math.max(4000,c.length*70)))}
-function tutClose(){clearT();spot('');fg.style.opacity=0;$('#tut').style.display='none';resetCons();openOv('DJ Academy',()=>acadUI(TU.o,TU.kind))}
-$('#tcl').onclick=tutClose;$('#tnx').onclick=()=>go(TU.i+1);$('#tpv').onclick=()=>go(Math.max(0,TU.i-1));
-$('#tpp').onclick=()=>{TU.paused=!TU.paused;$('#tpp').textContent=TU.paused?'Reprendre':'Pause';if(TU.paused)clearT();else sched(TU.steps[TU.i].c)};
-$('#tvo').onclick=()=>{TU.voice=!TU.voice;$('#tvo').textContent='Voix : '+(TU.voice?'oui':'non');if(!TU.paused){clearT();sched(TU.steps[TU.i].c)}};
-function tutBtn(par,o,kind){const b=E('button','',par);b.textContent='▶ '+(kind=='th'?'Tutoriel théorie':'Tutoriel pratique');b.style.cssText='margin:0 1vh 1.2vh 0;padding:1.2vh 2vh;border-color:var(--Y);color:var(--Y)';b.onclick=()=>tutStart(o,kind)}
-const CM={play:['au moins 10 s de lecture.','Appuie sur PLAY et laisse tourner.'],two:['deux decks joués ensemble pendant 8 s ou plus.','Lance A et B en même temps.'],xf:['course du crossfader de 60 % ou plus.','Déplace-le franchement d\'un côté à l\'autre.'],bpm:['BPM des deux decks à moins de 0,8 d\'écart pendant le mix.','Règle le Pitch de B ou utilise SYNC.'],sync:['BPM égaux et kicks décalés de moins de 15 % d\'un temps, pendant 60 % du mix ou plus.','Après SYNC, corrige avec le disque.'],eq:['LOW sous -12 dB sur A et sur B (50 % chacun).','Baisse LOW d\'un deck, puis de l\'autre à l\'échange.'],hot:['nombre de Hot Cues posés (3 attendus).','Appui long pour changer d\'emplacement.'],jump:['au moins 2 sauts sur un Hot Cue.','Appuie sur un repère déjà posé.'],tone:['8 sauts sur Hot Cue ou plus.','Tapote régulièrement.'],loop:['une boucle activée.','Appuie sur LOOP.'],loop4:['3 tailles de boucle différentes.','Change la division pendant la boucle.'],flt:['bouton FILTER du mixeur déplacé.','Tourne FILTER pendant la transition.'],scratch:['mouvement du disque de 720° cumulés.','Fais des va-et-vient sur le disque.'],gain:['niveau moyen des deux decks à moins de 15 % d\'écart.','Baisse le GAIN du deck le plus fort.'],sets4:['4 morceaux chargés, BPM qui ne baisse pas.','Charge du plus lent au plus rapide.'],trans3:['3 minutes de pratique et 3 passages du crossfader par le milieu.','Fais au moins 3 transitions.'],fxoff:['aucun effet actif à la fin.','Coupe tes effets avant de terminer.'],fxmax:['jamais plus de 2 effets en même temps.','Coupe un effet avant d\'en lancer un autre.'],tempo:['écart de BPM d\'au moins 15 entre les morceaux joués.','Passe d\'un morceau lent à un rapide.'],fx:['effet utilisé au moins une fois.','Active-le, écoute, puis coupe-le sur un temps fort.']};
-function method(rd,o){const g=G[o.id].split(',').map(s=>{const i=s.lastIndexOf('=');return[s.slice(0,i),+s.slice(i+1)]}),w=g.reduce((a,b)=>a+b[1],0);
- E('h3','',rd).textContent='Méthode de correction';
- P(rd,'Ta pratique est enregistrée puis analysée. Note sur 10 = points des critères ci-dessous, moins une pénalité de saturation (jusqu\'à -2 si le son sature). 8 et plus : Excellent. De 6 à 7,9 : Bien. Moins de 6 : à refaire.');
- g.forEach(([n,wt])=>{const c=CM[n.startsWith('fx:')?'fx':n];P(rd,Math.round(wt/w*100)/10+' pts - '+(LB[n]||'Effet '+n.slice(3)+' utilisé')+'\nMesuré : '+c[0]+'\nConseil : '+c[1])})}
-function setUI(){const w=E('div','lst',ovb);const r=E('div','row',w);E('span','',r).textContent='Volume master';const v=E('input','',r);v.type='range';v.min=0;v.max=1;v.step=.01;v.value=master.gain.value;v.oninput=()=>master.gain.value=v.value;
- const r2=E('div','row',w);E('span','',r2).textContent='Enregistrer le mix (sortie MASTER)';const rb=E('button','',r2);rb.style.width='auto';rb.style.padding='0 2vh';rb.textContent=window.mr&&mr.state=='recording'?'ARRÊTER':'ENREGISTRER';
- rb.onclick=()=>{if(window.mr&&mr.state=='recording'){mr.stop();rb.textContent='ENREGISTRER'}else{const ch=[];mr=new MediaRecorder(recDst.stream);mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{const a=E('a');a.href=URL.createObjectURL(new Blob(ch,{type:'audio/webm'}));a.download='mix-dj-ndule.webm';a.click()};mr.start();rb.textContent='ARRÊTER'}};
- const r3=E('div','row',w);E('span','',r3).textContent='DJ Ndule - fonctionne hors ligne';}
-/* nav */
-const NV=['DECKS','MIXER','PRO-FX','SAMPLER','LIBRARY','SETTINGS'];
-function nav(n){[...$('#nav').children].forEach(b=>b.classList.toggle('on',b.textContent==n));const z={MIXER:'#mx','PRO-FX':'#fx',SAMPLER:'.pd'};if(z[n])document.querySelectorAll(z[n]).forEach(e=>{e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')})}
-NV.forEach(n=>{const b=E('button','',$('#nav'));b.textContent=n;b.onclick=()=>{nav(n);if(n=='LIBRARY')openOv('Bibliothèque : 20 morceaux x 9 styles',libUI);else if(n=='SETTINGS')openOv('Réglages',setUI);else ov.classList.remove('show')}});
-nav('DECKS');
-$('#acad').onclick=()=>openOv('DJ Academy',acadUI);$('#setb').onclick=()=>openOv('Réglages',setUI);
-$('#bpmb').onclick=()=>D[0].buf&&D[1].buf&&$('#sy1').click();
-/* start */
-document.addEventListener('pointerdown',()=>{if(ctx.state!='running')ctx.resume();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},{once:false});
-loadTrack(D[0],0,0);loadTrack(D[1],1,0);requestAnimationFrame(frame);
-</script>
-</body>
-</html>
+/* ===== ÉTAPE 1 : CSS Ultra-HD. Base 1rem = 16px sur une scène de 1344x756 (16:9), mise à l'échelle automatique ===== */
+:root{
+  --A:#2ec8ff;--A2:#0a7fb8;--B:#ff4f9a;--B2:#b81f62;--Y:#ffc83a;--O:#ff9a2e;--G:#3ddc5a;--R:#ff3b3b;
+  --bg:#17191d;--panel:#202328;--edge:#0b0c0e;--txt:#e9edf2;--mute:#8b93a0;
+  --alu:linear-gradient(180deg,#5b6068 0%,#3b3f46 45%,#2a2d33 55%,#33373d 100%);
+  --alu-hi:linear-gradient(180deg,#767c85 0%,#4a4f57 48%,#32363c 52%,#41454c 100%);
+  --raised:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 3px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.7),0 6px 10px rgba(0,0,0,.35);
+  --sunk:inset 0 2px 6px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html{font-size:calc(min(100vw,177.7778vh)/84);background:#000;height:100%;overflow:hidden}
+body{height:100%;display:grid;place-items:center;background:#000;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--txt);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas{display:block;width:100%;height:100%}
 
+#stage{position:relative;width:84rem;height:47.25rem;display:grid;grid-template-rows:4rem 4.9rem 1fr 3.5rem;
+  background:radial-gradient(120% 90% at 50% 0%,#2a2d33,#14161a 70%);overflow:hidden;
+  box-shadow:0 0 0 .06rem #000,0 0 3rem rgba(0,0,0,.8)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.05),transparent 25%,transparent 75%,rgba(255,255,255,.03))}
+
+/* --- Boutons métalliques --- */
+.mbtn{background:var(--alu);border-radius:.55rem;box-shadow:var(--raised);border:.06rem solid #14161a;
+  font-weight:600;letter-spacing:.04rem;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:filter .1s,transform .06s}
+.mbtn:active,.mbtn.on{transform:translateY(.06rem);filter:brightness(1.25)}
+.mbtn.glow-A{border-color:var(--A);color:#bfeaff;box-shadow:var(--raised),0 0 .8rem rgba(46,200,255,.55),inset 0 0 .6rem rgba(46,200,255,.25)}
+.mbtn.glow-B{border-color:var(--B);color:#ffd0e3;box-shadow:var(--raised),0 0 .8rem rgba(255,79,154,.55),inset 0 0 .6rem rgba(255,79,154,.25)}
+
+/* ===== ZONE 1 : barre supérieure ===== */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:0 1.4rem;
+  background:linear-gradient(180deg,#2b2e34,#1b1d22);border-bottom:.08rem solid #000;box-shadow:0 .1rem 0 rgba(255,255,255,.05)}
+#topbar .l,#topbar .r{display:flex;align-items:center;gap:1rem;flex:1}
+#topbar .r{justify-content:flex-end}
+#btnBpm{width:3.6rem;height:2.3rem;font-size:.95rem}
+#btnAcademy{height:2.3rem;padding:0 1rem;font-size:1rem;color:var(--Y);border:.1rem solid var(--Y);
+  background:linear-gradient(180deg,#3a3524,#1f1d14);box-shadow:var(--raised),0 0 1rem rgba(255,200,58,.55),inset 0 0 .8rem rgba(255,200,58,.2);
+  animation:academyPulse 2.4s ease-in-out infinite}
+#btnAcademy svg{width:1.3rem;height:1.3rem;filter:drop-shadow(0 0 .25rem var(--Y))}
+@keyframes academyPulse{50%{box-shadow:var(--raised),0 0 1.6rem rgba(255,200,58,.9),inset 0 0 1rem rgba(255,200,58,.35)}}
+.master-vu{display:grid;grid-template-columns:auto 1fr;gap:.15rem .5rem;font-size:.7rem;color:var(--mute);align-items:center;line-height:.7rem}
+.hvu{width:7.6rem;height:.5rem;background:#050606;border-radius:.1rem;box-shadow:var(--sunk);position:relative;overflow:hidden}
+.hvu::before{content:"";position:absolute;inset:.06rem;background:linear-gradient(90deg,var(--G) 0 60%,var(--Y) 60% 82%,var(--R) 82%)}
+.hvu::after{content:"";position:absolute;inset:0 0 0 calc(var(--l,.7)*100%);background:rgba(8,9,10,.88)}
+.hvu i{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 .22rem,#050606 .22rem .3rem)}
+.ico{width:1.7rem;height:1.7rem;fill:none;stroke:#cfd5dd;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .08rem .1rem #000)}
+
+/* ===== Potentiomètres 3D ===== */
+.knob{--v:.5;--c:var(--A);position:relative;width:3rem;aspect-ratio:1;border-radius:50%;flex:none}
+.knob::before{content:"";position:absolute;inset:-.22rem;border-radius:50%;
+  background:conic-gradient(from -135deg,var(--c) calc(var(--v)*270deg),#101214 0 270deg,transparent 0);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);
+  filter:drop-shadow(0 0 .3rem var(--c))}
+.knob .cap{position:absolute;inset:.1rem;border-radius:50%;transform:rotate(calc(-135deg + var(--v)*270deg));
+  background:conic-gradient(from 0deg,#8a9099,#3a3e44 12%,#9aa0a9 25%,#383c42 38%,#8e949d 50%,#33373d 63%,#9aa0a9 75%,#3a3e44 88%,#8a9099);
+  box-shadow:0 .25rem .5rem rgba(0,0,0,.85),0 .06rem 0 rgba(255,255,255,.35) inset,0 -.1rem .2rem rgba(0,0,0,.6) inset}
+.knob .cap::before{content:"";position:absolute;inset:.28rem;border-radius:50%;background:radial-gradient(circle at 35% 28%,#585d65,#23262b 70%);box-shadow:inset 0 .1rem .2rem rgba(255,255,255,.2)}
+.knob .cap::after{content:"";position:absolute;left:50%;top:.18rem;width:.18rem;height:32%;margin-left:-.09rem;background:#fff;border-radius:.1rem;box-shadow:0 0 .35rem #fff}
+.knob.B{--c:var(--B)}.knob.O{--c:var(--O)}.knob.W{--c:#cfd5dd}
+.knob.big{width:3.5rem}.knob.sm{width:2.4rem}
+.kl{display:flex;flex-direction:column;align-items:center;gap:.28rem;font-size:.72rem;color:#b5bcc7;letter-spacing:.03rem}
+
+/* ===== ZONE 2 : informations + formes d'onde ===== */
+#info{display:grid;grid-template-columns:34.4% 31.2% 34.4%;background:linear-gradient(180deg,#121417,#0c0d10);border-bottom:.08rem solid #000;box-shadow:inset 0 -.2rem .6rem rgba(0,0,0,.7)}
+#titles{padding:.6rem 0 0 1.4rem;line-height:1.3;font-size:1rem}
+#titles .dk{color:var(--A);font-size:.95rem}
+#titles .tA,#titles .tB{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#titles .tB::first-letter{color:var(--B)}
+#bpmkey{padding:.7rem 1rem 0 0;display:flex;flex-direction:column;align-items:flex-end;font-size:1.1rem;gap:.35rem;font-variant-numeric:tabular-nums}
+#bpmkey b{font-weight:500}
+#bpmkey .kA{color:var(--O);margin-left:.5rem;font-weight:600}
+#overview{grid-column:2/4;position:relative;margin:.5rem 1rem .5rem 1.4rem;display:grid;grid-template-rows:1fr 1fr;gap:.2rem;padding-left:.0rem}
+#overview::before{content:"";position:absolute;left:-.8rem;top:.1rem;bottom:.1rem;width:.06rem;background:#2d3036}
+.ovw{position:relative;border-radius:.35rem;background:#07080a;box-shadow:var(--sunk);overflow:hidden}
+.ovw.A{box-shadow:var(--sunk),inset 0 0 0 .05rem rgba(46,200,255,.25)}
+.ovw.B{box-shadow:var(--sunk),inset 0 0 0 .05rem rgba(255,79,154,.25)}
+/* grille d'info = [titres | bpm/clé | overview] : le 2e item est #bpmkey, le 3e est #overview */
+#info{grid-template-columns:34.4% 25% 1fr}
+#overview{grid-column:3}
+
+#zones{display:grid;grid-template-columns:34.4% 31.2% 34.4%;min-height:0}
+.zoom{position:relative;height:6.1rem;background:#08090b;box-shadow:var(--sunk);overflow:hidden}
+.zoom .time{position:absolute;right:.7rem;bottom:.3rem;font-size:.95rem;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 .4rem #000,0 .06rem .2rem #000;pointer-events:none}
+.zoom .time s{text-decoration:none;color:#9aa3af}
+.zoom .head{position:absolute;top:0;bottom:0;left:60%;width:.1rem;background:#fff;box-shadow:0 0 .5rem #fff;pointer-events:none}
+.zoom.B .head{left:12%;background:var(--O);box-shadow:0 0 .5rem var(--O)}
+.zoom .loopreg{position:absolute;top:0;bottom:0;left:32%;width:28%;background:rgba(46,200,255,.18);border-left:.06rem solid var(--A);pointer-events:none;display:none}
+.zoom.hasloop .loopreg{display:block}
+
+/* ===== ZONE 3 : platines ===== */
+.deckcol{display:grid;grid-template-rows:6.1rem 1fr;min-height:0;background:linear-gradient(180deg,#25282d,#1a1c20);position:relative}
+.deckcol.A{box-shadow:inset -.1rem 0 0 #000}
+.deckcol.B{box-shadow:inset .1rem 0 0 #000}
+.deck{position:relative;display:grid;grid-template-columns:5.6rem 1fr;padding:.7rem .9rem .9rem 1.1rem;gap:.4rem;min-height:0;
+  background:radial-gradient(70% 60% at 50% 38%,rgba(46,200,255,.11),transparent 70%)}
+.deck.B{grid-template-columns:1fr 5.6rem;padding:.7rem 1.1rem .9rem .9rem;background:radial-gradient(70% 60% at 50% 38%,rgba(255,79,154,.11),transparent 70%)}
+.deck.B .pitchcol{order:2}
+.pitchcol{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding-bottom:5.2rem}
+.pt{display:flex;gap:.5rem;width:100%;justify-content:space-between}
+.deck.B .pt{flex-direction:row-reverse}
+.pt .mbtn{width:2.9rem;height:2rem;font-size:1.3rem}
+.keylock{display:flex;flex-direction:column;align-items:center;font-size:.6rem;color:var(--mute);gap:.15rem}
+.keylock .mbtn{width:3rem;height:2rem}
+.keylock .mbtn svg{width:1.05rem;height:1.05rem;fill:#cfd5dd}
+.pitchwrap{flex:1;width:100%;display:flex;align-items:center;justify-content:space-between;position:relative;min-height:0}
+.deck.B .pitchwrap{flex-direction:row-reverse}
+.pitchwrap .eq{font-size:.62rem;color:var(--mute);letter-spacing:.05rem}
+.vfader{--v:.5;position:relative;width:2.8rem;height:100%;flex:none}
+.vfader .rail{position:absolute;left:50%;top:.2rem;bottom:.2rem;width:.34rem;margin-left:-.17rem;border-radius:.2rem;background:#020203;box-shadow:inset 0 0 .15rem #000,0 .06rem 0 rgba(255,255,255,.12)}
+.vfader .tick{position:absolute;left:0;right:0;top:.2rem;bottom:.2rem;
+  background:repeating-linear-gradient(180deg,#7c838f 0 .06rem,transparent .06rem .95rem);
+  -webkit-mask:linear-gradient(90deg,#000 0 .6rem,transparent .6rem calc(100% - .6rem),#000 calc(100% - .6rem));mask:linear-gradient(90deg,#000 0 .6rem,transparent .6rem calc(100% - .6rem),#000 calc(100% - .6rem))}
+.vfader .fcap{position:absolute;left:50%;top:calc(.2rem + (1 - var(--v))*(100% - .4rem));width:2.8rem;height:1.55rem;transform:translate(-50%,-50%);border-radius:.3rem;
+  background:repeating-linear-gradient(180deg,#6b7078 0 .1rem,#3a3e44 .1rem .2rem);
+  background-blend-mode:normal;box-shadow:0 .35rem .6rem rgba(0,0,0,.9),inset 0 .06rem 0 rgba(255,255,255,.4),inset 0 -.15rem .2rem rgba(0,0,0,.6)}
+.vfader .fcap::after{content:"";position:absolute;left:.2rem;right:.2rem;top:50%;height:.12rem;background:#e8ecf2;box-shadow:0 0 .3rem rgba(255,255,255,.7)}
+.vfader.tall .fcap{height:1.9rem}
+
+.jogzone{display:flex;flex-direction:column;align-items:center;min-height:0;gap:.9rem;position:relative}
+.jogbox{position:relative;width:18.3rem;height:18.3rem;margin-top:.2rem;flex:none}
+.jogbox .mini{position:absolute;bottom:.2rem;font-size:.75rem;height:1.9rem;padding:0 .7rem;z-index:3}
+.jogbox .mini.l{left:-.2rem}
+.jogbox .mini.r{right:-.2rem}
+.jog{position:absolute;inset:0;border-radius:50%;--c:var(--A);
+  background:conic-gradient(from 0deg,var(--c),#fff 6%,var(--c) 12%,#0d2a3a 30%,var(--c) 50%,#fff 56%,var(--c) 62%,#0d2a3a 80%,var(--c));
+  padding:.5rem;box-shadow:0 0 1.2rem var(--c),0 0 3.2rem rgba(46,200,255,.45),inset 0 0 .6rem rgba(255,255,255,.55)}
+.deck.B .jog{--c:var(--B);background:conic-gradient(from 0deg,var(--B),#ffd0e0 6%,var(--B) 12%,var(--O) 30%,var(--B) 50%,#ffd0e0 56%,var(--B) 62%,var(--O) 80%,var(--B));
+  box-shadow:0 0 1.2rem var(--B),0 0 3.2rem rgba(255,79,154,.45),inset 0 0 .6rem rgba(255,255,255,.55)}
+.jog .tickring{position:absolute;inset:.5rem;border-radius:50%;background:#050607;box-shadow:inset 0 0 .5rem #000;
+  background-image:repeating-conic-gradient(from 0deg,var(--c) 0 .35deg,transparent .35deg 3deg);
+  -webkit-mask:radial-gradient(circle,transparent 90%,#000 91%);mask:radial-gradient(circle,transparent 90%,#000 91%);opacity:.9}
+.jog .disc{position:absolute;inset:1rem;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,#141517 0 .12rem,#0b0c0d .12rem .26rem),radial-gradient(circle,#222,#000);
+  box-shadow:inset 0 0 1.4rem #000,0 0 .5rem #000;transform:rotate(var(--rot,0deg));will-change:transform}
+.jog .disc::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 20deg,rgba(255,255,255,.0),rgba(255,255,255,.17) 8%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.14) 58%,rgba(255,255,255,0) 68%)}
+.jog .disc::after{content:"";position:absolute;left:50%;top:6%;width:.22rem;height:41%;margin-left:-.11rem;transform-origin:50% 100%;
+  background:linear-gradient(#fff,rgba(255,255,255,.7));box-shadow:0 0 .5rem rgba(255,255,255,.8);transform:rotate(38deg) translateY(0);border-radius:.2rem;opacity:.95}
+.jog .cuepin{position:absolute;inset:1rem;border-radius:50%;transform:rotate(var(--rot,0deg))}
+.jog .cuepin::after{content:"";position:absolute;right:15%;bottom:18%;width:1.5rem;height:1.5rem;border-radius:50%;border:.2rem solid var(--c);box-shadow:0 0 .6rem var(--c)}
+.jogscreen{position:absolute;left:50%;top:50%;width:7.5rem;height:7.5rem;margin:-3.75rem 0 0 -3.75rem;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 50% 35%,#1c2128,#050607 75%);box-shadow:0 0 0 .3rem #0a0b0d,0 0 .9rem var(--c),inset 0 0 1rem #000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.jogscreen::before{content:"";position:absolute;inset:.35rem;border-radius:50%;border:.16rem solid var(--c);opacity:.9;
+  -webkit-mask:conic-gradient(#000 0 var(--pos,60%),transparent 0);mask:conic-gradient(#000 0 var(--pos,60%),transparent 0)}
+.jogscreen .disk{width:1.3rem;height:1.3rem;border-radius:50%;background:radial-gradient(circle,#0c0c0c 22%,var(--c) 24% 100%);margin-bottom:.1rem;box-shadow:0 0 .5rem var(--c)}
+.jogscreen .bpm{font-size:1.9rem;font-weight:600}
+.jogscreen small{font-size:.62rem;color:#b4bcc8;letter-spacing:.03rem}
+.jogscreen .pc{font-size:.95rem;font-weight:600;margin-top:.15rem}
+
+.transport,.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;width:100%}
+.transport .mbtn{height:3rem;font-size:1.2rem;border-radius:.6rem}
+.transport .play{color:#fff}
+.pad{height:3.4rem;border-radius:.55rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85rem;line-height:1.1;font-weight:500;
+  background:linear-gradient(180deg,#232a34,#161b22);border:.12rem solid var(--c,var(--A));color:#d8f2ff;
+  box-shadow:var(--raised),inset 0 0 .9rem color-mix(in srgb,var(--c,var(--A)) 38%,transparent),0 0 .8rem color-mix(in srgb,var(--c,var(--A)) 50%,transparent)}
+.pad b{font-size:1.25rem;font-weight:500}
+.pad:active,.pad.on{filter:brightness(1.5)}
+.deck.B .pad{--c:var(--B);background:linear-gradient(180deg,#38222d,#1e1218);color:#ffdce9}
+.deck.B .pad.roll{--c:#d4562e;color:#ffd9c4}
+.deck.B .pad.smp{--c:var(--O);background:linear-gradient(180deg,#3a2c1a,#201709);color:#ffe3bf}
+
+/* ===== ZONE 4 : PRO-FX ===== */
+#center{display:grid;grid-template-rows:7.75rem 1fr;min-height:0;background:linear-gradient(180deg,#24272c,#191b1f);box-shadow:inset .1rem 0 0 #000,inset -.1rem 0 0 #000}
+#profx{padding:.6rem .9rem .2rem;border-bottom:.1rem solid #000;box-shadow:0 .08rem 0 rgba(255,255,255,.06);position:relative}
+#profx h3{font-size:.8rem;font-weight:500;text-align:center;letter-spacing:.06rem;color:#cfd5dd;display:flex;align-items:center;gap:.7rem;margin-bottom:.45rem}
+#profx h3::before,#profx h3::after{content:"";flex:1;height:.06rem;background:#3b4048}
+.fxrow{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem}
+.fx{height:1.75rem;border-radius:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.03rem;color:var(--c);border:.1rem solid var(--c);
+  background:linear-gradient(180deg,#1f2a36,#121820);box-shadow:var(--raised),0 0 .55rem color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 .5rem color-mix(in srgb,var(--c) 25%,transparent)}
+.fx.A{--c:var(--A)}.fx.B{--c:var(--B)}.fx.O{--c:var(--O)}
+.fx.on{background:color-mix(in srgb,var(--c) 35%,#10141a);color:#fff;filter:brightness(1.2)}
+.fxctl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;margin-top:.35rem}
+.fxctl .wd{display:flex;align-items:center;gap:.5rem;font-size:.6rem;color:var(--mute);position:relative}
+.fxctl .wd .lbl{position:absolute;top:-.95rem;left:50%;transform:translateX(-50%);letter-spacing:.05rem}
+.fxctl .ico{width:1.2rem;height:1.2rem}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);height:1.7rem;border-radius:.45rem;overflow:hidden;background:#0a0b0d;box-shadow:var(--sunk);border:.06rem solid #000}
+.seg button{font-size:.8rem;color:#c3c9d2;background:linear-gradient(180deg,#43474e,#2c2f35);border-right:.06rem solid #15171a;position:relative}
+.seg button.on{color:#fff;background:linear-gradient(180deg,#2d3a48,#1f2731)}
+.seg button.on::after{content:"";position:absolute;left:.2rem;right:.2rem;bottom:.08rem;height:.14rem;background:var(--A);box-shadow:0 0 .5rem var(--A);border-radius:.1rem}
+.fxsw{display:flex;flex-direction:column;align-items:center;font-size:.55rem;color:var(--mute);gap:.15rem}
+.fxsw .sw{width:1.2rem;height:1.6rem;border-radius:.4rem;background:linear-gradient(180deg,#20232a,#3a3f48);box-shadow:var(--sunk),0 0 0 .08rem #51565f;position:relative}
+.fxsw .sw::after{content:"";position:absolute;left:.18rem;right:.18rem;top:.18rem;height:.5rem;border-radius:.2rem;background:#555a64}
+.fxsw.on .sw::after{top:.9rem;background:var(--G);box-shadow:0 0 .6rem var(--G)}
+
+/* ===== ZONE 5 : table de mixage ===== */
+#mixer{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:0;padding:.6rem .5rem .5rem}
+.chan{display:grid;grid-template-columns:3.2rem 1fr 3.2rem;gap:.2rem;min-height:0;position:relative}
+.chan.A{grid-template-columns:1.9rem 1fr}
+.chan .name{grid-column:1/-1;text-align:center;font-size:.85rem;margin:.2rem 0 .5rem}
+#mixer .cols{display:contents}
+.half{display:grid;grid-template-columns:1fr 1fr;min-height:0;position:relative}
+.half::before,.half::after{content:"";position:absolute;top:2rem;bottom:2.6rem;width:.06rem;background:linear-gradient(#0000,#000 15%,#000 85%,#0000);box-shadow:.06rem 0 0 rgba(255,255,255,.07)}
+.half::before{left:50%}
+.chanA,.chanB{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;min-height:0;column-gap:.2rem}
+.chanA .name,.chanB .name{grid-column:1/-1;text-align:center;font-size:.85rem;margin:.1rem 0 .6rem;color:#d8dde5}
+.stack{display:flex;gap:.55rem;min-height:0}
+.vu{--l:.62;position:relative;width:.62rem;height:calc(100% - 4.1rem);margin-top:.1rem;background:#050606;border-radius:.1rem;box-shadow:var(--sunk);overflow:hidden}
+.vu::before{content:"";position:absolute;inset:.08rem;background:linear-gradient(0deg,var(--G) 0 58%,var(--Y) 58% 80%,var(--R) 80%)}
+.vu::after{content:"";position:absolute;left:0;right:0;top:0;height:calc((1 - var(--l))*100%);background:rgba(8,9,10,.9)}
+.vu i{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 .24rem,#050606 .24rem .32rem)}
+.vus{display:flex;gap:.2rem}
+.vfader.chf{width:3.1rem;height:calc(100% - 4rem);margin-top:3.3rem}
+.knobs{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0 .2rem;min-height:0}
+.knobs .kl small{font-size:.58rem;color:var(--mute)}
+.bip{position:relative}
+.bip .lh{position:absolute;bottom:-.15rem;left:-.7rem;right:-.7rem;display:flex;justify-content:space-between;font-size:.52rem;color:var(--mute)}
+.pfl{position:absolute;bottom:3.5rem;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:.55rem;z-index:3}
+.pfl .mbtn{height:1.5rem;width:3.6rem;font-size:.72rem}
+.xfade{position:absolute;bottom:.2rem;left:.7rem;right:.7rem;height:2.8rem;display:flex;align-items:center;gap:.8rem;z-index:3}
+.xfade b{font-size:1.25rem;font-weight:400;color:#d8dde5;width:1.2rem;text-align:center}
+.hfader{--v:.5;position:relative;flex:1;height:2.6rem}
+.hfad
