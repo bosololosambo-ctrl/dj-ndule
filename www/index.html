@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -49,7 +48,8 @@ body.lock .c.t{opacity:1;pointer-events:auto}
 .mix .board{flex:1;display:flex;justify-content:space-around;min-height:0}.board .col{justify-content:space-around;font-size:9px}
 .board .col>.fad{flex:1;min-height:0}.vu{width:8px;flex:1;min-height:30px;background:linear-gradient(0deg,#3d5 60%,#fc3 80%,#f44);clip-path:inset(100% 0 0 0)}
 .kn{width:34px;height:34px;border-radius:50%;background:#111;border:2px solid var(--k,#ccc);position:relative;touch-action:none}.kn:after{content:"";position:absolute;left:14px;top:2px;width:2px;height:13px;background:#fff;transform-origin:1px 13px;transform:rotate(var(--a,0deg))}.kn input{display:none}
-header .p{padding:4px 6px}</style>
+header .p{padding:4px 6px}
+main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{min-width:0;overflow:hidden}.deck>*,.deck .row>*,.mix>*{min-width:0}.deck select{flex:1;width:0}.deck .row button{padding:5px 2px;overflow:hidden}.deck label.b{flex:none}#sz button{padding:3px 6px}</style>
 </head>
 <body>
 <div id="rot">📱↻<br>Tournez votre téléphone<br>Balusa telefone na yo</div>
@@ -232,77 +232,4 @@ const near=()=>{const a=parseInt(A.key),b=parseInt(B.key),d=Math.abs(a-b);return
 const M1='1. Débutant',M2='2. Intermédiaire',M3='3. Avancé',M4='4. Pro';
 /* [module, titre FR, titre LN, théorie FR, théorie LN, préparation, étapes] */
 const T=[
-[M1,'La console','Console','Deux platines A et B, des volumes, un crossfader, Play et Cue.','Ba platine mibale A na B, volume, crossfader, Play na Cue.',{stop:1,x:0},[PA(),E('xf',hi,'Glissez le crossfader vers B.','Benda crossfader na B.')]],
-[M1,'BPM et 4 temps','BPM na ba temps 4','Le BPM est la vitesse. Comptez 1-2-3-4 à chaque mesure.','BPM ezali mbango. Tanga 1-2-3-4.',{r:1.05},[E('tempoB',v=>Math.abs(B.bpm*v-A.bpm*A.r)<.5,'Montez le tempo B jusqu’au BPM de A.','Matisa tempo B tii ekokana na A.')]],
-[M1,'Beatmatching','Kokanisa ba kicks','Les kicks des deux morceaux doivent frapper ensemble.','Ba kicks ya miziki mibale esengeli kobeta elongo.',{r:1.04},[PB(),E('syncB',ok,'Touchez SYNC sur B.','Finá SYNC ya B.'),E('jogB',ok,'Recalez avec le disque B.','Bongisa na disque B.')]],
-[M1,'Échange des basses','Kosenga basses','Deux basses ensemble brouillent le son.','Basses mibale esangisaka makelele.',{both:1},[E('lowB',low,'Coupez Low B.','Longola Low B.'),E('volB',v=>v>.95,'Montez le volume B.','Matisa volume B.'),E('lowA',low,'Coupez Low A.','Longola Low A.'),E('lowB',v=>v>-3,'Remettez Low B.','Zongisa Low B.')]],
-[M2,'Hot Cues','Hot Cues','Un Hot Cue marque un moment pour y revenir aussitôt.','Hot Cue etyaka elembo mpo na kozonga noki.',{},[E('hot1A',ok,'Placez Hot 1 (intro).','Tya Hot 1.'),E('hot2A',ok,'Placez Hot 2 (refrain).','Tya Hot 2.'),E('hot3A',ok,'Placez Hot 3 (fin).','Tya Hot 3.'),E('hot2A',ok,'Sautez au refrain en rythme.','Zonga na refrain.')]],
-[M2,'Les boucles','Ba Loops','Une boucle répète quelques temps pour créer la tension.','Loop ezongelaka mabeti mpo na kotombola ambiance.',{size:8},[E('loopA',()=>!!A.loop,'Activez LOOP (8 temps).','Finá LOOP.'),...[4,2,1,.5].map(n=>E('sz',v=>v==n,`Passez à ${n==.5?'½':n}.`,`Kende na ${n==.5?'½':n}.`)),PB()]],
-[M2,'Sortie avec FX','Kobima na FX','Filtre passe-haut et écho adoucissent une coupure.','Filtre na écho ekitisaka mongongo na boboto.',{},[E('filtA',v=>v>4,'Tournez le filtre A vers HPF.','Balusa filtre A na HPF.'),E('fx0',isOn,'Activez Echo.','Pelisa Echo.'),E('volA',lo,'Après 8 temps, coupez volume A.','Nsima ya mabeti 8, kitisa volume A.')]],
-[M2,'Mix harmonique','Mix harmonique','Tonalités compatibles : même numéro ou voisin (7A, 8A, 9A).','Ba tonalité ekokani: numéro moko to ya pene.',{},[E('srcB',near,'Choisissez un morceau B de tonalité compatible avec A.','Pona loyembo B oyo ekokani na A.'),PB()]],
-[M3,'Baby scratch','Baby scratch','Faites des va-et-vient sur le disque, au tempo de 90 BPM.','Tambola disque liboso na nsima na 90 BPM.',{a:2},[E('jogA',v=>{const s=Math.sign(v);if(s!=last){last=s;turns++}return turns>8},'Va-et-vient 8 fois sur le disque A.','Tambola disque A mbala 8.')]],
-[M3,'Tone play','Tone play','Plusieurs Hot Cues créent un rythme avant le drop.','Ba Hot Cues esalaka rythme liboso ya drop.',{},[...[1,2,3,4].map(n=>E('hot'+n+'A',ok,`Placez Hot ${n}.`,`Tya Hot ${n}.`)),...[1,3,2,4].map(n=>E('hot'+n+'A',ok,`Jouez Hot ${n}.`,`Beta Hot ${n}.`)),PB(undefined,'Envoyez le drop B !','Bwaka drop B !')]],
-[M3,'Changer de tempo','Kobongola tempo','Passer de l’Afrobeat 105 au Coupé-décalé 130 avec un Echo Out.','Longwa na Afrobeat 105 kokende na Coupé-décalé 130.',{a:6,b:8,size:1},[E('loopA',()=>!!A.loop,'Boucle de 1 temps sur A.','Loop ya tango 1 na A.'),E('fx0',isOn,'Activez Echo.','Pelisa Echo.'),E('volA',lo,'Coupez A net.','Kata A.'),PB()]],
-[M4,'Gain et vumètre','Gain na vumètre','Vert : bien. Orange : limite. Rouge : saturation.','Vert: malamu. Orange: suka. Rouge: mabe.',{both:1,gain:-10},[E('gainB',v=>Math.abs(v)<1.5,'Montez Gain B au niveau de A.','Matisa Gain B ekokana na A.')]],
-[M4,'Construire un set','Kosala set','Commencez doux, puis montez l’énergie.','Banda malembe, na nsima matisa ambiance.',{a:4},[['B',1],['A',2],['B',0]].flatMap(([k,si])=>{const o=k=='A'?'B':'A';return[E('src'+k,()=>D[k].bpm>D[o].bpm,`Deck ${k} : choisissez un style plus rapide que ${o}.`,`Deck ${k}: pona loyembo ya mbango.`),E('play'+k,()=>D[k].on,`Lancez ${k}.`,`Banda ${k}.`),E('xf',k=='A'?lo:hi,`Crossfader vers ${k}.`,`Crossfader na ${k}.`)]})],
-[M4,'Enregistrer un mix','Kokanga mix','Préparez, enregistrez puis partagez une session propre.','Bongisa, kanga mpe kabola mix na yo.',{both:1,free:1},[E('rec',ok,'Touchez REC.','Finá REC.'),E('rec',v=>v.s>=180&&v.n>=3,'Mixez 3 min, 3 transitions A↔B, puis arrêtez REC.','Sala miniti 3, mbongwana 3, na nsima kanga REC.')]]
-];
-[['Répète le son en s’estompant.','Ezongelaka mongongo.','Utile avant une coupure.'],['Donne l’effet d’une grande salle.','Makelele ya ndako monene.','Coupez un peu les basses.'],['Répétitions nettes et rythmées.','Ezongelaka na mabeti.','Idéal sur une boucle.'],['Coupe les graves du morceau.','Elongolaka basses.','Parfait pour les transitions.'],['Balayage d’avion à réaction.','Makelele ya mpepo.','8 à 16 temps maximum.'],['Ondulation douce et chaude.','Mbonge ya malembe.','Dosez avec Wet.'],['Répète un fragment sans perdre le fil.','Ezongelaka eteni moke.','Réduisez la taille.'],['Son robotique 8-bit.','Mongongo ya robot.','Avant une coupure.'],['Arrêt vinyle qui ralentit.','Disque etelemaka malembe.','Lancez B à l’arrêt.']].forEach(([f,l,tip],i)=>{
- const on=E('fx'+i,isOn,`Activez ${FX[i]}.`,`Pelisa ${FX[i]}.`);
- T.push(['5. Les 9 PRO-FX',FX[i],FX[i],f+' '+tip,l,{},i==8?[on,PB(undefined,'À l’arrêt, lancez B.','Ntango etelemi, banda B.')]:[on,E('fx'+i,v=>v===false,'Écoutez, puis désactivez.','Yoka, na nsima boma yango.')]])});
-
-let stars={};try{stars=JSON.parse(localStorage.ndule2||'{}')}catch{}
-const tx=(f,l)=>L=='fr'?f:l,modal=h=>{$('#card').innerHTML=h;$('#modal').style.display='grid'},close=()=>$('#modal').style.display='none';
-window.close_=close;
-function menu(){
- quit();let m='',h='<h3>DJ Academy</h3>';
- T.forEach((l,i)=>{if(l[0]!=m){m=l[0];h+=`<p><b>${m}</b></p>`}
-  h+=`<button class="l" data-i="${i}" ${!i||l[0][0]=='5'||stars[i-1]?'':'disabled'}>${tx(l[1],l[2])} ${'⭐'.repeat(stars[i]||0)}</button>`});
- const n=Object.keys(stars).length;
- modal(h+`<progress max="${T.length}" value="${n}"></progress> ${n}/${T.length}<br><button onclick="close_()">${tx('Fermer','Kanga')}</button>`);
- document.querySelectorAll('.l').forEach(b=>b.onclick=()=>theory(+b.dataset.i));
-}
-function visual(id){return `<svg viewBox="0 0 200 60" width="180" role="img" aria-label="${id}"><rect x="30" y="6" width="140" height="48" rx="12" fill="#17121f" stroke="#b8f23a" stroke-width="3"/><text x="100" y="37" text-anchor="middle" font-size="18" fill="#b8f23a">👇 ${$('#'+id).textContent.trim()||id}</text></svg>`}
-function theory(i){init();const l=T[i];modal(`<h3>${tx(l[1],l[2])}</h3>${visual(l[6][0][0])}<p>${tx(l[3],l[4])}</p><button id="go">${tx('Pratiquer','Meka')}</button>`);$('#go').onclick=()=>practice(i)}
-function reset(){
- fxOn.forEach((v,i)=>v&&fx(i));if(rec)$('#rec').onclick();
- const set=(id,v)=>{const e=$('#'+id+' input');e.value=v;e.oninput({target:e});if(e.parentNode.classList.contains('kn'))paint(e.parentNode)};
- for(const k of 'AB'){['gain','high','low','filt'].forEach(n=>set(n+k,0));set('vol'+k,.8);D[k].r=1;D[k].el.tempo.value=1}
- set('xf',.5);return set;
-}
-function start(x){play(x);x.el.play.classList.add('on')}
-function practice(i){
- close();quit();const o=T[i][5],set=reset();turns=last=0;
- synthLoad(A,o.a??1,0);synthLoad(B,o.b??o.a??1,1);
- $('#sz [data-n="'+(o.size||4)+'"]').onclick();
- if(o.r){rate(A,o.r);A.el.tempo.value=o.r}
- if(!o.stop)start(A);if(o.both)start(B);
- if(o.x!=null)set('xf',o.x);if(o.gain)set('gainB',o.gain);
- lesson={i,s:0,t:Date.now()};show();
-}
-function clear(){document.body.classList.remove('lock');document.querySelectorAll('.t').forEach(e=>e.classList.remove('t'));$('#hand').style.display='none'}
-function show(){
- clear();const l=T[lesson.i],st=l[6][lesson.s],ids=st[0].split(' ');
- if(!l[5].free){document.body.classList.add('lock');ids.forEach(id=>$('#'+id).classList.add('t'))}
- $('#banner').style.display='flex';$('#banner span').textContent=`${lesson.s+1}/${l[6].length} · ${tx(st[2],st[3])}`;
- const r=$('#'+ids[0]).getBoundingClientRect(),h=$('#hand');h.style.display='block';h.style.left=r.x+r.width/2-15+'px';h.style.top=Math.max(0,r.y-36)+'px';
-}
-function quit(){lesson=null;clear();$('#banner').style.display='none'}
-function done(id,v){
- if(!lesson)return;const{i,s,t}=lesson,l=T[i],st=l[6][s];if(!st[0].split(' ').includes(id)||!st[1](v))return;
- if(s+1<l[6].length){lesson.s++;return show()}
- const per=(Date.now()-t)/1000/l[6].length,n=per<15?3:per<30?2:1;stars[i]=Math.max(n,stars[i]||0);try{localStorage.ndule2=JSON.stringify(stars)}catch{}
- quit();setTimeout(()=>{modal(`<h3>${tx('Bravo !','Malamu mpenza !')}</h3><p style="font-size:30px">${'⭐'.repeat(n)}</p><button id="next">${tx('Suivant','Elandi')}</button><button id="men">Menu</button>`);
-  const go=()=>T[i+1]?theory(i+1):menu(),tm=setTimeout(go,5000);
-  $('#next').onclick=()=>{clearTimeout(tm);go()};$('#men').onclick=()=>{clearTimeout(tm);menu()}},1800);
-}
-$('#acad').onclick=menu;$('#quit').onclick=quit;
-$('#lang').onclick=e=>{L=L=='fr'?'ln':'fr';e.target.textContent=L=='fr'?'FR':'Lingala';if(lesson)show()};
-$('#full').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}};
-(function draw(){
- for(const x of Object.values(D)){if(!x.buf)continue;const c=x.el.cv,g=c.getContext('2d'),p=pos(x);g.clearRect(0,0,c.width,c.height);g.drawImage(x.wave,0,0);g.fillStyle='#fff';g.fillRect(p/x.buf.duration*c.width,0,2,c.height);x.el.needle.style.transform=`rotate(${p*200}deg)`}
- for(const x of Object.values(D)){if(!x.an)continue;const a=new Uint8Array(128);x.an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#vu'+x.k).style.clipPath=`inset(${100-Math.min(100,m*x.vol.gain.value)}% 0 0 0)`}
- requestAnimationFrame(draw)})();
-</script>
-</body>
-</html>
+[M1,'La console','Console','Deux platines A et B, des volumes, un crossfader, Play et Cue.','Ba platine mibale A na B, volume, crossfader, Play na Cue.',{stop:1,x:0},[PA(),E('xf',hi,'Glissez le crossfader vers B.','Benda crossfader na
