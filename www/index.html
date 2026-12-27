@@ -49,13 +49,13 @@ body.lock .c.t{opacity:1;pointer-events:auto}
 .board .col>.fad{flex:1;min-height:0}.vu{width:8px;flex:1;min-height:30px;background:linear-gradient(0deg,#3d5 60%,#fc3 80%,#f44);clip-path:inset(100% 0 0 0)}
 .kn{width:34px;height:34px;border-radius:50%;background:#111;border:2px solid var(--k,#ccc);position:relative;touch-action:none}.kn:after{content:"";position:absolute;left:14px;top:2px;width:2px;height:13px;background:#fff;transform-origin:1px 13px;transform:rotate(var(--a,0deg))}.kn input{display:none}
 header .p{padding:4px 6px}
-main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{min-width:0;overflow:hidden}.deck>*,.deck .row>*,.mix>*{min-width:0}.deck select{flex:1;width:0}.deck .row button{padding:5px 2px;overflow:hidden}.deck label.b{flex:none}#sz button{padding:3px 6px}.board .col{justify-content:center}.board .col>span{margin:0 0 7px}</style>
+main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{min-width:0;overflow:hidden}.deck>*,.deck .row>*,.mix>*{min-width:0}.deck select{flex:1;width:0}.deck .row button{padding:5px 2px;overflow:hidden}.deck label.b{flex:none}#sz button{padding:3px 6px}.board .col{justify-content:center}.board .col>span{margin:0 0 7px}.kn{width:26px;height:26px}.kn:after{left:10px;height:10px;transform-origin:1px 11px}.board .col>span{margin:0 0 1px}#card .row{margin:3px}</style>
 <script>window.onerror=(m,s,l)=>alert("Erreur DJ Ndule, ligne "+l+" : "+m)</script>
 </head>
 <body>
 <div id="rot">📱↻<br>Tournez votre téléphone<br>Balusa telefone na yo</div>
 <div id="app">
-<header><b>🎧 DJ Ndule</b><span id="pads" class="row"></span><button class="c" id="rec">● REC</button><button id="acad">🎓 DJ Academy</button><button id="lang">FR</button><button id="full">⛶</button></header>
+<header><b>🎧 DJ Ndule</b><span id="pads" class="row"></span><button class="c" id="rec">● REC</button><button class="c" id="mic">🎤 MIC</button><button class="c" id="lib">📚</button><button id="acad">🎓 DJ Academy</button><button id="lang">FR</button><button id="full">⛶</button></header>
 <main>
 <section class="deck" id="dA"></section>
 <section class="mix">
@@ -174,7 +174,7 @@ for(const k of 'AB'){
 const col=k=>k=='A'?'#35d6ed':'#ff5c8a';
 const knob=(id,min,max,v,t)=>`<div class="c" id="${id}"><div class="kn"><input type="range" min="${min}" max="${max}" step=".1" value="${v}"></div></div>${t?`<span>${t}</span>`:''}`;
 const fader=k=>`<div class="col" style="--k:${col(k)}"><b>${k}</b><div class="vu" id="vu${k}"></div><div class="c fad" id="vol${k}"><input class="v" type="range" min="0" max="1" step=".01" value=".8"></div></div>`;
-const knobs=k=>`<div class="col" style="--k:${col(k)}">${knob('gain'+k,-12,12,0,'Gain')}${knob('high'+k,-30,6,0,'High')}${knob('low'+k,-30,6,0,'Low')}${knob('filt'+k,-10,10,0,'LPF·HPF')}</div>`;
+const knobs=k=>`<div class="col" style="--k:${col(k)}">${knob('gain'+k,-12,12,0,'Gain')}${knob('high'+k,-30,6,0,'High')}${knob('mid'+k,-30,6,0,'Mid')}${knob('low'+k,-30,6,0,'Low')}${knob('filt'+k,-10,10,0,'LPF·HPF')}</div>`;
 $('#strips').innerHTML=fader('A')+knobs('A')+knobs('B')+fader('B');
 $('#wet').innerHTML=knob('w',0,1,.7).replace('class="c" id="w"','id="w"');
 function paint(e){const i=e.querySelector('input');e.style.setProperty('--a',((i.value-i.min)/(i.max-i.min)*270-135)+'deg')}
@@ -183,7 +183,7 @@ document.querySelectorAll('.kn').forEach(e=>{const i=e.querySelector('input');le
  e.onpointermove=v=>{if(y==null)return;i.value=+i.value+(y-v.clientY)*(i.max-i.min)/100;y=v.clientY;paint(e);i.oninput&&i.oninput({target:i})}});
 const on=(id,fn)=>$('#'+id+' input').oninput=e=>{init();const v=+e.target.value;fn(v);done(id,v)};
 for(const k of 'AB'){const x=D[k];
- on('gain'+k,v=>x.g.gain.value=10**(v/20));on('high'+k,v=>x.eq[2].gain.value=v);on('low'+k,v=>x.eq[0].gain.value=v);on('vol'+k,v=>x.vol.gain.value=v);
+ on('gain'+k,v=>x.g.gain.value=10**(v/20));on('high'+k,v=>x.eq[2].gain.value=v);on('low'+k,v=>x.eq[0].gain.value=v);on('mid'+k,v=>x.eq[1].gain.value=v);on('vol'+k,v=>x.vol.gain.value=v);
  on('filt'+k,v=>{x.f.type=v>.5?'highpass':v<-.5?'lowpass':'allpass';x.f.frequency.value=v>0?20*2**(v*.8):20000*2**(v*.7)});
  $('#d'+k).insertAdjacentHTML('beforeend','<div class="row">'+[1,2,3,4].map(n=>`<button class="c" id="hot${n}${k}" style="flex:1">Hot ${n}</button>`).join('')+'</div>');
  [1,2,3,4].forEach(n=>$('#hot'+n+k).onclick=()=>{init();if(!x.buf)return;
@@ -230,7 +230,100 @@ const PA=(f='Lancez A.',l='Banda A.')=>E('playA',()=>A.on,f,l),PB=(t=()=>B.on,f=
 const beat=()=>{const f=pos(A)*A.bpm/60%1;return B.on&&(f<.25||f>.75)};
 let turns=0,last=0;
 const near=()=>{const a=parseInt(A.key),b=parseInt(B.key),d=Math.abs(a-b);return d<2||d==11};
-const M1='1. Débutant',M2='2. Intermédiaire',M3='3. Avancé',M4='4. Pro';
-/* [module, titre FR, titre LN, théorie FR, théorie LN, préparation, étapes] */
+const M1='Niveau 1 · Débutant',M2='Niveau 2 · Intermédiaire',M3='Niveau 3 · Avancé',M4='Niveau 4 · Professionnel';
+const Q=(f,l,o,c=0)=>['q',c,f,l,o],S1=(id,f,l,t=ok)=>E(id,t,f,l),SW=()=>[S1('xf','Coupez vers B.','Kata na B.',hi),S1('xf','Revenez sur A.','Zonga na A.',lo)];
+/* [niveau, titre FR, titre LN, théorie, LN, préparation, étapes, entraînement] */
 const T=[
-[M1,'La console','Console','Deux platines A et B, des volumes, un crossfader, Play 
+[M1,'Le matériel','Biloko ya DJ','Gain règle l’entrée, l’EQ a 3 bandes, les faders le volume, le pitch la vitesse.','Gain, EQ ya biteni 3, fader mpe pitch.',{},[S1('gainA','Tournez Gain A.','Balusa Gain A.'),S1('midA','Tournez Mid A.','Balusa Mid A.'),S1('jogA','Touchez le jog wheel A.','Simba disque A.'),S1('tempoA','Bougez le pitch A.','Ningisa pitch A.'),S1('xf','Glissez le crossfader vers B.','Kende na B.',hi)],'5 min : nommez chaque bouton à voix haute, puis actionnez-le.'],
+[M1,'Temps, mesures, phrases','Tango na phrases','4 temps font une mesure. Les phrases durent 8, 16 ou 32 temps.','Mabeti 4 esalaka mesure moko.',{},[Q('Combien de temps dans 8 mesures ?','Mabeti boni na mesure 8 ?',['32','16','8']),S1('hot1A','Sur un temps « 1 », posez Hot 1.','Na tango « 1 », tya Hot 1.')],'10 min : comptez 1-2-3-4 sur 3 morceaux et notez les changements tous les 32 temps.'],
+[M1,'Beatmatching','Kokanisa mabeti','D’abord avec Sync, ensuite à l’oreille avec le pitch et le jog.','Liboso Sync, na nsima na matoyi.',{r:1.04},[S1('playB','Lancez B.','Banda B.',()=>B.on),S1('syncB','Touchez SYNC B.','Finá SYNC B.'),S1('tempoB','Changez le pitch B.','Bongola pitch B.',v=>Math.abs(v-A.bpm*A.r/B.bpm)>.02),S1('tempoB','Recalez à l’oreille, sans Sync.','Bongisa na matoyi.',v=>Math.abs(B.bpm*v-A.bpm*A.r)<.5),S1('jogB','Alignez les kicks au jog.','Bongisa na disque.')],'10 calages par jour. Objectif : moins de 30 secondes sans Sync.'],
+[M1,'Transition de base','Mbongwana ya ebandeli','Une seule basse à la fois : montez B, puis échangez les basses.','Basses moko kaka na tango moko.',{both:1},[S1('lowB','Coupez Low B.','Longola Low B.',low),S1('volB','Montez le volume B.','Matisa volume B.',v=>v>.95),S1('lowA','Coupez Low A.','Longola Low A.',low),S1('lowB','Remettez Low B.','Zongisa Low B.',v=>v>-3),S1('volA','Baissez le volume A.','Kitisa volume A.',lo)],'5 transitions à la suite, sur le premier temps d’une phrase de 32.'],
+[M2,'Mix harmonique','Roue ya Camelot','Compatibles : même numéro ou voisin sur la roue de Camelot.','Numéro moko to ya pene.',{},[S1('srcB','Choisissez un morceau B compatible avec A.','Pona B oyo ekokani na A.',near),S1('playB','Lancez B.','Banda B.',()=>B.on)],'Trouvez 3 paires compatibles et superposez-les 16 temps.'],
+[M2,'Hot Cues et Loops','Hot Cue na Loop','Le Hot Cue saute à un repère. La boucle allonge une intro.','Hot Cue epumbwaka, Loop ezongelaka.',{size:8},[S1('hot1A','Posez Hot 1.','Tya Hot 1.'),S1('loopA','Activez une boucle de 8.','Pelisa loop 8.',()=>!!A.loop),S1('sz','Réduisez à 4.','Kende na 4.',v=>v==4),S1('loopA','Sortez de la boucle.','Bima na loop.',()=>!A.loop),S1('hot1A','Sautez au Hot 1.','Zonga na Hot 1.')],'Placez 3 repères (intro, refrain, fin) puis sautez au refrain 10 fois en rythme.'],
+[M2,'Effets avec mesure','FX na mayele','Un effet à la fois, puis on le désactive.','Effet moko, na nsima boma yango.',{},[S1('filtA','Filtre A vers HPF.','Balusa filtre na HPF.',v=>v>4),S1('fx0','Activez Echo.','Pelisa Echo.',isOn),S1('volA','Coupez le volume A.','Kata volume A.',lo),S1('fx0','Désactivez Echo.','Boma Echo.',v=>v===false),S1('fx1','Essayez Reverb.','Meka Reverb.',isOn)],'5 sorties de morceau : filtre seul, écho seul, puis les deux.'],
+[M2,'Bibliothèque','Bibliothèque','Triez vos titres par genre, BPM et énergie.','Bongisa miziki na style mpe BPM.',{},[S1('lib','Ouvrez 📚 et chargez un titre.','Fungola 📚 mpe tya loyembo.')],'Importez 20 MP3, notez l’énergie de 1 à 5 et préparez une playlist.'],
+[M3,'Transitions avancées','Mbongwana ya makasi','Wordplay : un mot commun. Tone play : Hot Cues. Tempo : coupure nette.','Liloba, Hot Cue to mbango.',{a:6,b:8,size:1},[S1('hot1A','Posez Hot 1 sur un mot ou une note.','Tya Hot 1.'),S1('hot1A','Rejouez-le en rythme.','Beta yango.'),S1('loopA','Boucle de 1 temps.','Loop ya tango 1.',()=>!!A.loop),S1('fx0','Activez Echo.','Pelisa Echo.',isOn),S1('volA','Coupez A.','Kata A.',lo),S1('playB','Lancez B, plus rapide.','Banda B.',()=>B.on)],'Avec vos morceaux chantés : trouvez 3 mots communs et enchaînez dessus.'],
+[M3,'Scratch','Scratch','Baby : va-et-vient. Transform : coupures au crossfader. Chirp : les deux ensemble.','Tambola disque, kata na crossfader.',{a:2},[S1('jogA','Baby scratch : 8 va-et-vient.','Tambola mbala 8.',v=>{const s=Math.sign(v);if(s!=last){last=s;turns++}return turns>8}),...SW(),...SW(),S1('jogA','Chirp : poussez le disque.','Tindika disque.'),S1('xf','Fermez en même temps.','Kanga.',hi)],'10 min à 90 BPM : Baby, puis Transform, puis Chirp.'],
+[M3,'Beat juggling','Beat juggling','Rejouez des repères en alternant les platines pour créer un nouveau rythme.','Beta Hot Cues ya A mpe B.',{both:1},['1A','1B','1A','1B','1A','1B'].map((n,i)=>S1('hot'+n,(i<2?'Posez':'Jouez')+' Hot '+n+'.','Hot '+n+'.')),'Alternez Hot 1 A et B tous les 2 temps pendant 32 temps.'],
+[M3,'Lire la foule','Kotanga bato','Observez la piste et ajustez l’énergie.','Tala bato mpe bongisa ambiance.',{a:1},[Q('La piste se vide après un titre très agressif. Que faire ?','Bato bazali kobima. Okosala nini ?',['Revenir à un groove connu et dansant','Monter encore le volume','Couper la musique']),S1('srcB','La foule en veut plus : chargez plus rapide.','Tya loyembo ya mbango.',()=>B.bpm>A.bpm),S1('playB','Lancez B.','Banda B.',()=>B.on)],'Regardez une soirée ou un live et notez 5 réactions du public et leur cause.'],
+[M3,'Micro','Micro','Parlez court, entre deux phrases, sans casser l’élan.','Loba mokuse.',{},[S1('mic','Ouvrez MIC (casque conseillé) et annoncez-vous.','Fungola MIC mpe loba.',isOn),S1('mic','Fermez MIC.','Kanga MIC.',v=>v===false)],'10 annonces de moins de 8 secondes, enregistrées et réécoutées.'],
+[M4,'Standards clubs','Matériel ya club','Un club utilise souvent des lecteurs CDJ, une table DJM ou des platines vinyles.','CDJ, DJM to vinyle.',{stop:1},[Q('Les lecteurs se branchent sur…','Ba platine ekangamaka wapi ?',['les voies de la table','directement les enceintes','le micro']),Q('Avant de brancher la sono, on…','Liboso ya kokanga sono…',['baisse le volume général','monte tout au maximum','lance un drop'])],'Étudiez le manuel d’une régie CDJ/DJM et dessinez son câblage.'],
+[M4,'Son et oreilles','Makelele na matoyi','Restez hors du rouge. Réglez le retour (booth) bas et protégez vos oreilles.','Kokota na rouge te, batela matoyi.',{gain:-10,both:1},[S1('gainB','Ramenez Gain B au niveau de A.','Matisa Gain B.',v=>Math.abs(v)<1.5),Q('Pour protéger l’audition en club ?','Mpo na kobatela matoyi ?',['Bouchons et pauses','Retour à fond','Casque au maximum'])],'Réglez le gain de 10 titres différents sans toucher le rouge.'],
+[M4,'Edits et mashups','Edits na mashups','Créez vos versions sur FL Studio ou Ableton Live.','Sala version na yo.',{both:1},[S1('rec','Touchez REC.','Finá REC.'),S1('filtB','Mélangez avec le filtre B.','Balusa filtre B.'),S1('rec','Arrêtez REC.','Kanga REC.')],'Un edit par semaine : intro allongée, puis mashup de deux titres.'],
+[M4,'Carrière et droits','Mosala ya DJ','Identité, set promo, démarchage, contrat écrit et droits d’auteur.','Kombo, mix, contrat mpe droits.',{both:1},[Q('Avant de jouer pour un club, il faut surtout…','Liboso ya kobeta na club…',['un accord écrit : cachet, horaires, annulation','une promesse orale','rien']),Q('Publier un mix avec les titres d’autrui peut…','Kobimisa mix na miziki ya bato…',['nécessiter des droits','toujours être libre','supprimer le droit d’auteur'])],'Choisissez un nom, enregistrez un set de 15 min et contactez 3 lieux.']
+];
+const PLAN=[['Semaines 1-2','Niveau 1','3 × 20 min : matériel, comptage, 10 calages.'],['Semaines 3-5','Niveau 2','4 × 30 min : harmonie, repères, effets, playlist.'],['Semaines 6-9','Niveau 3','4 × 30 min : scratch, juggling, micro, 1 mix enregistré.'],['Semaines 10-12','Niveau 4','3 × 45 min : régie club, set promo, démarchage.']];
+const lib=[];let mic=null;
+function addLib(name,buf){lib.push({name,buf,bpm:bpmOf(buf)});lib.sort((a,b)=>a.bpm-b.bpm)}
+async function openLib(){
+ init();modal(`<h3>Bibliothèque</h3><label class="b">+ MP3 (Suno…)<input id="imp" type="file" accept="audio/*" multiple hidden></label> <button id="demo">+ Démos</button>${lib.map((t,i)=>`<div class="row"><span style="flex:1;text-align:left"></span>${Math.round(t.bpm)} BPM <button data-i="${i}" data-k="A">→A</button><button data-i="${i}" data-k="B">→B</button></div>`).join('')}<button onclick="close_()">Fermer</button>`);
+ document.querySelectorAll('#card .row span').forEach((s,i)=>s.textContent=lib[i].name);
+ $('#imp').onchange=async e=>{for(const f of e.target.files){try{addLib(f.name,await ac.decodeAudioData(await f.arrayBuffer()))}catch{alert('Fichier illisible : '+f.name)}}openLib()};
+ $('#demo').onclick=()=>{[0,1,4,6].forEach(s=>addLib('Démo '+S[s][0],make(s,0)));openLib()};
+ document.querySelectorAll('#card [data-k]').forEach(b=>b.onclick=()=>{const t=lib[b.dataset.i];load(D[b.dataset.k],t.buf,t.bpm,t.name.slice(0,22));close();done('lib')});
+}
+/* Titres placés sur GitHub : music/liste.json = ["a.mp3","b.mp3"] */
+let fetched=false;
+$('#lib').onclick=async()=>{openLib();if(fetched)return;fetched=true;try{const list=await(await fetch('music/liste.json')).json();for(const n of list)addLib(n,await ac.decodeAudioData(await(await fetch('music/'+encodeURIComponent(n))).arrayBuffer()));openLib()}catch{}};
+$('#mic').onclick=async()=>{init();const b=$('#mic');
+ if(mic){mic.s.getTracks().forEach(t=>t.stop());mic.n.disconnect();mic=null;bus.gain.value=.8}
+ else{try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}}),n=ac.createMediaStreamSource(s);n.connect(out);mic={s,n};bus.gain.value=.3}catch{return alert('Micro indisponible ou refusé')}}
+ b.classList.toggle('on',!!mic);done('mic',!!mic)};
+let stars={};try{stars=JSON.parse(localStorage.ndule3||'{}')}catch{}
+const tx=(f,l)=>L=='fr'?f:l,modal=h=>{$('#card').innerHTML=h;$('#modal').style.display='grid'},close=()=>$('#modal').style.display='none';
+window.close_=close;
+function menu(){
+ quit();let m='',h='<h3>DJ Academy</h3><button id="plan">📅 Mon programme</button>';
+ T.forEach((l,i)=>{if(l[0]!=m){m=l[0];h+=`<p><b>${m}</b></p>`}
+  h+=`<button class="l" data-i="${i}" ${!i||stars[i-1]?'':'disabled'}>${tx(l[1],l[2])} ${'⭐'.repeat(stars[i]||0)}</button>`});
+ const n=Object.keys(stars).length;
+ modal(h+`<progress max="${T.length}" value="${n}"></progress> ${n}/${T.length}<br><button onclick="close_()">${tx('Fermer','Kanga')}</button>`);
+ document.querySelectorAll('.l').forEach(b=>b.onclick=()=>theory(+b.dataset.i));
+ $('#plan').onclick=()=>{modal('<h3>Programme de 12 semaines</h3>'+PLAN.map((x,i)=>{const l=T.map((t,j)=>[t,j]).filter(([t])=>t[0].startsWith(x[1]));return `<p><b>${x[0]} · ${x[1]} (${l.filter(([,j])=>stars[j]).length}/${l.length})</b><br>${x[2]}</p>`+l.map(([t])=>`<p style="text-align:left">• ${t[1]} : ${t[7]}</p>`).join('')}).join('')+'<button id="bk">Retour</button>');$('#bk').onclick=menu};
+}
+function visual(id){if(!$('#'+id))return '<p style="font-size:30px">❓</p>';return `<svg viewBox="0 0 200 60" width="180" role="img" aria-label="${id}"><rect x="30" y="6" width="140" height="48" rx="12" fill="#17121f" stroke="#b8f23a" stroke-width="3"/><text x="100" y="37" text-anchor="middle" font-size="18" fill="#b8f23a">👇 ${$('#'+id).textContent.trim()||id}</text></svg>`}
+function theory(i){init();const l=T[i];modal(`<h3>${tx(l[1],l[2])}</h3>${visual(l[6][0][0].split(' ')[0])}<p>${tx(l[3],l[4])}</p><p><small>Entraînement : ${l[7]}</small></p><button id="go">${tx('Pratiquer','Meka')}</button>`);$('#go').onclick=()=>practice(i)}
+function reset(){
+ fxOn.forEach((v,i)=>v&&fx(i));if(rec)$('#rec').onclick();if(mic)$('#mic').onclick();
+ const set=(id,v)=>{const e=$('#'+id+' input');e.value=v;e.oninput({target:e});if(e.parentNode.classList.contains('kn'))paint(e.parentNode)};
+ for(const k of 'AB'){['gain','high','mid','low','filt'].forEach(n=>set(n+k,0));set('vol'+k,.8);D[k].r=1;D[k].el.tempo.value=1}
+ set('xf',.5);return set;
+}
+function start(x){play(x);x.el.play.classList.add('on')}
+function practice(i){
+ close();quit();const o=T[i][5],set=reset();turns=last=0;
+ synthLoad(A,o.a??1,0);synthLoad(B,o.b??o.a??1,1);
+ $('#sz [data-n="'+(o.size||4)+'"]').onclick();
+ if(o.r){rate(A,o.r);A.el.tempo.value=o.r}
+ if(!o.stop)start(A);if(o.both)start(B);
+ if(o.x!=null)set('xf',o.x);if(o.gain)set('gainB',o.gain);
+ lesson={i,s:0,t:Date.now()};show();
+}
+function clear(){document.body.classList.remove('lock');document.querySelectorAll('.t').forEach(e=>e.classList.remove('t'));$('#hand').style.display='none'}
+function show(){
+ clear();const l=T[lesson.i],st=l[6][lesson.s],ids=st[0].split(' ');
+ if(st[0]=='q'){$('#banner').style.display='none';modal(`<h3>${tx(st[2],st[3])}</h3>`+st[4].map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<button class="l" data-a="${i}">${o}</button>`).join(''));
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(+b.dataset.a!=st[1]){b.disabled=true;return}close();done('q')});return}
+ if(!l[5].free){document.body.classList.add('lock');ids.forEach(id=>$('#'+id).classList.add('t'))}
+ $('#banner').style.display='flex';$('#banner span').textContent=`${lesson.s+1}/${l[6].length} · ${tx(st[2],st[3])}`;
+ const r=$('#'+ids[0]).getBoundingClientRect(),h=$('#hand');h.style.display='block';h.style.left=r.x+r.width/2-15+'px';h.style.top=Math.max(0,r.y-36)+'px';
+}
+function quit(){lesson=null;clear();$('#banner').style.display='none'}
+function done(id,v){
+ if(!lesson)return;const{i,s,t}=lesson,l=T[i],st=l[6][s];if(!st[0].split(' ').includes(id)||(id!='q'&&!st[1](v)))return;
+ if(s+1<l[6].length){lesson.s++;return show()}
+ const per=(Date.now()-t)/1000/l[6].length,n=per<15?3:per<30?2:1;stars[i]=Math.max(n,stars[i]||0);try{localStorage.ndule3=JSON.stringify(stars)}catch{}
+ quit();setTimeout(()=>{modal(`<h3>${tx('Bravo !','Malamu mpenza !')}</h3><p style="font-size:30px">${'⭐'.repeat(n)}</p><button id="next">${tx('Suivant','Elandi')}</button><button id="men">Menu</button>`);
+  const go=()=>T[i+1]?theory(i+1):menu(),tm=setTimeout(go,5000);
+  $('#next').onclick=()=>{clearTimeout(tm);go()};$('#men').onclick=()=>{clearTimeout(tm);menu()}},1800);
+}
+$('#acad').onclick=menu;$('#quit').onclick=quit;
+$('#lang').onclick=e=>{L=L=='fr'?'ln':'fr';e.target.textContent=L=='fr'?'FR':'Lingala';if(lesson)show()};
+$('#full').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}};
+(function draw(){
+ for(const x of Object.values(D)){if(!x.buf)continue;const c=x.el.cv,g=c.getContext('2d'),p=pos(x);g.clearRect(0,0,c.width,c.height);g.drawImage(x.wave,0,0);g.fillStyle='#fff';g.fillRect(p/x.buf.duration*c.width,0,2,c.height);x.el.needle.style.transform=`rotate(${p*200}deg)`}
+ for(const x of Object.values(D)){if(!x.an)continue;const a=new Uint8Array(128);x.an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#vu'+x.k).style.clipPath=`inset(${100-Math.min(100,m*x.vol.gain.value)}% 0 0 0)`}
+ requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
