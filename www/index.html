@@ -49,13 +49,29 @@ body.lock .c.t{opacity:1;pointer-events:auto}
 .board .col>.fad{flex:1;min-height:0}.vu{width:8px;flex:1;min-height:30px;background:linear-gradient(0deg,#3d5 60%,#fc3 80%,#f44);clip-path:inset(100% 0 0 0)}
 .kn{width:34px;height:34px;border-radius:50%;background:#111;border:2px solid var(--k,#ccc);position:relative;touch-action:none}.kn:after{content:"";position:absolute;left:14px;top:2px;width:2px;height:13px;background:#fff;transform-origin:1px 13px;transform:rotate(var(--a,0deg))}.kn input{display:none}
 header .p{padding:4px 6px}
-main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{min-width:0;overflow:hidden}.deck>*,.deck .row>*,.mix>*{min-width:0}.deck select{flex:1;width:0}.deck .row button{padding:5px 2px;overflow:hidden}.deck label.b{flex:none}#sz button{padding:3px 6px}.board .col{justify-content:center}.board .col>span{margin:0 0 7px}.kn{width:26px;height:26px}.kn:after{left:10px;height:10px;transform-origin:1px 11px}.board .col>span{margin:0 0 1px}#card .row{margin:3px}</style>
+main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{min-width:0;overflow:hidden}.deck>*,.deck .row>*,.mix>*{min-width:0}.deck select{flex:1;width:0}.deck .row button{padding:5px 2px;overflow:hidden}.deck label.b{flex:none}#sz button{padding:3px 6px}.board .col{justify-content:center}.board .col>span{margin:0 0 7px}.kn{width:26px;height:26px}.kn:after{left:10px;height:10px;transform-origin:1px 11px}.board .col>span{margin:0 0 1px}#card .row{margin:3px}
+#app{grid-template-rows:30px auto 1fr}header{grid-row:1}main{grid-row:3}#banner{position:static;grid-row:2;padding:3px 8px}
+.board{position:relative}.board:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#35d6ed,#eee,#ff5c8a)}
+.mix input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+.fad{display:flex;flex-direction:column;align-items:center;gap:2px}.fad button{width:28px;padding:0;font-size:15px;line-height:20px;flex:none}
+.fad input.v{width:34px;flex:1;min-height:40px}
+.fad input::-webkit-slider-runnable-track{width:6px;margin:0 auto;border-radius:3px;background:#07080a;border:1px solid #555}
+.fad input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:16px;margin-left:-14px;border-radius:3px;border:1px solid #000;background:linear-gradient(#ccc,#666 45%,var(--k) 46% 56%,#666 57%,#333)}
+#xf{height:36px;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#777 9.5% 10%) center/100% 70% no-repeat}
+#xf input{height:36px}
+#xf input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#35d6ed,#07080a 30% 70%,#ff5c8a);border:1px solid #555}
+#xf input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:34px;margin-top:-14px;border-radius:4px;border:1px solid #000;background:linear-gradient(90deg,#444,#ddd 44%,#000 46% 54%,#ddd 56%,#444)}
+.board .col>.vu{flex:none;height:28px;min-height:0}.board .col>.fad{flex:1}
+#card svg{max-width:300px;width:100%}.pulse{animation:pu .7s infinite alternate}@keyframes pu{to{opacity:.25}}
+</style>
 <script>window.onerror=(m,s,l)=>alert("Erreur DJ Ndule, ligne "+l+" : "+m)</script>
 </head>
 <body>
 <div id="rot">📱↻<br>Tournez votre téléphone<br>Balusa telefone na yo</div>
 <div id="app">
-<header><b>🎧 DJ Ndule</b><span id="pads" class="row"></span><button class="c" id="rec">● REC</button><button class="c" id="mic">🎤 MIC</button><button class="c" id="lib">📚</button><button id="acad">🎓 DJ Academy</button><button id="lang">FR</button><button id="full">⛶</button></header>
+<header><b>🎧 DJ Ndule</b><span id="pads" class="row"></span><button class="c" id="rec">● REC</button><button class="c" id="mic">🎤 MIC</button><button id="lib">📚</button><button id="acad">🎓 DJ Academy</button><button id="lang">FR</button><button id="full">⛶</button></header>
+<div id="banner"><span></span><button id="quit">✕</button></div>
+
 <main>
 <section class="deck" id="dA"></section>
 <section class="mix">
@@ -65,7 +81,6 @@ main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{
 <section class="deck" id="dB"></section>
 </main>
 </div>
-<div id="banner"><span></span><button id="quit">✕</button></div>
 <div id="hand">👇</div>
 <div id="modal"><div id="card"></div></div>
 <script>
@@ -173,9 +188,10 @@ for(const k of 'AB'){
 
 const col=k=>k=='A'?'#35d6ed':'#ff5c8a';
 const knob=(id,min,max,v,t)=>`<div class="c" id="${id}"><div class="kn"><input type="range" min="${min}" max="${max}" step=".1" value="${v}"></div></div>${t?`<span>${t}</span>`:''}`;
-const fader=k=>`<div class="col" style="--k:${col(k)}"><b>${k}</b><div class="vu" id="vu${k}"></div><div class="c fad" id="vol${k}"><input class="v" type="range" min="0" max="1" step=".01" value=".8"></div></div>`;
+const fader=k=>`<div class="col" style="--k:${col(k)}"><b>${k}</b><div class="vu" id="vu${k}"></div><div class="c fad" id="vol${k}"><button data-d=".05" aria-label="Volume plus">+</button><input class="v" type="range" min="0" max="1" step=".01" value=".8"><button data-d="-.05" aria-label="Volume moins">−</button></div></div>`;
 const knobs=k=>`<div class="col" style="--k:${col(k)}">${knob('gain'+k,-12,12,0,'Gain')}${knob('high'+k,-30,6,0,'High')}${knob('mid'+k,-30,6,0,'Mid')}${knob('low'+k,-30,6,0,'Low')}${knob('filt'+k,-10,10,0,'LPF·HPF')}</div>`;
 $('#strips').innerHTML=fader('A')+knobs('A')+knobs('B')+fader('B');
+document.querySelectorAll('.fad button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=+i.value+ +b.dataset.d;i.oninput({target:i})});
 $('#wet').innerHTML=knob('w',0,1,.7).replace('class="c" id="w"','id="w"');
 function paint(e){const i=e.querySelector('input');e.style.setProperty('--a',((i.value-i.min)/(i.max-i.min)*270-135)+'deg')}
 document.querySelectorAll('.kn').forEach(e=>{const i=e.querySelector('input');let y=null;paint(e);
@@ -271,7 +287,7 @@ $('#mic').onclick=async()=>{init();const b=$('#mic');
  b.classList.toggle('on',!!mic);done('mic',!!mic)};
 let stars={};try{stars=JSON.parse(localStorage.ndule3||'{}')}catch{}
 const tx=(f,l)=>L=='fr'?f:l,modal=h=>{$('#card').innerHTML=h;$('#modal').style.display='grid'},close=()=>$('#modal').style.display='none';
-window.close_=close;
+window.close_=()=>{window.speechSynthesis&&speechSynthesis.cancel();close()};
 function menu(){
  quit();let m='',h='<h3>DJ Academy</h3><button id="plan">📅 Mon programme</button>';
  T.forEach((l,i)=>{if(l[0]!=m){m=l[0];h+=`<p><b>${m}</b></p>`}
@@ -281,8 +297,39 @@ function menu(){
  document.querySelectorAll('.l').forEach(b=>b.onclick=()=>theory(+b.dataset.i));
  $('#plan').onclick=()=>{modal('<h3>Programme de 12 semaines</h3>'+PLAN.map((x,i)=>{const l=T.map((t,j)=>[t,j]).filter(([t])=>t[0].startsWith(x[1]));return `<p><b>${x[0]} · ${x[1]} (${l.filter(([,j])=>stars[j]).length}/${l.length})</b><br>${x[2]}</p>`+l.map(([t])=>`<p style="text-align:left">• ${t[1]} : ${t[7]}</p>`).join('')}).join('')+'<button id="bk">Retour</button>');$('#bk').onclick=menu};
 }
-function visual(id){if(!$('#'+id))return '<p style="font-size:30px">❓</p>';return `<svg viewBox="0 0 200 60" width="180" role="img" aria-label="${id}"><rect x="30" y="6" width="140" height="48" rx="12" fill="#17121f" stroke="#b8f23a" stroke-width="3"/><text x="100" y="37" text-anchor="middle" font-size="18" fill="#b8f23a">👇 ${$('#'+id).textContent.trim()||id}</text></svg>`}
-function theory(i){init();const l=T[i];modal(`<h3>${tx(l[1],l[2])}</h3>${visual(l[6][0][0].split(' ')[0])}<p>${tx(l[3],l[4])}</p><p><small>Entraînement : ${l[7]}</small></p><button id="go">${tx('Pratiquer','Meka')}</button>`);$('#go').onclick=()=>practice(i)}
+/* zone de chaque commande sur le schéma [x,y,l,h] */
+function zone(id){
+ const k=/B$/.test(id)?1:0,n=id.replace(/[AB]$|\d+$/g,'').replace(/\d+$/,'');
+ const deck={jog:[20,30,60,60],tempo:[86,28,14,66],play:[30,98,24,14],cue:[4,98,24,14],sync:[56,98,24,14],loop:[82,98,22,14],hot:[4,114,100,13],src:[4,14,100,12]};
+ if(deck[n]){const[x,y,w,t]=deck[n];return[x+k*192,y,w,t]}
+ const col={vol:[114,56,14,58],gain:[134,48,18,13],high:[134,62,18,13],mid:[134,76,18,13],low:[134,90,18,13],filt:[134,104,18,13]};
+ if(col[n]){const[x,y,w,t]=col[n];return[k?300-x-w:x,y,w,t]}
+ return{xf:[118,117,64,12],fx:[112,14,76,18],sz:[112,34,76,11],rec:[170,1,26,10],mic:[198,1,26,10],lib:[226,1,18,10]}[n];
+}
+function visual(id){
+ const z=id&&zone(id),r=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${t}" rx="3" fill="${c}"/>`;
+ let s='<svg viewBox="0 0 300 140" role="img" aria-label="Schéma de la console">'+r(0,0,300,130,'#111018')+r(170,1,26,10,'#444')+r(198,1,26,10,'#444')+r(226,1,18,10,'#444')+r(112,14,76,18,'#2b3a44')+r(112,34,76,11,'#333')+r(118,122,64,3,'#888')+r(146,116,8,14,'#ddd')+r(149,47,2,68,'#777');
+ for(const[o,c]of[[0,'#35d6ed'],[192,'#ff5c8a']]){s+=r(o+4,14,100,12,'#333')+`<circle cx="${o+50}" cy="60" r="29" fill="#222" stroke="${c}" stroke-width="3"/>`+r(o+92,28,3,66,c);[4,30,56,82].forEach(x=>s+=r(o+x,98,22,14,'#3a3154'));s+=r(o+4,114,100,13,'#2d2540')}
+ for(const x of[120,179])s+=r(x,56,2,58,'#888')+r(x-5,74,12,7,'#ddd');
+ for(const x of[143,157])[54,68,82,96,110].forEach(y=>s+=`<circle cx="${x}" cy="${y}" r="5" fill="#000" stroke="#ccc"/>`);
+ s+='<text x="4" y="138" font-size="9" fill="#35d6ed">Deck A</text><text x="264" y="138" font-size="9" fill="#ff5c8a">Deck B</text>';
+ if(z){const[x,y,w,t]=z;s+=`<rect class="pulse" x="${x-2}" y="${y-2}" width="${w+4}" height="${t+4}" rx="4" fill="none" stroke="#b8f23a" stroke-width="3"/><text x="${x+w/2}" y="${y+t/2+8}" font-size="20" text-anchor="middle">👆<animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 8" dur="1s" repeatCount="indefinite"/></text>`}
+ return s+'</svg>';
+}
+const synth=window.speechSynthesis;let muted=false;
+function hush(){synth&&synth.cancel()}
+function say(list,onstep){
+ hush();if(!synth||muted)return;
+ list.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t.replace(/[↔→]/g,' '));u.lang='fr-FR';u.rate=.95;const v=synth.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;u.onstart=()=>onstep&&onstep(i);synth.speak(u)});
+}
+function theory(i){
+ init();const l=T[i],steps=l[6].filter(s=>s[0]!='q'),first=s=>s&&s[0].split(' ')[0];
+ modal(`<h3>${tx(l[1],l[2])}</h3><div id="vis">${visual(first(steps[0]))}</div><p id="cap">${tx(l[3],l[4])}</p><p><small>Entraînement : ${l[7]}</small></p><button id="talk">🔊 Écouter le tutoriel</button><button id="mute">🔇</button><button id="go">${tx('Pratiquer','Meka')}</button>`);
+ const tell=()=>{muted=false;const txt=[tx(l[3],l[4]),...steps.map(s=>tx(s[2],s[3]))];
+  say(txt,n=>{const c=$('#cap');if(!c)return;c.textContent=txt[n];$('#vis').innerHTML=visual(first(steps[n?n-1:0]))})};
+ $('#talk').onclick=tell;$('#mute').onclick=()=>{muted=true;hush()};$('#go').onclick=()=>{hush();practice(i)};
+ if(!muted)tell();
+}
 function reset(){
  fxOn.forEach((v,i)=>v&&fx(i));if(rec)$('#rec').onclick();if(mic)$('#mic').onclick();
  const set=(id,v)=>{const e=$('#'+id+' input');e.value=v;e.oninput({target:e});if(e.parentNode.classList.contains('kn'))paint(e.parentNode)};
@@ -302,13 +349,14 @@ function practice(i){
 function clear(){document.body.classList.remove('lock');document.querySelectorAll('.t').forEach(e=>e.classList.remove('t'));$('#hand').style.display='none'}
 function show(){
  clear();const l=T[lesson.i],st=l[6][lesson.s],ids=st[0].split(' ');
+ say([tx(st[2],st[3])]);
  if(st[0]=='q'){$('#banner').style.display='none';modal(`<h3>${tx(st[2],st[3])}</h3>`+st[4].map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<button class="l" data-a="${i}">${o}</button>`).join(''));
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(+b.dataset.a!=st[1]){b.disabled=true;return}close();done('q')});return}
  if(!l[5].free){document.body.classList.add('lock');ids.forEach(id=>$('#'+id).classList.add('t'))}
  $('#banner').style.display='flex';$('#banner span').textContent=`${lesson.s+1}/${l[6].length} · ${tx(st[2],st[3])}`;
  const r=$('#'+ids[0]).getBoundingClientRect(),h=$('#hand');h.style.display='block';h.style.left=r.x+r.width/2-15+'px';h.style.top=Math.max(0,r.y-36)+'px';
 }
-function quit(){lesson=null;clear();$('#banner').style.display='none'}
+function quit(){hush();lesson=null;clear();$('#banner').style.display='none'}
 function done(id,v){
  if(!lesson)return;const{i,s,t}=lesson,l=T[i],st=l[6][s];if(!st[0].split(' ').includes(id)||(id!='q'&&!st[1](v)))return;
  if(s+1<l[6].length){lesson.s++;return show()}
