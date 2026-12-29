@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>DJ Ndule</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#17121f">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{height:100dvh;overflow:hidden;background:#17121f;color:#f3eefc;font:12px system-ui,sans-serif;user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -39,7 +40,7 @@ body.lock .c.t{opacity:1;pointer-events:auto}
 #card button{margin:4px}
 #card .l{display:block;width:100%;text-align:left}
 #card button:disabled{opacity:.35}
-#rot{display:none;position:fixed;inset:0;background:#17121f;z-index:20;place-items:center;text-align:center;font-size:20px;padding:20px}
+#rot img{margin:auto}#rot button{font-size:20px;padding:12px 24px}#rot{display:none;position:fixed;inset:0;background:#17121f;z-index:20;place-items:center;text-align:center;font-size:20px;padding:20px}
 @media(orientation:portrait){#rot{display:grid}}
 @media(prefers-reduced-motion:reduce){.t,#hand{animation:none}}
 #app{grid-template-rows:30px 1fr}main{grid-template-columns:1fr 300px 1fr}#dB{--k:#ff5c8a}
@@ -62,12 +63,15 @@ main{grid-template-columns:minmax(0,1fr) minmax(0,34%) minmax(0,1fr)}.deck,.mix{
 #xf input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#35d6ed,#07080a 30% 70%,#ff5c8a);border:1px solid #555}
 #xf input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:34px;margin-top:-14px;border-radius:4px;border:1px solid #000;background:linear-gradient(90deg,#444,#ddd 44%,#000 46% 54%,#ddd 56%,#444)}
 .board .col>.vu{flex:none;height:28px;min-height:0}.board .col>.fad{flex:1}
-#card svg{max-width:300px;width:100%}.pulse{animation:pu .7s infinite alternate}@keyframes pu{to{opacity:.25}}
+#card svg{max-width:300px;width:100%}
+.deck .mid .fad{width:40px;height:100%;flex:none}.deck .fad input{-webkit-appearance:none;appearance:none;background:transparent}.deck .fad button{width:34px;line-height:22px}
+.deck .fad input{background:repeating-linear-gradient(transparent 0 11px,#777 11px 12px)}.deck .fad small{font-size:9px;color:var(--k)}.jog{margin:auto}
+.board .col>.c:not(.fad){flex:none}.board .col>span{margin:0 0 8px}.pulse{animation:pu .7s infinite alternate}@keyframes pu{to{opacity:.25}}
 </style>
 <script>window.onerror=(m,s,l)=>alert("Erreur DJ Ndule, ligne "+l+" : "+m)</script>
 </head>
 <body>
-<div id="rot">📱↻<br>Tournez votre téléphone<br>Balusa telefone na yo</div>
+<div id="rot"><img src="icon-192.png" alt="" width="96" height="96"><br>DJ Ndule<br><button>▶ Démarrer</button><small id="rotmsg"></small></div>
 <div id="app">
 <header><b>🎧 DJ Ndule</b><span id="pads" class="row"></span><button class="c" id="rec">● REC</button><button class="c" id="mic">🎤 MIC</button><button id="lib">📚</button><button id="acad">🎓 DJ Academy</button><button id="lang">FR</button><button id="full">⛶</button></header>
 <div id="banner"><span></span><button id="quit">✕</button></div>
@@ -189,8 +193,11 @@ for(const k of 'AB'){
 const col=k=>k=='A'?'#35d6ed':'#ff5c8a';
 const knob=(id,min,max,v,t)=>`<div class="c" id="${id}"><div class="kn"><input type="range" min="${min}" max="${max}" step=".1" value="${v}"></div></div>${t?`<span>${t}</span>`:''}`;
 const fader=k=>`<div class="col" style="--k:${col(k)}"><b>${k}</b><div class="vu" id="vu${k}"></div><div class="c fad" id="vol${k}"><button data-d=".05" aria-label="Volume plus">+</button><input class="v" type="range" min="0" max="1" step=".01" value=".8"><button data-d="-.05" aria-label="Volume moins">−</button></div></div>`;
-const knobs=k=>`<div class="col" style="--k:${col(k)}">${knob('gain'+k,-12,12,0,'Gain')}${knob('high'+k,-30,6,0,'High')}${knob('mid'+k,-30,6,0,'Mid')}${knob('low'+k,-30,6,0,'Low')}${knob('filt'+k,-10,10,0,'LPF·HPF')}</div>`;
+const knobs=k=>`<div class="col" style="--k:${col(k)}">${knob('gain'+k,-12,12,0,'GAIN')}${knob('high'+k,-30,6,0,'HIGH')}${knob('mid'+k,-30,6,0,'MID')}${knob('low'+k,-30,6,0,'LOW')}${knob('filt'+k,-10,10,0,'LPF · HPF')}</div>`;
 $('#strips').innerHTML=fader('A')+knobs('A')+knobs('B')+fader('B');
+for(const k of 'AB'){const d=$('#d'+k),t=$('#tempo'+k),m=d.querySelector('.mid'),i=t.querySelector('input'),old=t.parentNode;
+ t.classList.add('fad');t.insertAdjacentHTML('afterbegin','<button data-d=".004" aria-label="Accélérer">+</button>');t.insertAdjacentHTML('beforeend','<button data-d="-.004" aria-label="Ralentir">−</button>');
+ m.insertBefore(t,k=='A'?m.firstChild:null);old.remove();t.insertAdjacentHTML('beforeend','<small></small>')}
 document.querySelectorAll('.fad button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=+i.value+ +b.dataset.d;i.oninput({target:i})});
 $('#wet').innerHTML=knob('w',0,1,.7).replace('class="c" id="w"','id="w"');
 function paint(e){const i=e.querySelector('input');e.style.setProperty('--a',((i.value-i.min)/(i.max-i.min)*270-135)+'deg')}
@@ -282,8 +289,12 @@ async function openLib(){
 let fetched=false;
 $('#lib').onclick=async()=>{openLib();if(fetched)return;fetched=true;try{const list=await(await fetch('music/liste.json')).json();for(const n of list)addLib(n,await ac.decodeAudioData(await(await fetch('music/'+encodeURIComponent(n))).arrayBuffer()));openLib()}catch{}};
 $('#mic').onclick=async()=>{init();const b=$('#mic');
- if(mic){mic.s.getTracks().forEach(t=>t.stop());mic.n.disconnect();mic=null;bus.gain.value=.8}
- else{try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}}),n=ac.createMediaStreamSource(s);n.connect(out);mic={s,n};bus.gain.value=.3}catch{return alert('Micro indisponible ou refusé')}}
+ if(mic){clearInterval(mic.id);mic.s.getTracks().forEach(t=>t.stop());mic.n.disconnect();mic=null;bus.gain.value=.8;b.textContent='🎤 MIC'}
+ else{if(!navigator.mediaDevices?.getUserMedia)return alert('Micro bloqué : ouvrez l’application avec son adresse https://… dans Chrome.');
+  try{await ac.resume();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),n=ac.createMediaStreamSource(s),g=ac.createGain(),an=ac.createAnalyser();
+   g.gain.value=2;n.connect(an);n.connect(g).connect(out);bus.gain.value=.25;const a=new Uint8Array(an.fftSize);
+   mic={s,n,id:setInterval(()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));b.textContent='🎤 '+'▮'.repeat(Math.min(5,Math.ceil(m/12))||1)},150)}}
+  catch(e){return alert(e.name=='NotAllowedError'?'Micro refusé : dans Chrome, touchez le cadenas à côté de l’adresse, puis Autorisations, Micro, Autoriser.':'Micro indisponible ('+e.name+'). Fermez les autres applications qui l’utilisent.')}}
  b.classList.toggle('on',!!mic);done('mic',!!mic)};
 let stars={};try{stars=JSON.parse(localStorage.ndule3||'{}')}catch{}
 const tx=(f,l)=>L=='fr'?f:l,modal=h=>{$('#card').innerHTML=h;$('#modal').style.display='grid'},close=()=>$('#modal').style.display='none';
@@ -323,12 +334,9 @@ function say(list,onstep){
  list.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t.replace(/[↔→]/g,' '));u.lang='fr-FR';u.rate=.95;const v=synth.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;u.onstart=()=>onstep&&onstep(i);synth.speak(u)});
 }
 function theory(i){
- init();const l=T[i],steps=l[6].filter(s=>s[0]!='q'),first=s=>s&&s[0].split(' ')[0];
- modal(`<h3>${tx(l[1],l[2])}</h3><div id="vis">${visual(first(steps[0]))}</div><p id="cap">${tx(l[3],l[4])}</p><p><small>Entraînement : ${l[7]}</small></p><button id="talk">🔊 Écouter le tutoriel</button><button id="mute">🔇</button><button id="go">${tx('Pratiquer','Meka')}</button>`);
- const tell=()=>{muted=false;const txt=[tx(l[3],l[4]),...steps.map(s=>tx(s[2],s[3]))];
-  say(txt,n=>{const c=$('#cap');if(!c)return;c.textContent=txt[n];$('#vis').innerHTML=visual(first(steps[n?n-1:0]))})};
- $('#talk').onclick=tell;$('#mute').onclick=()=>{muted=true;hush()};$('#go').onclick=()=>{hush();practice(i)};
- if(!muted)tell();
+ init();hush();const l=T[i],st=l[6].find(s=>s[0]!='q'),id=st&&st[0].split(' ')[0],txt=tx(l[3],l[4])+(st?' '+tx(st[2],st[3]):'');
+ modal(`<h3>${tx(l[1],l[2])}</h3>${visual(id)}<p>${txt}</p><button id="talk">🔊</button><button id="mute">🔇</button><button id="go">${tx('Pratiquer','Meka')}</button>`);
+ $('#talk').onclick=()=>{muted=false;say([txt])};$('#mute').onclick=()=>{muted=true;hush()};$('#go').onclick=()=>{hush();practice(i)};say([txt]);
 }
 function reset(){
  fxOn.forEach((v,i)=>v&&fx(i));if(rec)$('#rec').onclick();if(mic)$('#mic').onclick();
@@ -367,9 +375,12 @@ function done(id,v){
 }
 $('#acad').onclick=menu;$('#quit').onclick=quit;
 $('#lang').onclick=e=>{L=L=='fr'?'ln':'fr';e.target.textContent=L=='fr'?'FR':'Lingala';if(lesson)show()};
-$('#full').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}};
+const landscape=async()=>{try{if(!document.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape');return true}catch{return false}};
+$('#full').onclick=landscape;
+$('#rot').onclick=async()=>{init();if(!await landscape())$('#rotmsg').textContent='Activez la rotation automatique puis tournez le téléphone.'};
+landscape();
 (function draw(){
- for(const x of Object.values(D)){if(!x.buf)continue;const c=x.el.cv,g=c.getContext('2d'),p=pos(x);g.clearRect(0,0,c.width,c.height);g.drawImage(x.wave,0,0);g.fillStyle='#fff';g.fillRect(p/x.buf.duration*c.width,0,2,c.height);x.el.needle.style.transform=`rotate(${p*200}deg)`}
+ for(const x of Object.values(D)){if(!x.buf)continue;const c=x.el.cv,g=c.getContext('2d'),p=pos(x);g.clearRect(0,0,c.width,c.height);g.drawImage(x.wave,0,0);g.fillStyle='#fff';g.fillRect(p/x.buf.duration*c.width,0,2,c.height);x.el.needle.style.transform=`rotate(${p*200}deg)`;const q=(x.r-1)*100;$('#tempo'+x.k+' small').textContent=(q>=0?'+':'')+q.toFixed(1)+'%'}
  for(const x of Object.values(D)){if(!x.an)continue;const a=new Uint8Array(128);x.an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#vu'+x.k).style.clipPath=`inset(${100-Math.min(100,m*x.vol.gain.value)}% 0 0 0)`}
  requestAnimationFrame(draw)})();
 </script>
