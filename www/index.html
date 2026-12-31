@@ -173,7 +173,7 @@ for(const k of 'AB'){
  <div class="mid"><div class="c jog" id="jog${k}"><i></i></div><div class="col" style="height:100%"><small>Tempo</small><div class="c" id="tempo${k}"><input class="v" type="range" min=".92" max="1.08" step=".002" value="1"></div></div></div>
  <div class="row">${['cue','play','sync','loop'].map(n=>`<button class="c" id="${n}${k}" style="flex:1">${n.toUpperCase()}</button>`).join('')}</div>`;
  const q=s=>e.querySelector(s),x=D[k]={k,p:0,r:1,cue:0,on:false,el:{name:q('.name'),cv:q('canvas'),play:$('#play'+k),loop:$('#loop'+k),needle:q('.jog i'),st:q('.st'),nm:q('.nm'),tempo:q('#tempo'+k+' input')}};
- const pick=()=>{init();synthLoad(x,+q('.st').value,+q('.nm').value)};const change=()=>{pick();done('src'+k)};
+ const pick=()=>{init();synthLoad(x,+x.el.st.value,+x.el.nm.value)};const change=()=>{pick();done('src'+k)};
  q('.st').onchange=q('.nm').onchange=change;
  q('input[type=file]').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;init();x.el.name.textContent='Chargement…';
   try{const b=await ac.decodeAudioData(await f.arrayBuffer());load(x,b,bpmOf(b),f.name.slice(0,22))}catch{x.el.name.textContent='Fichier illisible, choisissez un MP3'}};
@@ -398,9 +398,9 @@ header b{display:none}header button{padding:3px 7px}#acad{border-color:#ffc94d;c
 #info{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:1fr 1fr;gap:1px 6px;min-height:0;font-size:10px}
 #info .trk{display:flex;gap:4px;align-items:center;min-width:0}#info .name{flex:1}#info .trk .row{gap:2px}#info select,#info label.b{padding:0 3px;font-size:9px;height:16px}#info canvas{height:17px;grid-column:2}
 #wA{--k:#35d6ed;grid-area:1/1}#wB{--k:#ff5c8a;grid-area:1/3}.wave{position:relative;min-width:0}.wave canvas{height:100%}.wave small{position:absolute;right:3px;bottom:0;background:#000a;font-size:9px}
-#dA{grid-area:2/1}#dB{grid-area:2/3}.mix{grid-area:1/2/3/4;background:#2b2f36}
+#dA{grid-area:2/1}#dB{grid-area:2/3}.mix{grid-area:1/2/3/3;background:#2b2f36}
 .deck{background:#272b32;border-radius:4px}.deck .mid{gap:3px}.side{display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;min-height:0;width:44px;flex:none}
-.side button{width:42px;padding:2px 0;font-size:9px;flex:none}.deck .side .fad{flex:1;min-height:0;height:auto}.side .fad small{display:none}.side .fad input.v{min-height:30px}.deck .side .fad button{line-height:16px}
+.side button{width:42px;padding:2px 0;font-size:9px;flex:none}.deck .side>button{flex:none!important;height:19px}.deck .side .fad{flex:1;min-height:0;height:auto}.side .fad small{display:none}.side .fad input.v{min-height:30px}.deck .side .fad button{line-height:16px}
 .jog{height:100%;width:auto;max-width:calc(100% - 50px);border:5px solid var(--k);box-shadow:0 0 12px var(--k),inset 0 0 0 4px #14161a;background:repeating-radial-gradient(#0d0e11 0 2px,#1f2127 3px 4px)}
 .jog i{height:20%;top:6%;transform-origin:50% 220%;background:#fff}.jog span{position:absolute;inset:28%;border-radius:50%;border:2px solid var(--k);background:#171a1f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;line-height:1.1}.jog span b{font-size:15px}
 .deck .row button{height:27px;font-size:10px;white-space:nowrap}.pads4 button,.hots button{border-color:var(--k);flex:1}.hots{display:none}.deck.hc .hots,.deck:has(.hots .t) .hots{display:flex}.deck.hc .pads4,.deck:has(.hots .t) .pads4{display:none}
